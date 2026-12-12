@@ -1,0 +1,746 @@
+{
+  "navHome": "Home",
+  "navExplore": "Explore",
+  "navPortfolio": "Portfolio",
+  "navGoals": "Goals",
+  "navLearn": "Learn",
+  "navProfile": "Profile",
+  "sakhiName": "Sakhi",
+  "sakhiTooltip": "Ask Sakhi, your Surgam Capital assistant",
+  "sakhiSubtitle": "Surgam Capital assistant",
+  "sakhiIntro": "Namaste, I’m Sakhi! Ask me a quick question, or talk to the Surgam Capital team about investing.",
+  "sakhiHint": "Ask Sakhi a question",
+  "sakhiDisclaimer": "Sakhi shares general information, not investment advice.",
+  "sakhiTyping": "Sakhi is typing…",
+  "sakhiCallback": "Request a callback",
+  "sakhiAdvisor": "Chat with advisor",
+  "sakhiAskKyc": "KYC status",
+  "sakhiAskSip": "How do I start a SIP?",
+  "sakhiAskPause": "Pause or stop a SIP",
+  "sakhiAskRedeem": "Redeem my money",
+  "sakhiAskNav": "NAV cut-off time",
+  "sakhiAskTax": "Tax statement",
+  "sakhiAskCharges": "Charges",
+  "callbackTitle": "Request a callback",
+  "callbackAbout": "About",
+  "callbackWhen": "When",
+  "callbackBook": "Book callback",
+  "mobileNumber": "Mobile number",
+  "goodMorning": "Good morning",
+  "tax": "Tax",
+  "redeem": "Redeem",
+  "allGoals": "All goals",
+  "family": "Family",
+  "currentValueSample": "Current value · SAMPLE DATA",
+  "invested": "Invested",
+  "gain": "Gain",
+  "monthlySip": "Monthly SIP",
+  "xirrNote": "*XIRR is an illustrative demo assumption, not computed performance.",
+  "yourGoals": "Your goals",
+  "seeAll": "See all",
+  "assetMixSample": "Asset mix (sample)",
+  "rebalanceSuggested": "Rebalance suggested.",
+  "equityAboveTarget": "Equity is {{gap}}% above your {{target}}% target.",
+  "review": "Review",
+  "holdings": "Holdings",
+  "noActiveSip": "No active SIP",
+  "sipWithStatus": "SIP {{amount}} · {{status}}",
+  "statusActive": "active",
+  "statusUpcoming": "upcoming",
+  "sips": "SIPs",
+  "orders": "Orders",
+  "transactions": "Transactions",
+  "allocation": "Allocation",
+  "yourAdvisor": "Your advisor: {{name}}",
+  "nextReview": "Next review: {{date}}",
+  "callAdvisor": "Call your advisor",
+  "messageAdvisor": "Message your advisor",
+  "samplePortfolio": "Sample portfolio",
+  "samplePortfolioNote": "Fictional records and values; no real orders are placed.",
+  "goalOnTrack": "{{year}} · on track",
+  "goalAddPerMonth": "{{year}} · add {{amount}}/mo",
+  "goalProgress": "{{percent}}% of {{target}}",
+  "goalTarget": "Target",
+  "goalSaved": "Saved",
+  "goalProgressLabel": "Progress",
+  "goalByYear": "By {{year}} · {{years}} years left",
+  "goalDueNow": "By {{year}} · due now",
+  "goalStatusOnTrack": "On track",
+  "goalBehindBy": "Behind by {{amount}}/mo",
+  "goalSipNotStarted": "SIP not started",
+  "goalSipNeeded": "SIP needed",
+  "goalTargetAmount": "Target amount",
+  "goalSavedSoFar": "Saved so far",
+  "goalNotStarted": "Not started",
+  "goalFunds": "Funds for this goal",
+  "goalShareOfSip": "{{assetClass}} · {{percent}}% of SIP",
+  "goalAddToStayOnTrack": "Add {{amount}}/mo to stay on track",
+  "goalStartSip": "Start SIP · {{amount}}/mo",
+  "goalNotFound": "This goal could not be found.",
+  "perMonth": "{{amount}}/mo",
+  "languageTitle": "Language · भाषा",
+  "languageIntro": "Choose how the app speaks to you. You can change this any time, and your advisor can see which language you prefer.",
+  "languageNote": "Menus, goals and the assistant change language. Scheme names, NAV figures and legal risk warnings stay as filed with SEBI and AMCs.",
+  "languageApply": "Apply language",
+  "languageLink": "Language",
+  "languageLinkSubtitle": "English, हिन्दी, मराठी",
+  "appearanceTitle": "Appearance",
+  "appearanceLink": "Appearance",
+  "appearanceLinkSubtitle": "Light, Dark, Rose",
+  "appearanceIntro": "Choose how the app looks. It applies at once and is remembered on this phone.",
+  "themeLight": "Light",
+  "themeLightNote": "Teal and navy on a clean light background.",
+  "themeDark": "Dark",
+  "themeDarkNote": "Easier on the eyes at night.",
+  "themeRose": "Rose",
+  "themeRoseNote": "Rose and violet on a soft blush background.",
+  "app": {
+    "name": "Surgam Capital",
+    "skipToContent": "Skip to main content",
+    "loading": "Loading…"
+  },
+  "shell": {
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "authMenuTooltip": "Sign in or sign up",
+    "signOut": "Sign out",
+    "primaryNav": "Primary",
+    "mobileNav": "Main tabs",
+    "footerNav": "Legal and company",
+    "settings": "Settings",
+    "language": "Language",
+    "theme": "Theme",
+    "investorMenu": "Investor menu",
+    "investorHome": "Investor home",
+    "goHome": "Surgam Capital home"
+  },
+  "footer": {
+    "risk": "Mutual fund investments are subject to market risks. Read all scheme-related documents carefully before investing.",
+    "about": "About Us",
+    "contact": "Contact Us",
+    "privacy": "Privacy Policy",
+    "terms": "Terms and Conditions",
+    "riskDisclosure": "Risk Disclosure",
+    "faqs": "FAQs",
+    "copyright": "© 2026 Surgam Capital"
+  },
+  "common": {
+    "close": "Close",
+    "retry": "Try again",
+    "back": "Back",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "dismiss": "Dismiss notification",
+    "loading": "Loading…",
+    "noValue": "—",
+    "sample": "SAMPLE",
+    "required": "Required",
+    "optional": "Optional",
+    "search": "Search",
+    "nothingForFilter": "Nothing to show for this filter.",
+    "emptyTitle": "Nothing here yet",
+    "errorTitle": "Something went wrong",
+    "errorBody": "Please try again in a moment.",
+    "goHome": "Go to home",
+    "readMore": "Read more"
+  },
+  "errors": {
+    "connection": "Unable to connect. Check your internet connection and try again."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you are looking for does not exist or has moved.",
+    "home": "Go to home"
+  },
+  "placeholder": {
+    "comingSoon": "This page is being rebuilt."
+  },
+  "info": {
+    "updated": "Last updated: December 2026",
+    "about": {
+      "title": "About Us",
+      "placeholder": "This page is being prepared. Company information will appear here soon."
+    },
+    "contact": {
+      "title": "Contact Us",
+      "intro": "We are happy to help with questions about using Surgam Capital.",
+      "supportTitle": "Questions about investing",
+      "supportBody": "Start with our frequently asked questions. They cover how SIPs work, how to track your investments and what to expect from mutual funds.",
+      "faqsLink": "Read the FAQs",
+      "noticeTitle": "Contact details",
+      "noticeBody": "Our team’s phone and email details will be published on this page when they are confirmed. We will never ask for your OTP, PIN or password.",
+      "scamTitle": "Stay safe",
+      "scamBody": "Surgam Capital staff will never ask you to share an OTP, password or card PIN. If someone does, do not respond."
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "intro": "This policy explains what information Surgam Capital collects, why we collect it and the choices you have.",
+      "sections": [
+        {
+          "h": "Information we collect",
+          "p": "When you create an account or complete KYC we may collect your name, mobile number, email address, PAN, date of birth and address. We also record how you use the app, such as pages visited and device type, to keep the service reliable."
+        },
+        {
+          "h": "How we use it",
+          "p": "We use your information to verify your identity, process investment requests, show your portfolio, send service messages and meet legal and regulatory duties. We do not sell your personal information."
+        },
+        {
+          "h": "Sharing",
+          "p": "We share information only with regulated partners needed to carry out your requests (for example registrars, KYC agencies and asset management companies), with service providers who work under confidentiality terms, and with authorities when the law requires it."
+        },
+        {
+          "h": "Security",
+          "p": "We use encryption in transit and access controls to protect your data. No system is perfectly secure, so please keep your OTP and password private."
+        },
+        {
+          "h": "Your choices",
+          "p": "You can ask to view or correct your information, and you can request deletion where the law allows. Records that regulations require us to keep are retained for the required period."
+        },
+        {
+          "h": "Changes to this policy",
+          "p": "We may update this policy from time to time. The date at the top shows the latest version."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms and Conditions",
+      "intro": "By using Surgam Capital you agree to the terms below. Please read them carefully.",
+      "sections": [
+        {
+          "h": "Using the service",
+          "p": "You must be an Indian resident aged 18 or above to invest. You are responsible for keeping your sign-in details confidential and for activity on your account."
+        },
+        {
+          "h": "Information, not advice",
+          "p": "Content, calculators and assistants on Surgam Capital give general information and illustrative estimates. They are not personalised investment advice."
+        },
+        {
+          "h": "Orders and execution",
+          "p": "Investment requests are subject to KYC checks, scheme rules, cut-off times and applicable law. Units are allotted at the NAV applicable on the allotment date."
+        },
+        {
+          "h": "Accuracy",
+          "p": "We work to keep information accurate, but scheme data may be delayed or contain errors. Always check the scheme documents before you invest."
+        },
+        {
+          "h": "Acceptable use",
+          "p": "You must not misuse the service, attempt to access other users’ data, or interfere with its operation."
+        },
+        {
+          "h": "Limits of liability",
+          "p": "To the extent the law allows, Surgam Capital is not liable for losses arising from market movements, service interruptions beyond our control, or reliance on illustrative figures."
+        },
+        {
+          "h": "Changes",
+          "p": "We may update these terms. Continued use after an update means you accept the revised terms."
+        }
+      ]
+    },
+    "risk": {
+      "title": "Risk Disclosure",
+      "intro": "Mutual fund investments are subject to market risks. Read all scheme-related documents carefully before investing.",
+      "sections": [
+        {
+          "h": "Market risk",
+          "p": "The value of your units can go up or down with the market. You may get back less than you invested."
+        },
+        {
+          "h": "No guaranteed returns",
+          "p": "Past performance does not guarantee future returns. Projections and calculators on this site are illustrations based on assumptions you enter, not promises."
+        },
+        {
+          "h": "Scheme-specific risks",
+          "p": "Equity, debt and hybrid schemes carry different risks, including credit, interest-rate, liquidity and concentration risk. Check the riskometer and the scheme information document."
+        },
+        {
+          "h": "Costs",
+          "p": "Expense ratios, exit loads and taxes reduce your returns. Direct plans usually have lower expenses than regular plans."
+        },
+        {
+          "h": "Sample data",
+          "p": "Figures labelled SAMPLE are fictional and shown for demonstration only. No real orders are placed."
+        },
+        {
+          "h": "Seek advice",
+          "p": "If you are unsure whether a scheme suits you, speak to a qualified financial adviser."
+        }
+      ]
+    },
+    "faqs": {
+      "title": "Frequently asked questions",
+      "intro": "Plain answers to common questions about mutual funds and using Surgam Capital.",
+      "items": [
+        {
+          "q": "What is a mutual fund?",
+          "a": "A mutual fund pools money from many investors and invests it in shares, bonds or other assets. A professional fund manager runs it, and you own units that reflect your share of the fund."
+        },
+        {
+          "q": "What is a SIP?",
+          "a": "A Systematic Investment Plan lets you invest a fixed amount at regular intervals, usually monthly. It builds the habit of investing and averages your purchase cost over time."
+        },
+        {
+          "q": "What is NAV?",
+          "a": "Net Asset Value is the price of one unit of a scheme, calculated at the end of each business day. Your units are bought or sold at the applicable NAV."
+        },
+        {
+          "q": "What is the difference between Direct and Regular plans?",
+          "a": "Both invest in the same portfolio. Direct plans have a lower expense ratio because they pay no distributor commission, so they usually deliver slightly higher returns over time."
+        },
+        {
+          "q": "Are mutual fund returns guaranteed?",
+          "a": "No. Returns are linked to the market and can be higher or lower than expected. Past performance does not guarantee future returns."
+        },
+        {
+          "q": "What is KYC and why is it needed?",
+          "a": "Know Your Customer is a one-time identity check required by regulation before you invest. You will need your PAN and Aadhaar."
+        },
+        {
+          "q": "Can I stop or pause a SIP?",
+          "a": "Yes. You can pause or stop a SIP at any time, subject to the scheme’s rules and the notice period of your bank mandate."
+        },
+        {
+          "q": "How long should I stay invested?",
+          "a": "It depends on your goal. Equity funds are generally suited to horizons of five years or more, while debt funds can suit shorter horizons."
+        }
+      ]
+    }
+  },
+  "landing": {
+    "heroTitle": "Invest with Clarity.\nGrow with Confidence.",
+    "heroSubtitle": "Explore mutual funds, understand your options and take informed steps towards your financial goals with Surgam Capital.",
+    "exploreFunds": "Explore funds",
+    "goals": "Goals",
+    "panelTitle": "Research. Learn. Decide.",
+    "panelSubtitle": "Clear information for every step.",
+    "learnTitle": "Learn before you invest",
+    "readMore": "Read more",
+    "whyTitle": "Why Surgam Capital",
+    "why1Title": "Investor-focused",
+    "why1Body": "Clear paths designed around investor understanding.",
+    "why2Title": "Transparent information",
+    "why2Body": "Educational content that distinguishes guidance from execution.",
+    "why3Title": "Simple digital experience",
+    "why3Body": "A focused interface for learning and account access.",
+    "why4Title": "Educational resources",
+    "why4Body": "Plain-language articles for first-time mutual fund investors."
+  },
+  "explore": {
+    "appBar": "Explore",
+    "title": "Explore investment options",
+    "subtitle": "Browse research and learn about available products.",
+    "searchHint": "Search mutual funds or schemes",
+    "optionsTitle": "Investment options",
+    "mutualFunds": "Mutual Funds",
+    "insurance": "Insurance",
+    "fdrd": "FD/RD",
+    "comingSoon": "Coming soon",
+    "waysTitle": "Ways to invest",
+    "calculators": "Calculators",
+    "toolsTitle": "Research and planning tools",
+    "toolsSubtitle": "Compare funds, study categories, and plan your goals and taxes.",
+    "tool": {
+      "performance": {
+        "title": "Fund performance",
+        "blurb": "Compare returns across a category."
+      },
+      "nfo": {
+        "title": "New fund offers",
+        "blurb": "Funds that are open or opening soon."
+      },
+      "return-analyzer": {
+        "title": "Return analyzer",
+        "blurb": "See what a SIP or lumpsum would have earned."
+      },
+      "industry-analyzer": {
+        "title": "Industry analyzer",
+        "blurb": "How the fund industry is spread by category and fund house."
+      },
+      "debt-analyzer": {
+        "title": "Debt fund analyzer",
+        "blurb": "Line up debt categories side by side."
+      },
+      "goal-planning": {
+        "title": "Goal planning",
+        "blurb": "Save several goals and the SIP each one needs."
+      },
+      "tax-harvesting": {
+        "title": "Tax harvesting",
+        "blurb": "Use your yearly tax-free long-term gain."
+      }
+    },
+    "performance": {
+      "subtitle": "Pick a category and compare point-to-point returns for funds from the largest fund houses in it.",
+      "fundType": "Fund type",
+      "category": "Category",
+      "categoryOption": "{{name}} ({{count}} funds)",
+      "sortBy": "Sort by return over",
+      "working": "Working out returns for these funds. The first time can take up to a minute."
+    },
+    "nfo": {
+      "subtitle": "New schemes collecting money before they start trading at a daily NAV.",
+      "placeholder": "These listings are placeholders until the Surgam NFO feed is connected.",
+      "empty": "No new fund offers right now.",
+      "status": {
+        "soon": "Opening soon",
+        "closed": "Closed",
+        "open": "Open now"
+      },
+      "window": "Open {{opens}} to {{closes}}",
+      "minimum": "Minimum {{amount}}",
+      "footer": "Read the scheme information document before investing in any new fund offer."
+    },
+    "analyzer": {
+      "subtitle": "See what a SIP or one-time investment in a fund would be worth today, based on its actual NAVs.",
+      "mode": "Investment type",
+      "sip": "Monthly SIP",
+      "lumpsum": "One-time",
+      "monthly": "Monthly amount",
+      "invested": "Amount invested",
+      "period": "Invested over the last",
+      "years_one": "{{count}} year",
+      "years_other": "{{count}} years",
+      "pickTitle": "Pick a fund to begin",
+      "pickBody": "Search by fund name or fund house on the left.",
+      "noHistoryTitle": "Not enough history",
+      "noHistoryBody": "This fund does not have NAVs for the whole period. Try a shorter one.",
+      "youInvested": "You would have invested",
+      "worthToday": "Worth today",
+      "gain": "Gain",
+      "annualised": "Annualised return",
+      "absolute": "Absolute return",
+      "chartSummary": "NAV history chart from {{from}} to {{to}}",
+      "note": "Uses historical NAVs and ignores exit loads and taxes. Past performance does not guarantee future returns."
+    },
+    "industry": {
+      "subtitle": "How India's open-ended mutual fund schemes are spread across categories and fund houses (Regular Growth plans).",
+      "errorTitle": "Industry data is unavailable",
+      "schemes": "Schemes tracked",
+      "amcs": "Fund houses",
+      "subs": "Sub-categories",
+      "asOf": "Data as of",
+      "byCategory": "Schemes by category",
+      "topAmcs": "Fund houses with the most schemes",
+      "largestSubs": "Largest sub-categories",
+      "note": "Counts come from AMFI's daily NAV file. Assets under management by category will be added when the AMFI monthly data import is connected."
+    },
+    "debt": {
+      "subtitle": "Debt categories side by side, with typical holding periods and median returns of the largest funds in each.",
+      "working": "Working out returns across all debt categories. The first time can take up to a minute.",
+      "errorTitle": "Debt data is unavailable",
+      "empty": "No debt categories to show.",
+      "suits": "Suits: {{horizon}}",
+      "median1y": "Median 1Y",
+      "median3y": "Median 3Y p.a.",
+      "meta": "{{schemes}} schemes · median of {{sample}} large funds",
+      "note": "Median of point-to-point returns from published NAVs. Yield, duration and credit-quality data will be added with the portfolio-disclosure import.",
+      "horizon": {
+        "Overnight": "1 day to a week",
+        "Liquid": "Up to 3 months",
+        "Ultra Short": "3 to 6 months",
+        "Low Duration": "6 to 12 months",
+        "Money Market": "Up to 1 year",
+        "Short Duration": "1 to 3 years",
+        "Banking and PSU": "2 to 3 years",
+        "Corporate Bond": "2 to 3 years",
+        "Medium Duration": "3 to 4 years",
+        "Gilt": "3 years and more",
+        "Dynamic": "3 years and more",
+        "Credit Risk": "3 years and more, higher risk",
+        "Long Duration": "7 years and more"
+      }
+    },
+    "goals": {
+      "subtitle": "List what you are saving for. Surgam works out the monthly SIP each goal needs and the total.",
+      "addTitle": "Add a goal",
+      "name": "Goal name",
+      "namePlaceholder": "e.g. Aarav's college",
+      "kind": "Goal type",
+      "kinds": {
+        "Education": "Education",
+        "Wedding": "Wedding",
+        "Home": "Home",
+        "Vacation": "Vacation",
+        "Car": "Car",
+        "Emergency fund": "Emergency fund",
+        "Other": "Other"
+      },
+      "cost": "Cost in today's money",
+      "years": "Years away",
+      "needs": "Needs about {{sip}} a month to reach {{future}}.",
+      "save": "Save goal",
+      "signInToSave": "Sign in to save goals",
+      "signInTitle": "Sign in to see saved goals",
+      "signInBody": "You can still use the planner without signing in.",
+      "emptyTitle": "No goals yet",
+      "emptyBody": "Add your first goal to see the monthly amount it needs.",
+      "total": "Total monthly SIP for all goals",
+      "delete": "Delete goal {{name}}",
+      "deleteFailed": "The goal could not be deleted. Try again.",
+      "meta": "{{kind}} · in {{years}} years · {{future}}",
+      "perMonth": "{{amount}} / month",
+      "startSip": "Start a SIP for your goals"
+    },
+    "tax": {
+      "subtitle": "Long-term gains on equity funds up to {{limit}} a year are tax-free. Booking gains up to that limit, and reinvesting, raises your cost and lowers future tax.",
+      "booked": "Long-term gains already booked this financial year (₹)",
+      "holding": "Holding {{n}}",
+      "remove": "Remove holding {{n}}",
+      "fundName": "Fund name",
+      "units": "Units",
+      "months": "Months held",
+      "avgCost": "Average cost / unit (₹)",
+      "nav": "Current NAV (₹)",
+      "add": "Add a holding",
+      "suggestion": "Suggestion",
+      "gainsToBook": "Gains to book",
+      "taxSaved": "Future tax saved",
+      "emptyTitle": "Nothing to harvest",
+      "emptyBody": "Only units held over 12 months with a gain qualify, and only while your yearly limit is not used up.",
+      "unnamed": "Unnamed fund",
+      "redeem": "Redeem {{units}} units (about {{value}}) and reinvest.",
+      "books": "Books {{gain}} of long-term gain.",
+      "note": "Assumes the rules from 23 July 2024: {{rate}}% tax on equity long-term gains above {{limit}} a year. Uses average cost, while tax law applies first-in, first-out. Check exit loads and talk to a tax adviser before acting."
+    }
+  },
+  "featured": {
+    "title": "Featured mutual funds",
+    "loading": "Loading featured schemes...",
+    "error": "Unable to load featured schemes.",
+    "empty": "No featured schemes are available.",
+    "noteDemo": "Illustrative sample values; these are not actual schemes.",
+    "noteAmfiMock": "AMFI examples; card stats are mock preview values, not popularity-ranked or sponsored.",
+    "noteAmfi": "Captured AMFI examples; not popularity-ranked or sponsored.",
+    "noteGeneric": "Examples only; not popularity-ranked or sponsored."
+  },
+  "fund": {
+    "corePick": "Core Pick",
+    "cardMeta": "{{plan}} · {{option}} · {{risk}} risk",
+    "plan": {
+      "direct": "Direct plan",
+      "regular": "Regular plan"
+    },
+    "metric3y": "3Y",
+    "metric5y": "5Y",
+    "metricExpense": "Expense",
+    "metricMinSip": "Min SIP"
+  },
+  "goals": {
+    "appBar": "Goals",
+    "eyebrow": "Plan with clarity",
+    "title": "Plan your investments",
+    "description": "Free to use · No account required.",
+    "planningTitle": "Goal planning",
+    "planningSubtitle": "Start with a milestone. Each goal uses the same editable projection engine.",
+    "calculatorsTitle": "Investment calculators",
+    "calculate": "Calculate",
+    "disclaimer": "Calculators provide illustrative estimates only. Mutual fund returns are market-linked and are not guaranteed.",
+    "goalMeta": "In {{years}} years · target {{target}}",
+    "goalSip": "{{amount}} a month needed"
+  },
+  "calc": {
+    "tool": {
+      "retirement": {
+        "title": "Retirement",
+        "description": "Estimate the corpus for your post-work years."
+      },
+      "education": {
+        "title": "Child education",
+        "description": "Plan for future education costs."
+      },
+      "home": {
+        "title": "Home purchase",
+        "description": "Build a plan for your home goal."
+      },
+      "car": {
+        "title": "Car purchase",
+        "description": "Estimate the future cost of a vehicle."
+      },
+      "wedding": {
+        "title": "Wedding",
+        "description": "Plan ahead for a meaningful milestone."
+      },
+      "travel": {
+        "title": "Travel",
+        "description": "Turn a future trip into a savings target."
+      },
+      "emergency": {
+        "title": "Emergency fund",
+        "description": "Set aside a buffer for unexpected needs."
+      },
+      "custom": {
+        "title": "Custom financial goal",
+        "description": "Create an estimate for any personal goal."
+      },
+      "sip": {
+        "title": "SIP calculator",
+        "description": "Project regular monthly investments."
+      },
+      "step-up-sip": {
+        "title": "Step-Up SIP",
+        "description": "See how annual increases change a SIP projection."
+      },
+      "lumpsum": {
+        "title": "Lumpsum calculator",
+        "description": "Estimate the growth of a one-time investment."
+      }
+    },
+    "backTooltip": "All goals and calculators",
+    "titleGoal": "Plan a goal",
+    "titleInvestment": "Investment calculators",
+    "reset": "Reset",
+    "tab": {
+      "retirement": "Retirement",
+      "education": "Education",
+      "home": "Home",
+      "car": "Car",
+      "wedding": "Wedding",
+      "travel": "Travel",
+      "emergency": "Emergency",
+      "custom": "Custom",
+      "sip": "SIP",
+      "step-up-sip": "Step-up SIP",
+      "lumpsum": "Lumpsum"
+    },
+    "intro": "Explore an estimate by changing the assumptions below.",
+    "askAdvisor": "Ask my advisor",
+    "buildPlan": "Build my plan",
+    "signInToSave": "Sign in to save your plan.",
+    "goalAdded": "{{title}} added to your goals.",
+    "checkValues": "Check the values above and try again.",
+    "goalAmountToday": "Goal amount today",
+    "timeHorizon": "Time horizon",
+    "yearsSuffix": " years",
+    "expectedReturn": "Expected annual return",
+    "expectedInflation": "Expected annual inflation",
+    "yourAssumptions": "Your assumptions",
+    "modeMonthly": "Monthly amount",
+    "modeTarget": "Target amount",
+    "targetCorpus": "Target corpus",
+    "monthlySip": "Monthly SIP",
+    "initialInvestment": "Initial investment",
+    "stepUpToggle": "Increase SIP every year",
+    "stepUpToggleSubtitle": "Compare annual step-up with a regular SIP",
+    "annualStepUp": "Annual step-up",
+    "noteLumpsum": "Lumpsum uses annual compounding. SIPs use a nominal annual rate divided by 12, with contributions at each month end.",
+    "noteSip": "SIP projections use a nominal annual rate divided by 12, with contributions at each month end. Step-ups apply once per year.",
+    "labelGoal": "Inflation-adjusted goal",
+    "labelLumpsum": "Estimated maturity value",
+    "labelRequiredSip": "Required monthly SIP",
+    "labelMaturity": "Maturity value",
+    "monthlySipNeeded": "Monthly SIP needed: {{amount}}",
+    "monthlySipLine": "Monthly SIP: {{amount}}",
+    "illustration": "Illustration for {{years}} years at {{rate}}% assumed annual return",
+    "invested": "Invested",
+    "estimatedGains": "Estimated gains",
+    "projectedCorpus": "Projected corpus",
+    "breakdownTitle": "Investment vs estimated returns",
+    "estimate": "ESTIMATE",
+    "estimatedReturns": "Estimated returns",
+    "fundingTitle": "Goal funding plan",
+    "goalToday": "Goal amount in today’s value",
+    "futureCost": "Future cost after inflation",
+    "requiredSip": "Required total monthly SIP",
+    "finalCorpus": "Estimated final corpus",
+    "growthTitle": "Projected growth",
+    "stepVsRegular": "Step-up vs regular",
+    "legendValue": "Projected value",
+    "legendInvested": "Invested amount",
+    "legendRegular": "Regular SIP comparison",
+    "yearWiseTitle": "Year-wise illustration",
+    "colYear": "Year",
+    "colInvested": "Invested",
+    "colValue": "Projected value",
+    "projection": "Projection",
+    "invalid": "Enter values within the available ranges.",
+    "disclaimer": "These calculations are illustrative estimates based on the assumptions entered. Actual mutual fund returns are market-linked and may be higher or lower. Past performance does not guarantee future returns. Mutual fund investments are subject to market risks. Please read all scheme-related documents carefully.",
+    "notFound": "Calculator not found",
+    "notFoundBody": "Choose one of the goal or investment calculators.",
+    "saveFailed": "The plan could not be saved. Try again.",
+    "chartSummary": "Line chart of invested amount and projected value over {{years}} years, ending at {{invested}} invested and {{value}} projected. The year-wise table below lists every value.",
+    "donutSummary": "Estimated gains are {{gains}} of the projected corpus."
+  },
+  "edu": {
+    "notFound": "Article not found",
+    "notFoundBody": "This article does not exist or has moved.",
+    "backToList": "All articles",
+    "moreTitle": "Keep learning"
+  },
+  "mf": {
+    "back": "Back to mutual funds",
+    "returnsNote": "Returns are calculated from published NAVs; 3- and 5-year figures are annualised. Past performance does not guarantee future returns.",
+    "period": {
+      "r1y": "one-year",
+      "r3y": "three-year",
+      "r5y": "five-year",
+      "r1yLabel": "1 year",
+      "r3yLabel": "3 years",
+      "r5yLabel": "5 years"
+    },
+    "fund": {
+      "open": "{{name}}, open fund details",
+      "nav": "NAV",
+      "r1y": "1Y",
+      "r3y": "3Y p.a.",
+      "r5y": "5Y p.a."
+    },
+    "list": {
+      "empty": "No funds match yet.",
+      "errorTitle": "Unable to load funds",
+      "errorBody": "Live fund data could not be reached. Check your connection and try again."
+    },
+    "picker": {
+      "label": "Fund",
+      "placeholder": "Type a fund or fund house name",
+      "another": "Search for another fund",
+      "none": "No funds found.",
+      "error": "Fund search needs the Surgam server to be reachable."
+    },
+    "hero": {
+      "eyebrow": "Products · Mutual funds",
+      "title": "Mutual fund investing, made simple.",
+      "subtitle": "Research over a thousand funds, start a SIP in minutes and track every rupee in one place.",
+      "start": "Start investing",
+      "compare": "Compare performance"
+    },
+    "ways": {
+      "eyebrow": "Choose your style",
+      "title": "Ways to invest in mutual funds"
+    },
+    "top": {
+      "eyebrow": "Fund lists",
+      "title": "Find top mutual funds",
+      "subtitle": "Lists that narrow thousands of schemes to a few worth a closer look within each peer group.",
+      "sortedBy": "Sorted by {{period}} return.",
+      "notFound": "List not found",
+      "notFoundBody": "We could not find that list."
+    },
+    "finder": {
+      "title": "Search all funds",
+      "search": "Search funds",
+      "placeholder": "Search by fund or fund house",
+      "categories": "Fund category",
+      "all": "All",
+      "count": "{{total}} funds found. Showing the first {{shown}}.",
+      "empty": "No funds match your search."
+    },
+    "offer": {
+      "title": "An easier way to invest"
+    },
+    "calc": {
+      "title": "Calculators for every goal",
+      "all": "All calculators"
+    },
+    "way": {
+      "eyebrow": "Ways to invest",
+      "notFound": "Page not found",
+      "notFoundBody": "We could not find that page.",
+      "fundsTitle": "Funds for {{title}}",
+      "fundsSubtitle": "Ranked by three-year return within the matching categories. Past returns can change.",
+      "nextSip": "Ready to start a SIP?",
+      "nextInvest": "Ready to invest?",
+      "hintSip": "Open any fund above and choose Monthly SIP. You can also plan the amount with a calculator first.",
+      "hintLumpsum": "Open any fund above and choose One-time. You can also plan the amount with a calculator first.",
+      "planCalc": "Plan with a calculator"
+    }
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "_source": "lib/features/calculators/presentation/calculator_tool_catalog.dart + calculator_tool_screen.dart",
+  "goalCalculatorTools": [
+    {
+      "id": "retirement",
+      "title": "Retirement",
+      "tabLabel": "Retirement",
+      "description": "Estimate the corpus for your post-work years.",
+      "icon": "beach_access_rounded",
+      "lucide": "Umbrella"
+    },
+    {
+      "id": "education",
+      "title": "Child education",
+      "tabLabel": "Education",
+      "description": "Plan for future education costs.",
+      "icon": "school_rounded",
+      "lucide": "GraduationCap"
+    },
+    {
+      "id": "home",
+      "title": "Home purchase",
+      "tabLabel": "Home",
+      "description": "Build a plan for your home goal.",
+      "icon": "home_work_rounded",
+      "lucide": "House"
+    },
+    {
+      "id": "car",
+      "title": "Car purchase",
+      "tabLabel": "Car",
+      "description": "Estimate the future cost of a vehicle.",
+      "icon": "directions_car_rounded",
+      "lucide": "Car"
+    },
+    {
+      "id": "wedding",
+      "title": "Wedding",
+      "tabLabel": "Wedding",
+      "description": "Plan ahead for a meaningful milestone.",
+      "icon": "celebration_rounded",
+      "lucide": "PartyPopper"
+    },
+    {
+      "id": "travel",
+      "title": "Travel",
+      "tabLabel": "Travel",
+      "description": "Turn a future trip into a savings target.",
+      "icon": "flight_takeoff_rounded",
+      "lucide": "PlaneTakeoff"
+    },
+    {
+      "id": "emergency",
+      "title": "Emergency fund",
+      "tabLabel": "Emergency",
+      "description": "Set aside a buffer for unexpected needs.",
+      "icon": "health_and_safety_rounded",
+      "lucide": "ShieldPlus"
+    },
+    {
+      "id": "custom",
+      "title": "Custom financial goal",
+      "tabLabel": "Custom",
+      "description": "Create an estimate for any personal goal.",
+      "icon": "flag_rounded",
+      "lucide": "Flag"
+    }
+  ],
+  "investmentCalculatorTools": [
+    {
+      "id": "sip",
+      "title": "SIP calculator",
+      "tabLabel": "SIP",
+      "description": "Project regular monthly investments.",
+      "icon": "autorenew_rounded",
+      "lucide": "RefreshCw"
+    },
+    {
+      "id": "step-up-sip",
+      "title": "Step-Up SIP",
+      "tabLabel": "Step-up SIP",
+      "description": "See how annual increases change a SIP projection.",
+      "icon": "trending_up_rounded",
+      "lucide": "TrendingUp"
+    },
+    {
+      "id": "lumpsum",
+      "title": "Lumpsum calculator",
+      "tabLabel": "Lumpsum",
+      "description": "Estimate the growth of a one-time investment.",
+      "icon": "account_balance_wallet_rounded",
+      "lucide": "Wallet"
+    }
+  ],
+  "inputs": {
+    "goal": [
+      {
+        "key": "amount",
+        "label": "Goal amount today",
+        "default": 2500000,
+        "min": 10000,
+        "max": 100000000,
+        "divisions": 100,
+        "prefix": "₹"
+      },
+      {
+        "key": "years",
+        "label": "Time horizon",
+        "default": 15,
+        "min": 1,
+        "max": 50,
+        "divisions": 49,
+        "suffix": " years",
+        "integer": true
+      },
+      {
+        "key": "rate",
+        "label": "Expected annual return",
+        "default": 12,
+        "min": 0,
+        "max": 30,
+        "divisions": 60,
+        "suffix": "%",
+        "decimals": 1
+      },
+      {
+        "key": "inflation",
+        "label": "Expected annual inflation",
+        "default": 6,
+        "min": 0,
+        "max": 15,
+        "divisions": 30,
+        "suffix": "%",
+        "decimals": 1
+      }
+    ],
+    "sip": [
+      {
+        "key": "mode",
+        "type": "segmented",
+        "options": [
+          {
+            "value": false,
+            "label": "Monthly amount"
+          },
+          {
+            "value": true,
+            "label": "Target amount"
+          }
+        ],
+        "default": false
+      },
+      {
+        "key": "amount",
+        "label": "Monthly SIP",
+        "labelTargetMode": "Target corpus",
+        "default": 15000,
+        "defaultTargetMode": 5000000,
+        "min": 500,
+        "max": 200000,
+        "minTargetMode": 100000,
+        "maxTargetMode": 50000000,
+        "divisions": 100,
+        "prefix": "₹"
+      },
+      {
+        "key": "years",
+        "label": "Time horizon",
+        "default": 10,
+        "min": 1,
+        "max": 50,
+        "divisions": 49,
+        "suffix": " years",
+        "integer": true
+      },
+      {
+        "key": "rate",
+        "label": "Expected annual return",
+        "default": 12,
+        "min": 0,
+        "max": 30,
+        "divisions": 60,
+        "suffix": "%",
+        "decimals": 1
+      },
+      {
+        "key": "stepUpEnabled",
+        "type": "switch",
+        "label": "Increase SIP every year",
+        "subtitle": "Compare annual step-up with a regular SIP",
+        "default": "false for sip, true for step-up-sip"
+      },
+      {
+        "key": "stepUp",
+        "label": "Annual step-up",
+        "default": 10,
+        "min": 0,
+        "max": 50,
+        "divisions": 50,
+        "suffix": "%",
+        "decimals": 1,
+        "visibleWhen": "stepUpEnabled"
+      }
+    ],
+    "lumpsum": [
+      {
+        "key": "amount",
+        "label": "Initial investment",
+        "default": 250000,
+        "min": 10000,
+        "max": 10000000,
+        "divisions": 100,
+        "prefix": "₹"
+      },
+      {
+        "key": "years",
+        "label": "Time horizon",
+        "default": 10,
+        "min": 1,
+        "max": 50,
+        "divisions": 49,
+        "suffix": " years",
+        "integer": true
+      },
+      {
+        "key": "rate",
+        "label": "Expected annual return",
+        "default": 12,
+        "min": 0,
+        "max": 30,
+        "divisions": 60,
+        "suffix": "%",
+        "decimals": 1
+      }
+    ]
+  },
+  "parsing": "number(text) = parseFloat(text without commas) else fallback; years = round(clamp(1,50)) fallback 10; rate = clamp(0,100) fallback 12; amount = clamp(0,1e9) fallback 0; inflation clamp(0,100) fallback 6; stepUp clamp(0,100) fallback 10. Slider position = clamp(value,min,max). Slider writes round(value) into the text field (so decimals are lost when dragging)."
+}

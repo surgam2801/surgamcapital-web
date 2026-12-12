@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/Icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#17324F" />
+    <meta name="description" content="Surgam Capital - mutual fund investing" />
+    <meta property="og:title" content="Surgam Capital" />
+    <meta property="og:description" content="Surgam Capital - mutual fund investing" />
+    <meta property="og:image" content="/brand/surgam-logo.png" />
+    <title>Surgam Capital</title>
+    <script>
+      // Apply the saved theme and language before first paint (no flash). Keys must match
+      // src/theme/theme.ts and src/i18n/index.ts.
+      (function () {
+        try {
+          var d = document.documentElement;
+          var t = localStorage.getItem("app_theme");
+          if (t !== "light" && t !== "dark" && t !== "rose") t = "light";
+          d.dataset.theme = t;
+          var l = localStorage.getItem("app_language");
+          if (l === "en" || l === "hi" || l === "mr") d.lang = l;
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", t === "dark" ? "#0F1720" : t === "rose" ? "#FFF6F9" : "#17324F");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

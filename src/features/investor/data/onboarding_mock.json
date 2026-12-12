@@ -1,0 +1,46 @@
+{
+  "_source": "lib/features/onboarding/data/mock_onboarding_repository.dart",
+  "existingKycPan": "ABCDE1234F",
+  "initialApplication": {
+    "applicationId": "mock-onboarding",
+    "applicationReference": "SC-DEMO-0001",
+    "status": "NOT_STARTED"
+  },
+  "sampleDetails": {
+    "fullName": "Priya Nair",
+    "dateOfBirth": "1990-04-12",
+    "gender": "Female",
+    "address": "14 Lake View Road, Indiranagar, Bengaluru, Karnataka 560038"
+  },
+  "detailSources": {
+    "existingKyc": "Existing KYC record (KRA, sample data)",
+    "aadhaarEkyc": "Aadhaar e-KYC (sample data)"
+  },
+  "masking": {
+    "pan": "******{pan[6:]}",
+    "aadhaar": "XXXX XXXX {aadhaar[8:]}",
+    "otpSentTo": "******3210"
+  },
+  "jumpToSample": {
+    "maskedPan": "******234F",
+    "maskedAadhaar": "XXXX XXXX 1234",
+    "otpSentTo": "******3210",
+    "rejectionReason": "The selfie did not match the Aadhaar photo (sample reason)."
+  },
+  "statuses": [
+    "NOT_STARTED",
+    "OTP_SENT",
+    "SELFIE_REQUIRED",
+    "READY_TO_SUBMIT",
+    "UNDER_REVIEW",
+    "COMPLETED",
+    "REJECTED"
+  ],
+  "transitions": {
+    "startKyc": "pan==existingKycPan -> COMPLETED (details source existingKyc) else OTP_SENT",
+    "verifyKycOtp(any 6 digits)": "SELFIE_REQUIRED (details source aadhaarEkyc)",
+    "uploadSelfie": "READY_TO_SUBMIT",
+    "submitKyc": "UNDER_REVIEW (submittedAt = now)"
+  },
+  "delaysMs": 400
+}

@@ -1,0 +1,18 @@
+{
+  "_source": "lib/features/authentication/data/mock_authentication_repository.dart",
+  "loginChallenge": {
+    "challengeId": "local-mock-challenge",
+    "maskedDestination": "******0000",
+    "expiresInSeconds": 300
+  },
+  "resetChallenge": {
+    "challengeId": "local-mock-reset",
+    "maskedDestination": "******0000",
+    "expiresInSeconds": 300
+  },
+  "signupChallenge": {
+    "challengeId": "local-mock-signup",
+    "maskedDestination": "******{last 4 digits of mobile}",
+    "expiresInSeconds": 300
+  }
+}
