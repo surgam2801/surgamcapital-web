@@ -13,7 +13,7 @@ const getSystemDark = () => window.matchMedia(DARK_QUERY).matches;
 
 /**
  * Sets `data-theme="light" | "dark" | "rose"` on <html> and persists the choice in localStorage.
- * Default is "system" (light or dark from the OS). Token values live in styles/tokens.css.
+ * Default is "light". Token values live in styles/tokens.css.
  */
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [preference, setPreferenceState] = useState<ThemePreference>(readThemePreference);
@@ -24,6 +24,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement;
     root.dataset.theme = theme;
     root.style.colorScheme = theme === "dark" ? "dark" : "light";
+    const meta = document.querySelector('meta[name="theme-color"]');
+    meta?.setAttribute("content", theme === "dark" ? "#0F1720" : theme === "rose" ? "#FFF6F9" : "#17324F");
   }, [theme]);
 
   const setPreference = useCallback((pref: ThemePreference) => {

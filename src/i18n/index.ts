@@ -3,7 +3,7 @@ import { initReactI18next } from "react-i18next";
 import en from "./locales/en.json";
 import hi from "./locales/hi.json";
 import mr from "./locales/mr.json";
-import { DEFAULT_LANGUAGE, detectLanguage, LANGUAGE_STORAGE_KEY, LANGUAGES } from "./languages";
+import { DEFAULT_LANGUAGE, detectLanguage, LANGUAGE_STORAGE_KEY, LANGUAGES, PREFERRED_LANGUAGE_KEY } from "./languages";
 
 function savedLanguage(): string | null {
   try {
@@ -26,6 +26,7 @@ void i18n.use(initReactI18next).init({
   supportedLngs: LANGUAGES.map((l) => l.code),
   interpolation: { escapeValue: false }, // React already escapes
   returnNull: false,
+  load: "languageOnly",
 });
 
 function applyLanguage(lng: string) {
@@ -37,6 +38,7 @@ i18n.on("languageChanged", (lng) => {
   applyLanguage(lng);
   try {
     localStorage.setItem(LANGUAGE_STORAGE_KEY, lng);
+    if (lng !== DEFAULT_LANGUAGE) localStorage.setItem(PREFERRED_LANGUAGE_KEY, lng);
   } catch {
     // ignore
   }

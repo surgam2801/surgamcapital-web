@@ -1,5 +1,5 @@
-import { Placeholder } from "@/components/Placeholder";
+import { InfoPage } from "@/components/shell/InfoPage";
 
 export default function TermsPage() {
-  return <Placeholder title="Terms of use" />;
+  return <InfoPage ns="terms" />;
 }

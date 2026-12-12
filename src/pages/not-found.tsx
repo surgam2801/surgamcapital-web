@@ -1,15 +1,18 @@
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Button } from "@/components/ui";
 
 export default function NotFoundPage() {
   const { t } = useTranslation();
   return (
-    <section>
-      <h1>{t("notFound.title")}</h1>
-      <p>{t("notFound.body")}</p>
-      <p>
-        <Link to="/">{t("notFound.home")}</Link>
+    <div className="notfound">
+      <p className="notfound__code" aria-hidden="true">
+        404
       </p>
-    </section>
+      <h1 className="t-headline-s">{t("notFound.title")}</h1>
+      <p className="t-body-l t-muted">{t("notFound.body")}</p>
+      <Button to="/" variant="primary">
+        {t("notFound.home")}
+      </Button>
+    </div>
   );
 }

@@ -1,4 +1,4 @@
-/* Reset + base element styles. Uses tokens from tokens.css only. */
+/* Reset + base element styles + type classes. Uses tokens from tokens.css only. */
 *,
 *::before,
 *::after {
@@ -12,17 +12,19 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--appbar-height) + var(--space-16));
 }
 
 body {
   min-height: 100vh;
   min-height: 100dvh;
   font-family: var(--font-sans);
-  font-size: var(--text-md);
-  line-height: var(--leading-normal);
-  color: var(--color-text);
-  background: var(--color-bg);
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+  color: var(--color-primary-text);
+  background: var(--color-background);
   -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss03";
 }
 
 img,
@@ -50,7 +52,8 @@ h1,
 h2,
 h3,
 h4 {
-  line-height: var(--leading-tight);
+  color: var(--color-navy);
+  line-height: 1.25;
   text-wrap: balance;
 }
 
@@ -59,7 +62,8 @@ p {
 }
 
 a {
-  color: var(--color-primary);
+  color: var(--color-blue);
+  text-underline-offset: 3px;
 }
 
 #root {
@@ -76,10 +80,48 @@ a {
 }
 
 :focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline: var(--focus-ring-width) solid var(--color-blue);
   outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
+
+::selection {
+  background: var(--color-blue-12);
+}
+
+/* ---- Typography classes (spec 1.4) ---- */
+.t-headline-l { font-size: var(--fs-headline-l); line-height: var(--lh-headline-l); font-weight: 700; color: var(--color-navy); letter-spacing: -0.02em; }
+.t-headline-m { font-size: var(--fs-headline-m); line-height: var(--lh-headline-m); font-weight: 700; color: var(--color-navy); letter-spacing: -0.015em; }
+.t-headline-s { font-size: var(--fs-headline-s); line-height: var(--lh-headline-s); font-weight: 700; color: var(--color-navy); letter-spacing: -0.01em; }
+.t-title-l { font-size: var(--fs-title-l); line-height: var(--lh-title-l); font-weight: 600; color: var(--color-navy); }
+.t-title-m { font-size: var(--fs-title-m); line-height: var(--lh-title-m); font-weight: 600; color: var(--color-navy); }
+.t-title-s { font-size: var(--fs-title-s); line-height: var(--lh-title-s); font-weight: 600; color: var(--color-navy); }
+.t-body-l { font-size: var(--fs-body-l); line-height: var(--lh-body-l); }
+.t-body-m { font-size: var(--fs-body-m); line-height: var(--lh-body-m); }
+.t-body-s { font-size: var(--fs-body-s); line-height: var(--lh-body-s); color: var(--color-secondary-text); }
+.t-label-l { font-size: 14px; font-weight: 600; }
+.t-label-m { font-size: 12px; font-weight: 600; }
+.t-label-s { font-size: 12px; line-height: 1.35; font-weight: 500; color: var(--color-secondary-text); }
+.t-eyebrow { font-size: 12px; line-height: 1.35; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--color-blue); }
+.t-muted { color: var(--color-secondary-text); }
+.t-num { font-variant-numeric: tabular-nums; }
+
+/* ---- Layout helpers ---- */
+.container {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--space-16);
+}
+
+@media (min-width: 600px) {
+  .container {
+    padding-inline: var(--space-24);
+  }
+}
+
+.stack { display: flex; flex-direction: column; gap: var(--space-16); }
+.row { display: flex; align-items: center; gap: var(--space-12); }
 
 .visually-hidden {
   position: absolute !important;
@@ -94,17 +136,24 @@ a {
 }
 
 .skip-link {
-  position: absolute;
-  left: var(--space-4);
+  position: fixed;
+  left: var(--space-8);
   top: -100px;
   z-index: 100;
-  padding: var(--space-2) var(--space-4);
+  min-height: var(--tap);
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--space-16);
   background: var(--color-surface);
-  border-radius: var(--radius-sm);
+  color: var(--color-navy);
+  font-weight: 600;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  text-decoration: none;
 }
 
 .skip-link:focus-visible {
-  top: var(--space-4);
+  top: var(--space-8);
 }
 
 @media (prefers-reduced-motion: reduce) {

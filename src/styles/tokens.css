@@ -1,95 +1,219 @@
 /*
- * Design tokens. PLACEHOLDER VALUES: the real palette, type scale and spacing are filled in later.
- * Themes are selected with <html data-theme="light|dark|rose"> (see src/theme/ThemeProvider.tsx).
- * Components must use these variables, never raw colours.
+ * Design tokens, verbatim from the mobile app (parity spec section 1.3).
+ * Themes: <html data-theme="light|dark|rose"> (src/theme/ThemeProvider.tsx).
+ * Roles name the job, not the hue: --color-navy is heading ink, --color-blue is the action colour
+ * (green in Light/Dark, rose in Rose). Greens stay on the blue side of green (hue >= 160deg).
+ * Components must use these variables, never raw colours. Spacing tokens are px: --space-8 = 8px.
  */
-:root {
-  /* typography */
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-md: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.375rem;
-  --text-2xl: 1.75rem;
-  --text-3xl: 2.25rem;
-  --leading-tight: 1.25;
-  --leading-normal: 1.55;
-
-  /* spacing (4px grid) */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-  --space-12: 3rem;
-  --space-16: 4rem;
-
-  /* shape and layout */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-full: 999px;
-  --container-max: 1200px;
-  --focus-ring-width: 3px;
-  --duration-fast: 120ms;
-  --duration-normal: 200ms;
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-}
-
 :root,
 [data-theme="light"] {
-  --color-bg: #f6f7f9;
-  --color-surface: #ffffff;
-  --color-surface-muted: #eff2f5;
-  --color-text: #0e1a22;
-  --color-text-muted: #5b6873;
-  --color-border: #e1e6eb;
-  --color-border-strong: #7e8b96;
-  --color-primary: #0f6168;
-  --color-primary-contrast: #ffffff;
-  --color-success: #1a7f37;
-  --color-danger: #b42318;
-  --color-warning: #8a5a0b;
-  --color-focus: #2c5d8f;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
-  --shadow-md: 0 4px 16px rgb(0 0 0 / 0.08);
+  color-scheme: light;
+  --color-navy: #142B45;
+  --color-blue: #168568;
+  --color-on-blue: #FFFFFF;
+  --color-teal: #5EB49B;
+  --color-background: #F5F7FA;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F0F6F4;
+  --color-input-fill: #F8FAFB;
+  --color-track: #E2EBE8;
+  --color-primary-text: #1E2E3D;
+  --color-secondary-text: #667684;
+  --color-success: #168568;
+  --color-warning: #A56608;
+  --color-warning-surface: #FFF4DF;
+  --color-warning-border: #F0D89C;
+  --color-error: #B63A3A;
+  --color-info: #416887;
+  --color-border: #E0E7E8;
+  --color-hero: #142B45;
+  --color-hero-gradient-start: #08796F;
+  --color-hero-gradient-end: #066B63;
+  --color-hero-muted: #DCE5EF;
+  --color-hero-accent: #B5D9CE;
 }
 
 [data-theme="dark"] {
-  --color-bg: #0e1a22;
-  --color-surface: #1a2730;
-  --color-surface-muted: #2a3741;
-  --color-text: #f6f7f9;
-  --color-text-muted: #b4c2cb;
-  --color-border: #2a3741;
-  --color-border-strong: #7e8b96;
-  --color-primary: #7bb0b5;
-  --color-primary-contrast: #072d31;
-  --color-success: #4ade80;
-  --color-danger: #f87171;
-  --color-warning: #fbbf24;
-  --color-focus: #8fb7bb;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-md: 0 4px 16px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+  --color-navy: #EEF3F6;
+  --color-blue: #3CC29A;
+  --color-on-blue: #06231B;
+  --color-teal: #5EB49B;
+  --color-background: #0F1720;
+  --color-surface: #17222D;
+  --color-surface-raised: #1E2B37;
+  --color-input-fill: #1B2732;
+  --color-track: #24323F;
+  --color-primary-text: #D9E2E8;
+  --color-secondary-text: #93A4B3;
+  --color-success: #5BD6AD;
+  --color-warning: #E6A94A;
+  --color-warning-surface: #2E2614;
+  --color-warning-border: #5A4720;
+  --color-error: #F07A7A;
+  --color-info: #8FB3D1;
+  --color-border: #263443;
+  --color-hero: #1B2B3A;
+  --color-hero-gradient-start: #125E54;
+  --color-hero-gradient-end: #0B3B37;
+  --color-hero-muted: #C9D6E0;
+  --color-hero-accent: #9FD8C6;
 }
 
 [data-theme="rose"] {
-  --color-bg: #fdf6f7;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f8e9ec;
-  --color-text: #2a1519;
-  --color-text-muted: #6e4a52;
-  --color-border: #efd5db;
-  --color-border-strong: #9a7480;
-  --color-primary: #9d2c4b;
-  --color-primary-contrast: #ffffff;
-  --color-success: #1a7f37;
-  --color-danger: #b42318;
-  --color-warning: #8a5a0b;
-  --color-focus: #9d2c4b;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
-  --shadow-md: 0 4px 16px rgb(0 0 0 / 0.08);
+  color-scheme: light;
+  --color-navy: #4A1D3F;
+  --color-blue: #C2185B;
+  --color-on-blue: #FFFFFF;
+  --color-teal: #8E3BB5;
+  --color-background: #FFF6F9;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #FDEEF3;
+  --color-input-fill: #FFFAFC;
+  --color-track: #F6E1EA;
+  --color-primary-text: #3A2433;
+  --color-secondary-text: #7D6573;
+  --color-success: #168568; /* Flutter: #1F8A5B (154deg, yellowish); proposed bluer equivalent */
+  --color-warning: #A56608;
+  --color-warning-surface: #FFF4DF;
+  --color-warning-border: #F0D89C;
+  --color-error: #B63A3A;
+  --color-info: #6B4C8A;
+  --color-border: #F3DCE5;
+  --color-hero: #5B1F4F;
+  --color-hero-gradient-start: #D6336C;
+  --color-hero-gradient-end: #8E3BB5;
+  --color-hero-muted: #F6DDEA;
+  --color-hero-accent: #FFC2DA;
+}
+
+/* Theme-independent tokens */
+:root {
+  /* derived tints (follow the theme) */
+  --color-blue-8: color-mix(in srgb, var(--color-blue) 8%, transparent);
+  --color-blue-10: color-mix(in srgb, var(--color-blue) 10%, transparent);   /* chip selected, compact tile icon bg */
+  --color-blue-11: color-mix(in srgb, var(--color-blue) 11%, transparent);   /* calculator tile icon bg */
+  --color-blue-12: color-mix(in srgb, var(--color-blue) 12%, transparent);   /* nav indicator, slider overlay */
+  --color-teal-14: color-mix(in srgb, var(--color-teal) 14%, transparent);   /* spotlight illustration bg */
+  --color-teal-18: color-mix(in srgb, var(--color-teal) 18%, transparent);   /* spotlight eyebrow icon bg */
+  --color-teal-24: color-mix(in srgb, var(--color-teal) 24%, transparent);   /* landing hero big icon */
+  --color-white-6: rgba(255, 255, 255, 0.06);   /* landing hero right panel */
+  --color-white-10: rgba(255, 255, 255, 0.10);  /* hero panel border */
+  --color-white-14: rgba(255, 255, 255, 0.14);  /* portfolio summary metric chips */
+  --color-white-20: rgba(255, 255, 255, 0.20);  /* return toggle fill */
+  --color-white-35: rgba(255, 255, 255, 0.35);  /* return toggle border */
+
+  --sakhi-gradient: linear-gradient(135deg, #FFB020 0%, #FF6A3D 100%);
+  --shadow-sakhi: 0 6px 18px rgba(255, 106, 61, 0.45);
+  --shadow-spotlight: 0 10px 22px rgba(20, 43, 69, 0.08);
+  --shadow-menu: 0 2px 6px 2px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(0, 0, 0, 0.30); /* M3 elevation 3-4: popup menus */
+  --shadow-button: 0 1px 2px rgba(0, 0, 0, 0.30), 0 1px 3px 1px rgba(0, 0, 0, 0.15); /* M3 level 1: ElevatedButton */
+  --chart-3: #5EB49B;
+  --chart-4: #8A6FAF;
+  --chart-5: #E0A448;
+  --chart-6: #5B91B8;
+
+  /* typography */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+
+  /* radii */
+  --radius-xs: 4px;    /* progress bar ends, sakhi bubble tail corner */
+  --radius-sm: 8px;    /* Core Pick tag, step InkWell */
+  --radius-chip: 10px; /* chips, compact action tile, logo plate in dark */
+  --radius-md: 12px;   /* inputs, buttons (elevated/outlined/icon), popup menu, snackbar, info cards, source note */
+  --radius-filled: 14px; /* FilledButton, disclaimers, metric chips in calculator, invest summary */
+  --radius-lg: 16px;   /* cards, dialogs, metric tile, chat bubble, advisor note */
+  --radius-panel: 18px; /* calculator panels, unavailable panel, advisor card, landing hero inner panel */
+  --radius-xl: 20px;   /* hero/spotlight panels, bottom-sheet top corners, landing hero */
+  --radius-pill: 999px;
+
+  /* spacing scale actually used in Flutter (px) */
+  --space-2: 2px; --space-4: 4px; --space-6: 6px; --space-8: 8px; --space-10: 10px;
+  --space-12: 12px; --space-14: 14px; --space-16: 16px; --space-18: 18px; --space-20: 20px;
+  --space-24: 24px; --space-28: 28px; --space-36: 36px;
+
+  /* layout */
+  --bp-mobile: 600px;      /* < 600 = compact type + tighter padding */
+  --bp-rail: 900px;        /* >= 900 = side navigation rail instead of bottom bar */
+  --bp-rail-extended: 1200px; /* >= 1200 = rail with labels + logo */
+  --appbar-height: 56px;
+  --navbar-height: 80px;   /* M3 NavigationBar */
+  --rail-width: 80px;
+  --rail-width-extended: 216px;
+  --content-max: 1120px;
+}
+
+/* ---- Additions: typography scale, focus, motion, legacy aliases ---- */
+:root {
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+
+  /* type scale (>= 600px). Compact overrides are applied in the media query below. */
+  --fs-headline-l: 36px; --lh-headline-l: 1.15;
+  --fs-headline-m: 30px; --lh-headline-m: 1.2;
+  --fs-headline-s: 24px; --lh-headline-s: 1.25;
+  --fs-title-l: 20px; --lh-title-l: 1.3;
+  --fs-title-m: 16px; --lh-title-m: 1.4;
+  --fs-title-s: 14px; --lh-title-s: 1.35;
+  --fs-body-l: 16px; --lh-body-l: 1.55;
+  --fs-body-m: 14px; --lh-body-m: 1.5;
+  --fs-body-s: 12px; --lh-body-s: 1.45;
+
+  --tap: 44px; /* minimum touch target */
+  --control-h: 48px;
+
+  /* shadows (everything else is flat + 1px border) */
+  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--color-blue) 28%, transparent);
+  --shadow-sheet: 0 -8px 32px rgba(20, 43, 69, 0.16);
+  --shadow-modal: 0 24px 64px rgba(20, 43, 69, 0.28);
+
+  --focus-ring-width: 2px;
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --z-header: 30;
+  --z-nav: 30;
+  --z-overlay: 60;
+  --z-toast: 80;
+
+  /* legacy aliases (older placeholder code); prefer the --color-* roles above */
+  --color-bg: var(--color-background);
+  --color-text: var(--color-primary-text);
+  --color-text-muted: var(--color-secondary-text);
+  --color-primary: var(--color-blue);
+  --color-primary-contrast: var(--color-on-blue);
+  --color-danger: var(--color-error);
+  --color-focus: var(--color-blue);
+  --radius-full: var(--radius-pill);
+  --container-max: var(--content-max);
+}
+
+@media (max-width: 599.98px) {
+  :root {
+    --fs-headline-l: 30px; --lh-headline-l: 1.1;
+    --fs-headline-m: 26px; --lh-headline-m: 1.15;
+    --fs-headline-s: 22px; --lh-headline-s: 1.2;
+    --fs-title-l: 18px; --lh-title-l: 1.25;
+    --fs-title-m: 15px; --lh-title-m: 1.35;
+    --fs-body-l: 15px; --lh-body-l: 1.4;
+    --fs-body-m: 14px; --lh-body-m: 1.4;
+    --fs-body-s: 12px; --lh-body-s: 1.35;
+  }
+}
+
+[data-theme="dark"] {
+  --shadow-sheet: 0 -8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.6);
+  --shadow-spotlight: 0 10px 22px rgba(0, 0, 0, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-normal: 0.01ms;
+    --duration-slow: 0.01ms;
+  }
 }

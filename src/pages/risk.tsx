@@ -1,5 +1,5 @@
-import { Placeholder } from "@/components/Placeholder";
+import { InfoPage } from "@/components/shell/InfoPage";
 
 export default function RiskPage() {
-  return <Placeholder title="Risk disclosure" />;
+  return <InfoPage ns="risk" />;
 }

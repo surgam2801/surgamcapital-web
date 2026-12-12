@@ -1,5 +1,5 @@
-import { Placeholder } from "@/components/Placeholder";
+import { InfoPage } from "@/components/shell/InfoPage";
 
 export default function PrivacyPage() {
-  return <Placeholder title="Privacy policy" />;
+  return <InfoPage ns="privacy" />;
 }

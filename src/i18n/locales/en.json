@@ -1,35 +1,308 @@
 {
+  "navHome": "Home",
+  "navExplore": "Explore",
+  "navPortfolio": "Portfolio",
+  "navGoals": "Goals",
+  "navLearn": "Learn",
+  "navProfile": "Profile",
+  "sakhiName": "Sakhi",
+  "sakhiTooltip": "Ask Sakhi, your Surgam Capital assistant",
+  "sakhiSubtitle": "Surgam Capital assistant",
+  "sakhiIntro": "Namaste, I’m Sakhi! Ask me a quick question, or talk to the Surgam Capital team about investing.",
+  "sakhiHint": "Ask Sakhi a question",
+  "sakhiDisclaimer": "Sakhi shares general information, not investment advice.",
+  "sakhiTyping": "Sakhi is typing…",
+  "sakhiCallback": "Request a callback",
+  "sakhiAdvisor": "Chat with advisor",
+  "sakhiAskKyc": "KYC status",
+  "sakhiAskSip": "How do I start a SIP?",
+  "sakhiAskPause": "Pause or stop a SIP",
+  "sakhiAskRedeem": "Redeem my money",
+  "sakhiAskNav": "NAV cut-off time",
+  "sakhiAskTax": "Tax statement",
+  "sakhiAskCharges": "Charges",
+  "callbackTitle": "Request a callback",
+  "callbackAbout": "About",
+  "callbackWhen": "When",
+  "callbackBook": "Book callback",
+  "mobileNumber": "Mobile number",
+  "goodMorning": "Good morning",
+  "tax": "Tax",
+  "redeem": "Redeem",
+  "allGoals": "All goals",
+  "family": "Family",
+  "currentValueSample": "Current value · SAMPLE DATA",
+  "invested": "Invested",
+  "gain": "Gain",
+  "monthlySip": "Monthly SIP",
+  "xirrNote": "*XIRR is an illustrative demo assumption, not computed performance.",
+  "yourGoals": "Your goals",
+  "seeAll": "See all",
+  "assetMixSample": "Asset mix (sample)",
+  "rebalanceSuggested": "Rebalance suggested.",
+  "equityAboveTarget": "Equity is {{gap}}% above your {{target}}% target.",
+  "review": "Review",
+  "holdings": "Holdings",
+  "noActiveSip": "No active SIP",
+  "sipWithStatus": "SIP {{amount}} · {{status}}",
+  "statusActive": "active",
+  "statusUpcoming": "upcoming",
+  "sips": "SIPs",
+  "orders": "Orders",
+  "transactions": "Transactions",
+  "allocation": "Allocation",
+  "yourAdvisor": "Your advisor: {{name}}",
+  "nextReview": "Next review: {{date}}",
+  "callAdvisor": "Call your advisor",
+  "messageAdvisor": "Message your advisor",
+  "samplePortfolio": "Sample portfolio",
+  "samplePortfolioNote": "Fictional records and values; no real orders are placed.",
+  "goalOnTrack": "{{year}} · on track",
+  "goalAddPerMonth": "{{year}} · add {{amount}}/mo",
+  "goalProgress": "{{percent}}% of {{target}}",
+  "goalTarget": "Target",
+  "goalSaved": "Saved",
+  "goalProgressLabel": "Progress",
+  "goalByYear": "By {{year}} · {{years}} years left",
+  "goalDueNow": "By {{year}} · due now",
+  "goalStatusOnTrack": "On track",
+  "goalBehindBy": "Behind by {{amount}}/mo",
+  "goalSipNotStarted": "SIP not started",
+  "goalSipNeeded": "SIP needed",
+  "goalTargetAmount": "Target amount",
+  "goalSavedSoFar": "Saved so far",
+  "goalNotStarted": "Not started",
+  "goalFunds": "Funds for this goal",
+  "goalShareOfSip": "{{assetClass}} · {{percent}}% of SIP",
+  "goalAddToStayOnTrack": "Add {{amount}}/mo to stay on track",
+  "goalStartSip": "Start SIP · {{amount}}/mo",
+  "goalNotFound": "This goal could not be found.",
+  "perMonth": "{{amount}}/mo",
+  "languageTitle": "Language · भाषा",
+  "languageIntro": "Choose how the app speaks to you. You can change this any time, and your advisor can see which language you prefer.",
+  "languageNote": "Menus, goals and the assistant change language. Scheme names, NAV figures and legal risk warnings stay as filed with SEBI and AMCs.",
+  "languageApply": "Apply language",
+  "languageLink": "Language",
+  "languageLinkSubtitle": "English, हिन्दी, मराठी",
+  "appearanceTitle": "Appearance",
+  "appearanceLink": "Appearance",
+  "appearanceLinkSubtitle": "Light, Dark, Rose",
+  "appearanceIntro": "Choose how the app looks. It applies at once and is remembered on this phone.",
+  "themeLight": "Light",
+  "themeLightNote": "Teal and navy on a clean light background.",
+  "themeDark": "Dark",
+  "themeDarkNote": "Easier on the eyes at night.",
+  "themeRose": "Rose",
+  "themeRoseNote": "Rose and violet on a soft blush background.",
   "app": {
-    "name": "Surgam",
+    "name": "Surgam Capital",
     "skipToContent": "Skip to main content",
     "loading": "Loading…"
   },
-  "nav": {
-    "home": "Home",
-    "explore": "Explore",
-    "funds": "Funds",
-    "calculators": "Calculators",
-    "education": "Learn",
-    "dashboard": "Dashboard",
-    "login": "Sign in",
-    "logout": "Sign out"
-  },
-  "settings": {
-    "appearance": "Appearance",
+  "shell": {
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "authMenuTooltip": "Sign in or sign up",
+    "signOut": "Sign out",
+    "primaryNav": "Primary",
+    "mobileNav": "Main tabs",
+    "footerNav": "Legal and company",
+    "settings": "Settings",
     "language": "Language",
-    "theme": {
-      "system": "System",
-      "light": "Light",
-      "dark": "Dark",
-      "rose": "Rose"
-    }
+    "theme": "Theme",
+    "investorMenu": "Investor menu",
+    "investorHome": "Investor home",
+    "goHome": "Surgam Capital home"
+  },
+  "footer": {
+    "risk": "Mutual fund investments are subject to market risks. Read all scheme-related documents carefully before investing.",
+    "about": "About Us",
+    "contact": "Contact Us",
+    "privacy": "Privacy Policy",
+    "terms": "Terms and Conditions",
+    "riskDisclosure": "Risk Disclosure",
+    "faqs": "FAQs",
+    "copyright": "© 2026 Surgam Capital"
+  },
+  "common": {
+    "close": "Close",
+    "retry": "Try again",
+    "back": "Back",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "dismiss": "Dismiss notification",
+    "loading": "Loading…",
+    "noValue": "—",
+    "sample": "SAMPLE",
+    "required": "Required",
+    "optional": "Optional",
+    "search": "Search",
+    "nothingForFilter": "Nothing to show for this filter.",
+    "emptyTitle": "Nothing here yet",
+    "errorTitle": "Something went wrong",
+    "errorBody": "Please try again in a moment.",
+    "goHome": "Go to home",
+    "readMore": "Read more"
+  },
+  "errors": {
+    "connection": "Unable to connect. Check your internet connection and try again."
   },
   "notFound": {
     "title": "Page not found",
-    "body": "The page you are looking for does not exist.",
+    "body": "The page you are looking for does not exist or has moved.",
     "home": "Go to home"
   },
   "placeholder": {
     "comingSoon": "This page is being rebuilt."
+  },
+  "info": {
+    "updated": "Last updated: December 2026",
+    "about": {
+      "title": "About Us",
+      "placeholder": "This page is being prepared. Company information will appear here soon."
+    },
+    "contact": {
+      "title": "Contact Us",
+      "intro": "We are happy to help with questions about using Surgam Capital.",
+      "supportTitle": "Questions about investing",
+      "supportBody": "Start with our frequently asked questions. They cover how SIPs work, how to track your investments and what to expect from mutual funds.",
+      "faqsLink": "Read the FAQs",
+      "noticeTitle": "Contact details",
+      "noticeBody": "Our team’s phone and email details will be published on this page when they are confirmed. We will never ask for your OTP, PIN or password.",
+      "scamTitle": "Stay safe",
+      "scamBody": "Surgam Capital staff will never ask you to share an OTP, password or card PIN. If someone does, do not respond."
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "intro": "This policy explains what information Surgam Capital collects, why we collect it and the choices you have.",
+      "sections": [
+        {
+          "h": "Information we collect",
+          "p": "When you create an account or complete KYC we may collect your name, mobile number, email address, PAN, date of birth and address. We also record how you use the app, such as pages visited and device type, to keep the service reliable."
+        },
+        {
+          "h": "How we use it",
+          "p": "We use your information to verify your identity, process investment requests, show your portfolio, send service messages and meet legal and regulatory duties. We do not sell your personal information."
+        },
+        {
+          "h": "Sharing",
+          "p": "We share information only with regulated partners needed to carry out your requests (for example registrars, KYC agencies and asset management companies), with service providers who work under confidentiality terms, and with authorities when the law requires it."
+        },
+        {
+          "h": "Security",
+          "p": "We use encryption in transit and access controls to protect your data. No system is perfectly secure, so please keep your OTP and password private."
+        },
+        {
+          "h": "Your choices",
+          "p": "You can ask to view or correct your information, and you can request deletion where the law allows. Records that regulations require us to keep are retained for the required period."
+        },
+        {
+          "h": "Changes to this policy",
+          "p": "We may update this policy from time to time. The date at the top shows the latest version."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms and Conditions",
+      "intro": "By using Surgam Capital you agree to the terms below. Please read them carefully.",
+      "sections": [
+        {
+          "h": "Using the service",
+          "p": "You must be an Indian resident aged 18 or above to invest. You are responsible for keeping your sign-in details confidential and for activity on your account."
+        },
+        {
+          "h": "Information, not advice",
+          "p": "Content, calculators and assistants on Surgam Capital give general information and illustrative estimates. They are not personalised investment advice."
+        },
+        {
+          "h": "Orders and execution",
+          "p": "Investment requests are subject to KYC checks, scheme rules, cut-off times and applicable law. Units are allotted at the NAV applicable on the allotment date."
+        },
+        {
+          "h": "Accuracy",
+          "p": "We work to keep information accurate, but scheme data may be delayed or contain errors. Always check the scheme documents before you invest."
+        },
+        {
+          "h": "Acceptable use",
+          "p": "You must not misuse the service, attempt to access other users’ data, or interfere with its operation."
+        },
+        {
+          "h": "Limits of liability",
+          "p": "To the extent the law allows, Surgam Capital is not liable for losses arising from market movements, service interruptions beyond our control, or reliance on illustrative figures."
+        },
+        {
+          "h": "Changes",
+          "p": "We may update these terms. Continued use after an update means you accept the revised terms."
+        }
+      ]
+    },
+    "risk": {
+      "title": "Risk Disclosure",
+      "intro": "Mutual fund investments are subject to market risks. Read all scheme-related documents carefully before investing.",
+      "sections": [
+        {
+          "h": "Market risk",
+          "p": "The value of your units can go up or down with the market. You may get back less than you invested."
+        },
+        {
+          "h": "No guaranteed returns",
+          "p": "Past performance does not guarantee future returns. Projections and calculators on this site are illustrations based on assumptions you enter, not promises."
+        },
+        {
+          "h": "Scheme-specific risks",
+          "p": "Equity, debt and hybrid schemes carry different risks, including credit, interest-rate, liquidity and concentration risk. Check the riskometer and the scheme information document."
+        },
+        {
+          "h": "Costs",
+          "p": "Expense ratios, exit loads and taxes reduce your returns. Direct plans usually have lower expenses than regular plans."
+        },
+        {
+          "h": "Sample data",
+          "p": "Figures labelled SAMPLE are fictional and shown for demonstration only. No real orders are placed."
+        },
+        {
+          "h": "Seek advice",
+          "p": "If you are unsure whether a scheme suits you, speak to a qualified financial adviser."
+        }
+      ]
+    },
+    "faqs": {
+      "title": "Frequently asked questions",
+      "intro": "Plain answers to common questions about mutual funds and using Surgam Capital.",
+      "items": [
+        {
+          "q": "What is a mutual fund?",
+          "a": "A mutual fund pools money from many investors and invests it in shares, bonds or other assets. A professional fund manager runs it, and you own units that reflect your share of the fund."
+        },
+        {
+          "q": "What is a SIP?",
+          "a": "A Systematic Investment Plan lets you invest a fixed amount at regular intervals, usually monthly. It builds the habit of investing and averages your purchase cost over time."
+        },
+        {
+          "q": "What is NAV?",
+          "a": "Net Asset Value is the price of one unit of a scheme, calculated at the end of each business day. Your units are bought or sold at the applicable NAV."
+        },
+        {
+          "q": "What is the difference between Direct and Regular plans?",
+          "a": "Both invest in the same portfolio. Direct plans have a lower expense ratio because they pay no distributor commission, so they usually deliver slightly higher returns over time."
+        },
+        {
+          "q": "Are mutual fund returns guaranteed?",
+          "a": "No. Returns are linked to the market and can be higher or lower than expected. Past performance does not guarantee future returns."
+        },
+        {
+          "q": "What is KYC and why is it needed?",
+          "a": "Know Your Customer is a one-time identity check required by regulation before you invest. You will need your PAN and Aadhaar."
+        },
+        {
+          "q": "Can I stop or pause a SIP?",
+          "a": "Yes. You can pause or stop a SIP at any time, subject to the scheme’s rules and the notice period of your bank mandate."
+        },
+        {
+          "q": "How long should I stay invested?",
+          "a": "It depends on your goal. Equity funds are generally suited to horizons of five years or more, while debt funds can suit shorter horizons."
+        }
+      ]
+    }
   }
 }
