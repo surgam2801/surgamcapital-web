@@ -1,0 +1,95 @@
+/*
+ * Design tokens. PLACEHOLDER VALUES: the real palette, type scale and spacing are filled in later.
+ * Themes are selected with <html data-theme="light|dark|rose"> (see src/theme/ThemeProvider.tsx).
+ * Components must use these variables, never raw colours.
+ */
+:root {
+  /* typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --leading-tight: 1.25;
+  --leading-normal: 1.55;
+
+  /* spacing (4px grid) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* shape and layout */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+  --container-max: 1200px;
+  --focus-ring-width: 3px;
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root,
+[data-theme="light"] {
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eff2f5;
+  --color-text: #0e1a22;
+  --color-text-muted: #5b6873;
+  --color-border: #e1e6eb;
+  --color-border-strong: #7e8b96;
+  --color-primary: #0f6168;
+  --color-primary-contrast: #ffffff;
+  --color-success: #1a7f37;
+  --color-danger: #b42318;
+  --color-warning: #8a5a0b;
+  --color-focus: #2c5d8f;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 0.08);
+}
+
+[data-theme="dark"] {
+  --color-bg: #0e1a22;
+  --color-surface: #1a2730;
+  --color-surface-muted: #2a3741;
+  --color-text: #f6f7f9;
+  --color-text-muted: #b4c2cb;
+  --color-border: #2a3741;
+  --color-border-strong: #7e8b96;
+  --color-primary: #7bb0b5;
+  --color-primary-contrast: #072d31;
+  --color-success: #4ade80;
+  --color-danger: #f87171;
+  --color-warning: #fbbf24;
+  --color-focus: #8fb7bb;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 0.5);
+}
+
+[data-theme="rose"] {
+  --color-bg: #fdf6f7;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8e9ec;
+  --color-text: #2a1519;
+  --color-text-muted: #6e4a52;
+  --color-border: #efd5db;
+  --color-border-strong: #9a7480;
+  --color-primary: #9d2c4b;
+  --color-primary-contrast: #ffffff;
+  --color-success: #1a7f37;
+  --color-danger: #b42318;
+  --color-warning: #8a5a0b;
+  --color-focus: #9d2c4b;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 0.08);
+}

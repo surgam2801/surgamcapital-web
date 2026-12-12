@@ -1,0 +1,35 @@
+{
+  "app": {
+    "name": "Surgam",
+    "skipToContent": "Skip to main content",
+    "loading": "Loading…"
+  },
+  "nav": {
+    "home": "Home",
+    "explore": "Explore",
+    "funds": "Funds",
+    "calculators": "Calculators",
+    "education": "Learn",
+    "dashboard": "Dashboard",
+    "login": "Sign in",
+    "logout": "Sign out"
+  },
+  "settings": {
+    "appearance": "Appearance",
+    "language": "Language",
+    "theme": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark",
+      "rose": "Rose"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you are looking for does not exist.",
+    "home": "Go to home"
+  },
+  "placeholder": {
+    "comingSoon": "This page is being rebuilt."
+  }
+}

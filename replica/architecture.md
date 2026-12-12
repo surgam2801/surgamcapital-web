@@ -4,7 +4,7 @@ Keeps the stack the project already has.
 
 | layer | choice | why |
 | --- | --- | --- |
-| web + mobile | Expo Router (React Native + react-native-web) | one codebase for web/desktop and Android/iOS, already in place |
+| web | Vite + React 19 SPA, react-router v7, TanStack Query + tRPC client, plain CSS tokens, i18next | standard web stack; replaced Expo Router + react-native-web (mobile app dropped for now) |
 | API | Express + tRPC 11 (`server/`) | already in place, end-to-end types |
 | database | MySQL via Drizzle (`drizzle/schema.ts`) when `DATABASE_URL` is set; local JSON store otherwise | lets the app run on a laptop with no DB server |
 | market data | AMFI daily NAV file (public) for scheme master + latest NAV; public NAV history by AMFI code for charts and returns | free, official, no partner contract needed |
@@ -35,4 +35,4 @@ Calculators and tax-harvest maths live in `shared/mf/calc.ts`, shared by server 
 3. Data layer: AMFI import → search/scheme/history → fund detail
 4. Invest loop: sign in → order → dashboard
 5. Explore tools and calculators
-6. Verify on web (desktop/phone widths), rebuild APK
+6. Verify on web (desktop/phone widths)
