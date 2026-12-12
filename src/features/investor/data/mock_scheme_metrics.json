@@ -1,0 +1,2375 @@
+{
+  "source": "MOCK_PREVIEW",
+  "note": "Synthetic UI preview values only; not actual performance, risk, expense ratios, SIP minimums, or investment advice. Production values should come from the backend/database.",
+  "schemes": {
+    "119769": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 0.49,
+      "minimumSip": 100,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 20.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 18.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "119507": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 1.47,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 10.3,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 10.6,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "118866": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 0.6,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 17.7,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 17.4,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "118883": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 1.28,
+      "minimumSip": 500,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 8.9,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 9.9,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "119564": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 1.39,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 9.7,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 9.1,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "154477": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 0.39,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 9.9,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 9.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "118870": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 0.46,
+      "minimumSip": 100,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 22.2,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 19.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "118872": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 0.57,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 18.1,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 17.1,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "148921": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 0.31,
+      "minimumSip": 100,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 19.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 17.0,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "118868": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 1.09,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 20.1,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 19.9,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "154215": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 1.03,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 17.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 18.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "118481": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 1.18,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 19.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 18.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "154600": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 1.21,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 13.0,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 10.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "129312": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 1.17,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 14.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 14.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "120503": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 1.03,
+      "minimumSip": 100,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 13.0,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 12.4,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "151796": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 1.6,
+      "minimumSip": 500,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 16.1,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 15.4,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "131580": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 0.5,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 16.9,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 17.9,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "154841": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 0.46,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 17.2,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 17.0,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "120465": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 1.33,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 12.2,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 10.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "150404": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 0.41,
+      "minimumSip": 500,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 17.2,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 17.2,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "149383": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 0.56,
+      "minimumSip": 100,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 18.7,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 16.6,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "151816": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 0.75,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 16.0,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 13.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "125354": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 1.52,
+      "minimumSip": 500,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 13.1,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 11.1,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "149318": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 0.67,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 15.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 14.9,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "149166": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 0.35,
+      "minimumSip": 100,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 11.4,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 10.3,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "154366": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 1.4,
+      "minimumSip": 500,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 14.2,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 12.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "154301": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 0.27,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 21.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 20.9,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "118881": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 0.68,
+      "minimumSip": 500,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 20.4,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 18.7,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "141950": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 1.05,
+      "minimumSip": 100,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 11.6,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 9.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "142417": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 1.07,
+      "minimumSip": 100,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 15.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 13.4,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "129008": {
+      "riskometer": "MODERATE",
+      "expenseRatio": 0.42,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 6.0,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 6.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "119533": {
+      "riskometer": "MODERATE",
+      "expenseRatio": 0.17,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 4.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 5.4,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "134387": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.92,
+      "minimumSip": 100,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 6.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 6.9,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "134494": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.22,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 5.3,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 5.7,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "153206": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.28,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 5.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 5.6,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "153570": {
+      "riskometer": "LOW_TO_MODERATE",
+      "expenseRatio": 0.65,
+      "minimumSip": 100,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 5.1,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 5.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "101642": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.33,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 7.6,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 5.9,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "147996": {
+      "riskometer": "MODERATE",
+      "expenseRatio": 0.28,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 4.6,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 5.4,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "128006": {
+      "riskometer": "MODERATE",
+      "expenseRatio": 0.65,
+      "minimumSip": 500,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 4.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 5.7,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "119876": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.84,
+      "minimumSip": 500,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 6.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 5.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "118384": {
+      "riskometer": "MODERATE",
+      "expenseRatio": 0.16,
+      "minimumSip": 100,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 4.7,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 6.0,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "145486": {
+      "riskometer": "LOW_TO_MODERATE",
+      "expenseRatio": 0.95,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 5.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 6.9,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "119498": {
+      "riskometer": "MODERATE",
+      "expenseRatio": 0.26,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 7.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 5.7,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "145034": {
+      "riskometer": "MODERATE",
+      "expenseRatio": 0.53,
+      "minimumSip": 100,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 7.1,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 5.2,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "152741": {
+      "riskometer": "LOW_TO_MODERATE",
+      "expenseRatio": 0.82,
+      "minimumSip": 500,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 7.0,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 7.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "153451": {
+      "riskometer": "LOW_TO_MODERATE",
+      "expenseRatio": 0.83,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 4.6,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 5.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "120606": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.74,
+      "minimumSip": 100,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 3.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 5.0,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "118387": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.38,
+      "minimumSip": 500,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 7.7,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 8.1,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "119550": {
+      "riskometer": "MODERATE",
+      "expenseRatio": 0.54,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 6.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 5.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "141588": {
+      "riskometer": "MODERATE",
+      "expenseRatio": 0.29,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 7.3,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 8.2,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "130314": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.16,
+      "minimumSip": 100,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 9.0,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 8.0,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "122715": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.9,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 6.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 6.4,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "122646": {
+      "riskometer": "MODERATE",
+      "expenseRatio": 0.16,
+      "minimumSip": 100,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 4.1,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 5.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "119605": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.24,
+      "minimumSip": 500,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 3.9,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 5.0,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "125345": {
+      "riskometer": "LOW_TO_MODERATE",
+      "expenseRatio": 0.81,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 6.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 5.4,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "150484": {
+      "riskometer": "MODERATE",
+      "expenseRatio": 0.3,
+      "minimumSip": 100,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 6.3,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 7.2,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "119539": {
+      "riskometer": "MODERATE",
+      "expenseRatio": 0.59,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 4.6,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 5.3,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "119657": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.24,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 6.7,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 5.0,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "119511": {
+      "riskometer": "MODERATE",
+      "expenseRatio": 0.78,
+      "minimumSip": 500,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 9.7,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 8.2,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "154413": {
+      "riskometer": "LOW_TO_MODERATE",
+      "expenseRatio": 0.14,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 8.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 6.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "154805": {
+      "riskometer": "MODERATE",
+      "expenseRatio": 0.86,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 6.7,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 5.0,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "120510": {
+      "riskometer": "MODERATE",
+      "expenseRatio": 0.62,
+      "minimumSip": 500,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 4.6,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 5.2,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "119501": {
+      "riskometer": "MODERATE",
+      "expenseRatio": 0.78,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 7.4,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 6.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "119523": {
+      "riskometer": "MODERATE",
+      "expenseRatio": 0.14,
+      "minimumSip": 100,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 7.1,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 6.2,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "151435": {
+      "riskometer": "MODERATE",
+      "expenseRatio": 0.59,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 6.4,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 6.0,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "140086": {
+      "riskometer": "LOW_TO_MODERATE",
+      "expenseRatio": 0.91,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 6.2,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 7.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "146701": {
+      "riskometer": "MODERATE",
+      "expenseRatio": 0.56,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 5.1,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 6.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "154886": {
+      "riskometer": "MODERATE",
+      "expenseRatio": 0.76,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 8.1,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 7.9,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "123646": {
+      "riskometer": "MODERATE",
+      "expenseRatio": 0.61,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 7.7,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 8.1,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "135762": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 1.54,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 7.4,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 6.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "154497": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.35,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 15.0,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 13.3,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "103028": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 1.14,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 14.9,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 14.3,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "140382": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.86,
+      "minimumSip": 100,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 11.7,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 9.9,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "119526": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 1.33,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 5.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 6.7,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "154417": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.66,
+      "minimumSip": 500,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 10.9,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 8.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "118491": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 1.52,
+      "minimumSip": 500,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 13.0,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 13.6,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "153376": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.89,
+      "minimumSip": 500,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 6.4,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 7.3,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "132995": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 1.39,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 5.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 6.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "151307": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 1.13,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 8.6,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 9.2,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "120517": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 1.35,
+      "minimumSip": 500,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 8.9,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 8.6,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "130773": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 1.52,
+      "minimumSip": 100,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 11.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 11.9,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "141642": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 1.07,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 8.3,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 8.4,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "152076": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.63,
+      "minimumSip": 500,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 11.7,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 11.4,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "120705": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 1.47,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 9.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 10.6,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "135120": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 1.37,
+      "minimumSip": 500,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 13.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 13.6,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "153774": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.83,
+      "minimumSip": 500,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 14.4,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 14.4,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "101098": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.34,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 9.6,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 9.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "154793": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.89,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 9.1,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 8.9,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "154436": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.44,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 13.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 13.3,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "154437": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.61,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 11.9,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 10.0,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "154775": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 1.21,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 12.1,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 11.3,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "154697": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 1.31,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 8.3,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 6.7,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "132185": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 1.0,
+      "minimumSip": 500,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 8.6,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 9.2,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "146407": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.47,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 8.0,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 7.9,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "146575": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.35,
+      "minimumSip": 100,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 13.4,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 14.3,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "147825": {
+      "riskometer": "MODERATELY_HIGH",
+      "expenseRatio": 0.32,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 11.1,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 9.1,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "149379": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 0.98,
+      "minimumSip": 1000,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 17.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 15.9,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "153933": {
+      "riskometer": "HIGH",
+      "expenseRatio": 1.33,
+      "minimumSip": 500,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 9.6,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 10.1,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "153415": {
+      "riskometer": "HIGH",
+      "expenseRatio": 0.25,
+      "minimumSip": 100,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 9.6,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 7.6,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "149780": {
+      "riskometer": "HIGH",
+      "expenseRatio": 1.35,
+      "minimumSip": 500,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 13.0,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 10.6,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "152140": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 0.33,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 8.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 6.8,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "151961": {
+      "riskometer": "HIGH",
+      "expenseRatio": 0.82,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 10.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 11.0,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    },
+    "149291": {
+      "riskometer": "VERY_HIGH",
+      "expenseRatio": 0.27,
+      "minimumSip": 250,
+      "performance": [
+        {
+          "period": "3Y",
+          "value": 13.5,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        },
+        {
+          "period": "5Y",
+          "value": 12.7,
+          "status": "AVAILABLE",
+          "methodology": "MOCK_ILLUSTRATIVE",
+          "distributionsIncluded": false,
+          "dataSource": "MOCK_PREVIEW"
+        }
+      ]
+    }
+  }
+}

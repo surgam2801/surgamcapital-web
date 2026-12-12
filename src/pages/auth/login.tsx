@@ -1,27 +1,51 @@
-import { useState, type FormEvent } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
-import { isValidPhoneInput, saveOtpFlow, useAuth } from "@/lib/auth";
+import { useEffect, useState, type FormEvent } from "react";
+import { useTranslation } from "react-i18next";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Button } from "@/components/ui";
+import { saveOtpFlow, safeNext, useAuth } from "@/lib/auth";
 import { friendlyError } from "@/lib/mf/errors";
+import { AuthCard } from "@/features/investor/components/Sections";
+import { PhoneField } from "@/features/investor/components/Forms";
+import { AUTH_MODE } from "@/features/investor/config";
+import { signedInHome } from "@/features/investor/home-route";
+import { startFlow } from "@/features/investor/repos/auth-flow";
+import { validateMobile } from "@/features/investor/validators";
 
-/** Step 1 of sign-in: phone number. Minimal working form; real UI comes later. */
+/**
+ * Sign in (spec 5.3, option b): the API signs investors in with a mobile number and a one-time
+ * code, so the username/password pair of the mobile app is replaced by a mobile number field.
+ */
 export default function LoginPage() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [params] = useSearchParams();
-  const { requestOtp } = useAuth();
+  const { requestOtp, isAuthenticated } = useAuth();
   const [phone, setPhone] = useState("");
-  const [info, setInfo] = useState<string | null>(null);
+  const [touched, setTouched] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+  const next = params.get("next");
+
+  useEffect(() => {
+    if (isAuthenticated) void signedInHome().then((home) => navigate(safeNext(next, home), { replace: true }));
+  }, [isAuthenticated, navigate, next]);
+
+  const invalid = validateMobile(phone);
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
+    setTouched(true);
+    setMessage(null);
+    if (invalid) return;
     requestOtp.mutate(
       { phone },
       {
         onSuccess: (r) => {
           if (!r.ok) {
-            setInfo(`Please wait ${r.retryInSec} seconds before asking for another code.`);
+            setMessage(t("login.wait", { seconds: r.retryInSec }));
             return;
           }
-          saveOtpFlow({ phone, next: params.get("next") ?? undefined, devOtp: r.devOtp });
+          saveOtpFlow({ phone, next: next ?? undefined, devOtp: r.devOtp });
+          startFlow("signin");
           navigate("/otp");
         },
       },
@@ -29,27 +53,38 @@ export default function LoginPage() {
   }
 
   return (
-    <section>
-      <h1>Sign in or sign up</h1>
-      <p>Use your mobile number. We will send you a 6-digit code.</p>
-      <form onSubmit={onSubmit}>
-        <label htmlFor="phone">Mobile number</label>
-        <input
-          id="phone"
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel-national"
-          maxLength={14}
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-          autoFocus
-        />
-        <button type="submit" disabled={!isValidPhoneInput(phone) || requestOtp.isPending}>
-          Send code
-        </button>
+    <AuthCard>
+      <h1 className="t-headline-m">{t("login.title")}</h1>
+      <p className="t-body-m t-muted inv-gap-sm">{t("login.subtitle")}</p>
+      <form onSubmit={onSubmit} noValidate className="inv-form">
+        <PhoneField label={t("register.mobile")} placeholder={t("register.mobileHint")} value={phone} onValueChange={setPhone} error={touched && invalid ? t(invalid) : undefined} autoFocus />
+        {AUTH_MODE === "mock" ? (
+          <p className="inv-right">
+            <Link to="/forgot-password" className="inv-link">
+              {t("login.forgot")}
+            </Link>
+          </p>
+        ) : null}
+        {message ? (
+          <p role="status" className="inv-note">
+            {message}
+          </p>
+        ) : null}
+        {requestOtp.error ? (
+          <p role="alert" className="inv-error">
+            {friendlyError(requestOtp.error, t("login.error"))}
+          </p>
+        ) : null}
+        <Button type="submit" block loading={requestOtp.isPending}>
+          {t("login.otpSubmit")}
+        </Button>
       </form>
-      {info ? <p role="status">{info}</p> : null}
-      {requestOtp.error ? <p role="alert">{friendlyError(requestOtp.error)}</p> : null}
-    </section>
+      <p className="inv-center t-body-m">
+        <span className="t-muted">{t("login.newInvestor")}</span>{" "}
+        <Link to={next ? `/register?next=${encodeURIComponent(next)}` : "/register"} className="inv-link">
+          {t("login.createAccount")}
+        </Link>
+      </p>
+    </AuthCard>
   );
 }

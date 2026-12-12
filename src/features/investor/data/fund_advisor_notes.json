@@ -1,0 +1,53 @@
+{
+  "_source": "lib/features/mutual_funds/data/amfi_sample_mutual_fund_repository.dart (_sampleAdvisorNotes) - mock until advisors write them; keyed by browse subcategory",
+  "advisorNotes": {
+    "Large Cap": "A steady core holding in India’s largest companies, with smaller swings than mid or small cap funds.",
+    "Mid Cap": "Adds growth from mid-sized companies for goals at least 7 years away.",
+    "Small Cap": "A small, high-growth slice for long goals; expect big swings along the way.",
+    "Multi Cap": "Invests across large, mid and small companies in set proportions, so one fund covers the whole market.",
+    "Flexi Cap": "A core holding for long goals. It spreads across large, mid and small companies, so one fund can carry a 10 year goal.",
+    "Large & Mid Cap": "Balances the stability of large companies with the growth of mid-sized ones.",
+    "ELSS": "Saves tax under Section 80C while investing in equity. Money is locked in for 3 years.",
+    "Index": "A low-cost way to match the market index without fund manager calls.",
+    "Other Equity": "A focused equity strategy that complements your core funds.",
+    "Gold": "Adds gold to cushion your portfolio when equity markets fall.",
+    "International": "Spreads your money beyond India across global companies."
+  },
+  "exitLoad": {
+    "ELSS": "Nil (3 year lock-in)",
+    "default": "1% within 1 year"
+  },
+  "dataSourceLabel": "AMFI (captured sample)",
+  "browse": {
+    "groups": [
+      "Equity",
+      "Debt",
+      "Hybrid",
+      "SIF",
+      "Other"
+    ],
+    "comingSoonGroups": [
+      "Debt",
+      "Hybrid",
+      "SIF"
+    ],
+    "subcategories": {
+      "Equity": [
+        "Large Cap",
+        "Mid Cap",
+        "Small Cap",
+        "Multi Cap",
+        "Flexi Cap",
+        "Large & Mid Cap",
+        "ELSS",
+        "Index",
+        "Other Equity"
+      ],
+      "Other": [
+        "Gold",
+        "International"
+      ]
+    }
+  },
+  "mockNavHistory": "years = {1Y:1,3Y:3,5Y:5}; fundRate = (sample return for '{years}Y' or 10)/100; benchmarkRate = fundRate-0.02; end = latestNavDate; months = years*12; start = latestNav/(1+fundRate)^years; point(m) = start*(1+rate)^(m/12)*(m in {0,months} ? 1 : 1+0.025*sin(m*0.9+phase)); phase fund=0, benchmark=1.7; monthly points dated end-months+m"
+}

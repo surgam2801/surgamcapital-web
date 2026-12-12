@@ -1,0 +1,44 @@
+{
+  "_source": "lib/features/invest/data/invest_repository.dart (MockInvestRepository)",
+  "setup": {
+    "sipMandates": [
+      "UPI AutoPay · HDFC ••4821",
+      "eNACH · ICICI ••1093"
+    ],
+    "paymentMethods": [
+      "UPI · HDFC ••4821",
+      "Net banking · ICICI ••1093"
+    ],
+    "nominee": "Rohan Nair (spouse)",
+    "advisorName": "Rahul Kumar",
+    "advisorArn": "ARN-000000 (sample)"
+  },
+  "goalPlan": [
+    {
+      "schemeName": "[DEMO] Cedar Flexi Cap Fund",
+      "assetClass": "Equity",
+      "share": 0.6
+    },
+    {
+      "schemeName": "[DEMO] Harbor Mid Cap Fund",
+      "assetClass": "Equity",
+      "share": 0.26
+    },
+    {
+      "schemeName": "[DEMO] Willow Short Duration Fund",
+      "assetClass": "Debt",
+      "share": 0.14
+    }
+  ],
+  "orderOtpSentTo": "******3210",
+  "orderReferenceFormat": "SC-ORD-{1001 + number of orders placed so far}",
+  "nextSipDate": "Date(year, month, sipDay) if after today else same day next month",
+  "sipDayOptions": "1..28",
+  "defaultSipDay": 5,
+  "defaultAnnualStepUp": true,
+  "stepUpPercentWhenOn": 10,
+  "minimumAmount": {
+    "SIP": 500,
+    "LUMPSUM": 1000
+  }
+}

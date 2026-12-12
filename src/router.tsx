@@ -56,7 +56,11 @@ export const routes: RouteObject[] = [
       // Investor area (same paths as the mobile app)
       { path: "investor", ...page(() => import("@/pages/dashboard")) },
       { path: "investor/portfolio", ...page(() => import("@/pages/portfolio/index")) },
+      { path: "investor/portfolio/holding/:id", ...page(() => import("@/pages/portfolio/holding")) },
+      { path: "investor/portfolio/goal/:id", ...page(() => import("@/pages/portfolio/goal")) },
       { path: "investor/portfolio/:section", ...page(() => import("@/pages/portfolio/section")) },
+      { path: "investor/onboarding", ...page(() => import("@/pages/investor/onboarding")) },
+      { path: "assistant", ...page(() => import("@/pages/assistant")) },
       { path: "investor/watchlist", ...page(() => import("@/pages/watchlist")) },
       { path: "investor/invest", ...page(() => import("@/pages/invest")) },
 
@@ -64,6 +68,9 @@ export const routes: RouteObject[] = [
       { path: "login", ...page(() => import("@/pages/auth/login")) },
       { path: "otp", ...page(() => import("@/pages/auth/otp")) },
       { path: "register", ...page(() => import("@/pages/auth/register")) },
+      { path: "register/verify", ...page(() => import("@/pages/auth/otp")) },
+      { path: "forgot-password", ...page(() => import("@/pages/auth/forgot-password")) },
+      { path: "reset-password", ...page(() => import("@/pages/auth/reset-password")) },
 
       // Company, legal, settings
       { path: "about", ...page(() => import("@/pages/about")) },

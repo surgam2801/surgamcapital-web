@@ -1,77 +1,112 @@
-import { useState, type FormEvent } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
+import { useEffect, useState, type FormEvent } from "react";
+import { useTranslation } from "react-i18next";
+import { Link, useNavigate } from "react-router-dom";
+import { Button, EmptyState } from "@/components/ui";
 import { clearOtpFlow, displayPhone, readOtpFlow, safeNext, saveOtpFlow, useAuth } from "@/lib/auth";
 import { friendlyError } from "@/lib/mf/errors";
+import { trpc } from "@/lib/trpc";
+import { AuthCard } from "@/features/investor/components/Sections";
+import { OtpField } from "@/features/investor/components/Forms";
+import { signedInHome } from "@/features/investor/home-route";
+import { authFlowStore, RESEND_SECONDS, startFlow } from "@/features/investor/repos/auth-flow";
+import { validateOtp } from "@/features/investor/validators";
 
-/** Step 2 of sign-in: the 6-digit code. Minimal working form; real UI comes later. */
+/** OTP verification for sign-in (/otp) and sign-up (/register/verify), spec 5.4. */
 export default function OtpPage() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
-  const [flow, setFlow] = useState(readOtpFlow);
   const { requestOtp, verifyOtp } = useAuth();
+  const updateName = trpc.investor.updateName.useMutation();
+  const [flow] = useState(() => readOtpFlow());
+  const extra = authFlowStore.use();
+  const kind = extra?.kind ?? "signin";
   const [otp, setOtp] = useState("");
-  const [info, setInfo] = useState<string | null>(null);
+  const [touched, setTouched] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [now, setNow] = useState(() => Date.now());
 
-  if (!flow) return <Navigate to="/login" replace />;
-  const { phone } = flow;
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
 
-  function onSubmit(e: FormEvent) {
-    e.preventDefault();
-    verifyOtp.mutate(
-      { phone, otp },
-      {
-        onSuccess: () => {
-          clearOtpFlow();
-          navigate(safeNext(flow?.next), { replace: true });
-        },
-      },
+  if (!flow) {
+    return (
+      <AuthCard backTo="/login">
+        <EmptyState title={t("otp.titleSignIn")} description={t("otp.missingChallenge")} action={<Button to="/login">{t("otp.backToSignIn")}</Button>} />
+      </AuthCard>
     );
+  }
+
+  const phone10 = displayPhone(flow.phone);
+  const masked = `******${phone10.slice(-4)}`;
+  const secondsLeft = Math.max(0, Math.ceil(((extra?.resendAt ?? 0) - now) / 1000));
+  const invalid = validateOtp(otp);
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    setTouched(true);
+    setError(null);
+    if (invalid || !flow) return;
+    try {
+      await verifyOtp.mutateAsync({ phone: flow.phone, otp });
+      if (kind === "signup" && extra?.name) await updateName.mutateAsync({ name: extra.name }).catch(() => undefined);
+      clearOtpFlow();
+      authFlowStore.clear();
+      navigate(kind === "signup" ? "/investor/onboarding" : safeNext(flow.next, await signedInHome()), { replace: true });
+    } catch (err) {
+      setError(friendlyError(err, t("otp.errorVerify")));
+    }
   }
 
   function resend() {
+    if (!flow) return;
+    setError(null);
     requestOtp.mutate(
-      { phone },
+      { phone: flow.phone },
       {
         onSuccess: (r) => {
-          if (!r.ok) return setInfo(`Please wait ${r.retryInSec} seconds before asking for another code.`);
-          const next = { ...flow!, devOtp: r.devOtp };
-          saveOtpFlow(next);
-          setFlow(next);
-          setInfo("We sent a new code.");
+          if (r.ok) {
+            saveOtpFlow({ ...flow, devOtp: r.devOtp });
+            startFlow(kind, extra?.name, RESEND_SECONDS);
+          } else startFlow(kind, extra?.name, r.retryInSec);
         },
+        onError: (err) => setError(friendlyError(err, t("otp.errorResend"))),
       },
     );
   }
 
-  const error = verifyOtp.error ?? requestOtp.error;
-
   return (
-    <section>
-      <h1>Enter the code</h1>
-      <p>We sent a code to +91 {displayPhone(phone)}.</p>
-      {flow.devOtp ? <p role="note">Development mode: no SMS provider is set up, so your code is {flow.devOtp}.</p> : null}
-      <form onSubmit={onSubmit}>
-        <label htmlFor="otp">6-digit code</label>
-        <input
-          id="otp"
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          maxLength={6}
-          value={otp}
-          onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
-          autoFocus
-        />
-        <button type="submit" disabled={otp.length !== 6 || verifyOtp.isPending}>
-          Verify and continue
-        </button>
+    <AuthCard backTo={kind === "signup" ? "/register" : "/login"}>
+      <h1 className="t-headline-m inv-strong">{kind === "signup" ? t("otp.titleSignUp") : t("otp.titleSignIn")}</h1>
+      <p className="t-body-m t-muted inv-gap-sm">{t("otp.description", { destination: masked })}</p>
+      <form onSubmit={onSubmit} noValidate className="inv-form">
+        <OtpField label={t("otp.label")} value={otp} onValueChange={setOtp} error={error ?? (touched && invalid ? t(invalid) : undefined)} autoFocus />
+        {flow.devOtp ? (
+          <p className="inv-note" role="note">
+            {t("otp.devNote", { otp: flow.devOtp })}
+          </p>
+        ) : null}
+        <Button type="submit" block loading={verifyOtp.isPending}>
+          {t("otp.verify")}
+        </Button>
       </form>
-      <button type="button" onClick={() => navigate("/login")}>
-        Change number
-      </button>
-      <button type="button" onClick={resend} disabled={requestOtp.isPending}>
-        Resend code
-      </button>
-      {info ? <p role="status">{info}</p> : null}
-      {error ? <p role="alert">{friendlyError(error)}</p> : null}
-    </section>
+      <div className="inv-center">
+        {secondsLeft > 0 ? (
+          <p className="t-body-m t-muted" role="timer">
+            {t("otp.resendIn", { seconds: secondsLeft })}
+          </p>
+        ) : (
+          <Button variant="text" onClick={resend} loading={requestOtp.isPending}>
+            {t("otp.resend")}
+          </Button>
+        )}
+      </div>
+      <p className="inv-center">
+        <Link to="/login" className="inv-link">
+          {t("otp.backToSignIn")}
+        </Link>
+      </p>
+    </AuthCard>
   );
 }

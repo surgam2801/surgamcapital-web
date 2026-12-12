@@ -1,0 +1,248 @@
+{
+  "_source": "lib/features/assistant/data/assistant_repository.dart (MockAssistantRepository.reply) and sakhi_screen.dart",
+  "_matching": "Lower-case the question; a rule matches if any keyword matches at the START of a word (regex \\b + escaped keyword). Rules are checked in this order; first match wins. Delay 300 ms.",
+  "rules": [
+    {
+      "keywords": [
+        "recommend",
+        "which fund",
+        "best fund",
+        "suggest",
+        "should i"
+      ],
+      "offerTeam": true,
+      "actions": [],
+      "text": "I can’t recommend specific funds. Your advisor looks at your goals and risk before suggesting a plan. Want to talk to them?"
+    },
+    {
+      "keywords": [
+        "kyc",
+        "verification",
+        "pan",
+        "aadhaar"
+      ],
+      "offerTeam": false,
+      "actions": [
+        {
+          "label": "Open KYC",
+          "route": "/investor/onboarding"
+        }
+      ],
+      "text": "{kycStatus} KYC takes about 3 minutes with PAN, Aadhaar OTP and a selfie. If it is under review, approval usually takes a few hours and up to 2 working days.",
+      "kycStatusFallback": "Your KYC status is not available right now."
+    },
+    {
+      "keywords": [
+        "pause",
+        "stop",
+        "cancel",
+        "skip",
+        "change date",
+        "sip date"
+      ],
+      "offerTeam": false,
+      "actions": [
+        {
+          "label": "My SIPs",
+          "route": "/investor/portfolio/sips"
+        }
+      ],
+      "text": "Open My SIPs, tap the SIP and choose “Pause or stop SIP”. Changes apply from the next instalment; an instalment already sent to the bank may still be debited."
+    },
+    {
+      "keywords": [
+        "sip",
+        "start investing",
+        "invest",
+        "lump"
+      ],
+      "offerTeam": false,
+      "actions": [
+        {
+          "label": "Explore funds",
+          "route": "/explore"
+        },
+        {
+          "label": "Plan a goal",
+          "route": "/calculators"
+        }
+      ],
+      "text": "Pick a fund in Explore and tap “Start a SIP” or “Lump sum”. You choose the amount and date, then confirm with an OTP. A SIP of ₹500 a month is enough to begin in most funds."
+    },
+    {
+      "keywords": [
+        "redeem",
+        "withdraw",
+        "sell",
+        "money back"
+      ],
+      "offerTeam": false,
+      "actions": [
+        {
+          "label": "Portfolio",
+          "route": "/investor/portfolio"
+        }
+      ],
+      "text": "Tap Redeem on the Portfolio page and choose the fund. Money usually reaches your bank in 1–3 working days (liquid funds by the next working day). ELSS units are locked in for 3 years."
+    },
+    {
+      "keywords": [
+        "nav",
+        "cut-off",
+        "cutoff",
+        "cut off",
+        "time"
+      ],
+      "offerTeam": false,
+      "actions": [],
+      "text": "For most equity and debt funds, money that reaches the fund house before 3 PM on a business day gets that day’s NAV; liquid and overnight funds use 1:30 PM. Later orders get the next day’s NAV."
+    },
+    {
+      "keywords": [
+        "tax",
+        "capital gain",
+        "statement",
+        "elss",
+        "80c"
+      ],
+      "offerTeam": true,
+      "actions": [
+        {
+          "label": "Portfolio",
+          "route": "/investor/portfolio"
+        }
+      ],
+      "text": "Your capital gains and transaction statements are under Portfolio → Tax. ELSS funds qualify for Section 80C with a 3 year lock-in. For your tax situation, your advisor can help."
+    },
+    {
+      "keywords": [
+        "charge",
+        "fee",
+        "expense",
+        "commission",
+        "cost"
+      ],
+      "offerTeam": false,
+      "actions": [
+        {
+          "label": "Explore funds",
+          "route": "/explore"
+        }
+      ],
+      "text": "There is no fee to use the app. Each fund charges an expense ratio, shown on its fund page, and your advisor’s share of it is shown before you invest. Some funds have an exit load if you redeem early."
+    },
+    {
+      "keywords": [
+        "goal",
+        "plan",
+        "retire",
+        "education",
+        "house",
+        "home"
+      ],
+      "offerTeam": false,
+      "actions": [
+        {
+          "label": "Goals",
+          "route": "/calculators"
+        }
+      ],
+      "text": "Open Goals, pick a goal, set the amount and year, and tap “Build my plan”. Your goals and their progress then show on Portfolio."
+    },
+    {
+      "keywords": [
+        "advisor",
+        "human",
+        "person",
+        "call",
+        "talk",
+        "agent",
+        "help"
+      ],
+      "offerTeam": true,
+      "actions": [],
+      "text": "Sure. You can book a callback or chat with your advisor here."
+    },
+    {
+      "keywords": [
+        "hi",
+        "hello",
+        "hey",
+        "namaste"
+      ],
+      "offerTeam": false,
+      "actions": [],
+      "text": "Namaste! Ask me about KYC, SIPs, redemptions, NAV or taxes."
+    }
+  ],
+  "fallback": {
+    "offerTeam": true,
+    "actions": [],
+    "text": "I’m not sure about that yet. Try one of the topics above, or let the Surgam Capital team help you."
+  },
+  "kycLine": {
+    "signedOut": "Sign in to see your KYC status.",
+    "template": "Your KYC is {status}.",
+    "status": {
+      "NOT_STARTED": "not started yet",
+      "UNDER_REVIEW": "under review",
+      "COMPLETED": "complete",
+      "REJECTED": "needs attention",
+      "OTP_SENT": "in progress",
+      "SELFIE_REQUIRED": "in progress",
+      "READY_TO_SUBMIT": "in progress"
+    }
+  },
+  "quickQuestions": [
+    {
+      "labelKey": "sakhiAskKyc",
+      "topic": "KYC status"
+    },
+    {
+      "labelKey": "sakhiAskSip",
+      "topic": "How do I start a SIP?"
+    },
+    {
+      "labelKey": "sakhiAskPause",
+      "topic": "Pause or stop a SIP"
+    },
+    {
+      "labelKey": "sakhiAskRedeem",
+      "topic": "Redeem my money"
+    },
+    {
+      "labelKey": "sakhiAskNav",
+      "topic": "NAV cut-off time"
+    },
+    {
+      "labelKey": "sakhiAskTax",
+      "topic": "Tax statement"
+    },
+    {
+      "labelKey": "sakhiAskCharges",
+      "topic": "Charges"
+    }
+  ],
+  "callback": {
+    "topics": [
+      "Start investing",
+      "My portfolio",
+      "KYC help",
+      "Something else"
+    ],
+    "slots": [
+      "today, 4–6 PM",
+      "tomorrow, 10 AM–12 PM",
+      "tomorrow, 4–6 PM"
+    ],
+    "slotDisplay": "first letter upper-cased in the pill",
+    "referenceFormat": "SC-CB-{1001 + bookings so far}",
+    "userEcho": "Request a callback: {topic}",
+    "confirmation": "Done! The Surgam Capital team will call you {slot} about “{topic}”. Reference: {reference}."
+  },
+  "advisorChat": {
+    "userEcho": "Chat with my advisor",
+    "advisorName": "Rahul Kumar (sample)",
+    "confirmation": "I’ve passed this chat to {advisor}. Advisors usually reply within 2 working hours (Mon–Sat, 9 AM–6 PM), right here in this chat."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "_source": "lib/features/goals/data/goal_repository.dart (MockGoalRepository._goals). Derived: progress=clamp(saved/target,0,1); monthlyShortfall=max(0,requiredMonthlySip-monthlySip); onTrack = monthlyShortfall < 1",
+  "goals": [
+    {
+      "id": "goal-education",
+      "name": "Aarav’s education",
+      "targetYear": 2038,
+      "targetAmount": 4500000,
+      "savedAmount": 1890000,
+      "monthlySip": 15000,
+      "requiredMonthlySip": 15000
+    },
+    {
+      "id": "goal-home",
+      "name": "Home down payment",
+      "targetYear": 2031,
+      "targetAmount": 3000000,
+      "savedAmount": 810000,
+      "monthlySip": 12000,
+      "requiredMonthlySip": 15000
+    }
+  ]
+}
