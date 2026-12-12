@@ -187,3 +187,13 @@
 .pub-article__body { line-height: 1.7; max-width: 65ch; }
 
 @media (prefers-reduced-motion: reduce) { .pub-fund, .pub-linkcard, .pub-calctile { transition: none; } }
+
+/* fixes: hero panel title contrast and calculator input overflow */
+.pub-hero__panel .t-title-l { color: #fff; position: relative; }
+.pub-hero__panelsub { position: relative; }
+.pub-hero__icon { position: relative; }
+.pub-inputs, .pub-inputs > *, .pub-numslider { min-width: 0; }
+.pub-inputs .ui-slider__input, .pub-numslider .ui-slider__input { width: 100%; max-width: 100%; }
+.pub-inputs__pair { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 600px) and (max-width: 899px), (min-width: 1500px) { .pub-inputs__pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pub-numslider__head { flex-wrap: wrap; }
