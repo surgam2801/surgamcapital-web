@@ -270,7 +270,7 @@ function Invest({ request }: { request: InvestRequest }) {
           <OtpField label={t("invest.otpLabel")} value={otp} onValueChange={setOtp} error={otpError ?? (otpTouched && otpErr ? t(otpErr) : undefined)} autoFocus />
           <Button type="submit" block loading={placing}>{t("invest.otpConfirm")}</Button>
         </form>
-        <div className="inv-gap-xs"><DemoNote compact>{t("demo.orderOtp")}</DemoNote></div>
+        {challengeId ? null : <div className="inv-gap-xs"><DemoNote compact>{t("demo.orderOtp")}</DemoNote></div>}
       </Sheet>
     </Page>
   );

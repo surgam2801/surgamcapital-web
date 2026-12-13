@@ -395,13 +395,12 @@
     "default": "This screen uses sample data until the service is connected.",
     "fundMetrics": "Risk level, expense ratio and minimum SIP are illustrative values, not live data.",
     "kyc": "KYC runs on a simulated service for now: no real verification happens.",
-    "passwordReset": "Password reset is simulated in this build. No real code is sent.",
-    "invest": "Mandates, payment methods and the nominee are sample details. Orders for real schemes are sent to the order service; the OTP step is simulated.",
-    "orderOtp": "Simulated OTP: any six digits are accepted.",
+    "invest": "Payments run on a simulated service for now: no money moves.",
+    "orderOtp": "Sample plan: no order is sent, and any six digits are accepted.",
     "portfolio": "Holdings, transactions and the advisor are fictional sample data. Orders and SIPs you place appear under their own tabs.",
     "goals": "Goals shown here are samples until you save your own from Goals.",
     "goalPlan": "The fund split for this goal is a sample; saved amount and linked SIP are not tracked yet.",
-    "assistant": "Sakhi answers from a fixed set of FAQ rules. Callbacks and advisor chat are simulated."
+    "assistant": "Sakhi answers from a fixed set of common questions."
   },
   "portfolio": {
     "eyebrow": "Your investments",

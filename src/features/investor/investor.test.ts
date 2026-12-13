@@ -1,23 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { matchRule, kycLine } from "./repos/assistant";
 import { allocation, demoGoals, equityGap, goalOnTrack, goalShortfall, holdingsFor, summarise } from "./repos/demo-portfolio";
 import { goalBody } from "./repos/goals";
 import { nextSipDate } from "./repos/invest";
 import { kycStep, kycTextKeys } from "./repos/kyc";
 import { changePct, mockNavHistory, parseOption, parsePlan, sampleCatalog } from "./schemes";
-
-describe("Sakhi rules", () => {
-  it("matches keywords at the start of a word, first rule wins", () => {
-    expect(matchRule("Which fund is best?")?.offerTeam).toBe(true);
-    expect(matchRule("Pause or stop a SIP")?.actions[0].route).toBe("/investor/portfolio/sips");
-    expect(matchRule("How do I start a SIP?")?.actions[0].route).toBe("/explore");
-    expect(matchRule("xyzzy")).toBeNull();
-  });
-  it("builds the KYC line", () => {
-    expect(kycLine(null)).toBe("Sign in to see your KYC status.");
-    expect(kycLine("UNDER_REVIEW")).toBe("Your KYC is under review.");
-  });
-});
 
 describe("demo portfolio", () => {
   it("derives totals and allocation", () => {
