@@ -25,7 +25,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     root.dataset.theme = theme;
     root.style.colorScheme = theme === "dark" ? "dark" : "light";
     const meta = document.querySelector('meta[name="theme-color"]');
-    meta?.setAttribute("content", theme === "dark" ? "#0F1720" : theme === "rose" ? "#FFF6F9" : "#17324F");
+    meta?.setAttribute("content", theme === "dark" ? "#0F1720" : theme === "rose" ? "#FFF6F9" : "#142B45");
   }, [theme]);
 
   const setPreference = useCallback((pref: ThemePreference) => {
