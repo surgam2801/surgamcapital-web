@@ -1,7 +1,6 @@
 name: Deploy web to GitHub Pages
+# Publishing the live site is a deliberate step: run this from the Actions tab.
 on:
-  push:
-    branches: [feat/mf-rebuild]
   workflow_dispatch:
 permissions:
   contents: read
