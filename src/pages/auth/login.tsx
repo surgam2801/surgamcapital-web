@@ -12,6 +12,7 @@ import {
   useAuth,
 } from "@/lib/auth";
 import { friendlyError } from "@/lib/mf/errors";
+import { GoogleSignIn } from "./GoogleSignIn";
 import { AuthCard } from "@/features/investor/components/Sections";
 import { PasswordField } from "@/features/investor/components/Forms";
 import { signedInHome } from "@/features/investor/home-route";
@@ -104,6 +105,7 @@ export default function LoginPage() {
           {t("login.submit")}
         </Button>
       </form>
+      <GoogleSignIn next={next} />
       <p className="inv-center t-body-m">
         <span className="t-muted">{t("login.newInvestor")}</span>{" "}
         <Link

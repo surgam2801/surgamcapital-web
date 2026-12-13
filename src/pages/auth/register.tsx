@@ -1,3 +1,4 @@
+import { GoogleSignIn } from "./GoogleSignIn";
 import { useMutation } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -135,6 +136,7 @@ export default function RegisterPage() {
           </Link>
         </p>
       </form>
+      <GoogleSignIn next={params.get("next")} />
     </Page>
   );
 }

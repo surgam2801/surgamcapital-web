@@ -6,6 +6,8 @@
  */
 import { FirebaseError } from "firebase/app";
 import {
+  GoogleAuthProvider,
+  signInWithPopup,
   createUserWithEmailAndPassword,
   onIdTokenChanged,
   sendPasswordResetEmail,
@@ -50,6 +52,11 @@ export function firebaseMessage(err: unknown): string {
       return "Too many attempts. Wait a moment and try again.";
     case "network-request-failed":
       return "Unable to connect. Check your internet connection and try again.";
+    case "popup-closed-by-user":
+    case "cancelled-popup-request":
+      return "Google sign-in was cancelled.";
+    case "popup-blocked":
+      return "Your browser blocked the Google sign-in window. Allow pop-ups and try again.";
     case "operation-not-allowed":
       return "Email sign-in is not turned on for this site yet.";
     default:
@@ -118,6 +125,18 @@ export const firebaseAuthApi = {
       maskedDestination: maskEmail(email),
       expiresInSeconds: 0,
     };
+  },
+  /** Google sign-in in a popup. New users go on to onboarding (`isNewUser`). */
+  async google(): Promise<{ isNewUser: boolean }> {
+    const result = await guard(() =>
+      signInWithPopup(firebaseAuth(), new GoogleAuthProvider()),
+    );
+    await storeSession(result.user);
+    const created = result.user.metadata.creationTime;
+    const isNewUser =
+      !!created && created === result.user.metadata.lastSignInTime;
+    logEvent(isNewUser ? "sign_up" : "login", { method: "google" });
+    return { isNewUser };
   },
   async forgotPassword(identifier: string): Promise<DoneChallenge> {
     const email = requireEmail(
