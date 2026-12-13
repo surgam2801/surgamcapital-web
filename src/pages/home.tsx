@@ -1,4 +1,4 @@
-import { Calculator, ChartLine, Eye, Landmark, MonitorSmartphone, User, BookOpen, ArrowRight, type LucideIcon } from "lucide-react";
+import { Calculator, ChartLine, FileCheck, Landmark, BookOpen, ArrowRight, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate } from "react-router-dom";
 import { Button, Card, SectionHeading } from "@/components/ui";
@@ -7,11 +7,10 @@ import { ARTICLES } from "@/features/public/catalog";
 import { Glyph } from "@/features/public/icons";
 import "@/features/public/public.css";
 
-const WHY: { id: 1 | 2 | 3 | 4; icon: LucideIcon }[] = [
-  { id: 1, icon: User },
-  { id: 2, icon: Eye },
-  { id: 3, icon: MonitorSmartphone },
-  { id: 4, icon: BookOpen },
+const WHY: { id: 1 | 2 | 3; icon: LucideIcon }[] = [
+  { id: 1, icon: FileCheck },
+  { id: 2, icon: BookOpen },
+  { id: 3, icon: Calculator },
 ];
 
 /** Public landing page. Signed-in investors go straight to their home. */
@@ -28,7 +27,7 @@ export default function HomePage() {
           </h1>
           <p className="pub-hero__sub">{t("landing.heroSubtitle")}</p>
           <div className="pub-hero__actions">
-            <Button variant="hero" to="/register">
+            <Button variant="filled" to="/register">
               {t("shell.signUp")}
             </Button>
             <Button variant="heroOutline" to="/explore">
@@ -70,7 +69,7 @@ export default function HomePage() {
 
       <section aria-labelledby="landing-why" className="pub-section">
         <SectionHeading id="landing-why" title={t("landing.whyTitle")} />
-        <ul className="pub-grid pub-grid--4">
+        <ul className="pub-grid pub-grid--3">
           {WHY.map(({ id, icon: Icon }) => (
             <li key={id}>
               <Card className="pub-infocard">

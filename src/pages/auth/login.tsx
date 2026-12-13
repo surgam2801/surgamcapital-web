@@ -1,55 +1,40 @@
+import { useMutation } from "@tanstack/react-query";
 import { useEffect, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { Button } from "@/components/ui";
-import { saveOtpFlow, safeNext, useAuth } from "@/lib/auth";
+import { Button, Input } from "@/components/ui";
+import { authApi, RESEND_SECONDS, saveOtpFlow, safeNext, useAuth } from "@/lib/auth";
 import { friendlyError } from "@/lib/mf/errors";
 import { AuthCard } from "@/features/investor/components/Sections";
-import { PhoneField } from "@/features/investor/components/Forms";
-import { AUTH_MODE } from "@/features/investor/config";
+import { PasswordField } from "@/features/investor/components/Forms";
 import { signedInHome } from "@/features/investor/home-route";
-import { startFlow } from "@/features/investor/repos/auth-flow";
-import { validateMobile } from "@/features/investor/validators";
 
-/**
- * Sign in (spec 5.3, option b): the API signs investors in with a mobile number and a one-time
- * code, so the username/password pair of the mobile app is replaced by a mobile number field.
- */
+/** Sign in with username and password, then a code sent to the registered mobile, as in the mobile app. */
 export default function LoginPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [params] = useSearchParams();
-  const { requestOtp, isAuthenticated } = useAuth();
-  const [phone, setPhone] = useState("");
+  const { isAuthenticated } = useAuth();
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [touched, setTouched] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
   const next = params.get("next");
+  const login = useMutation({
+    mutationFn: authApi.login,
+    onSuccess: (c) => {
+      saveOtpFlow({ challengeId: c.challengeId, destination: c.maskedDestination, kind: "signin", next: next ?? undefined, resendAt: Date.now() + RESEND_SECONDS * 1000 });
+      navigate("/otp");
+    },
+  });
 
   useEffect(() => {
     if (isAuthenticated) void signedInHome().then((home) => navigate(safeNext(next, home), { replace: true }));
   }, [isAuthenticated, navigate, next]);
 
-  const invalid = validateMobile(phone);
-
   function onSubmit(e: FormEvent) {
     e.preventDefault();
     setTouched(true);
-    setMessage(null);
-    if (invalid) return;
-    requestOtp.mutate(
-      { phone },
-      {
-        onSuccess: (r) => {
-          if (!r.ok) {
-            setMessage(t("login.wait", { seconds: r.retryInSec }));
-            return;
-          }
-          saveOtpFlow({ phone, next: next ?? undefined, devOtp: r.devOtp });
-          startFlow("signin");
-          navigate("/otp");
-        },
-      },
-    );
+    if (username.trim() && password) login.mutate({ username: username.trim(), password });
   }
 
   return (
@@ -57,26 +42,20 @@ export default function LoginPage() {
       <h1 className="t-headline-m">{t("login.title")}</h1>
       <p className="t-body-m t-muted inv-gap-sm">{t("login.subtitle")}</p>
       <form onSubmit={onSubmit} noValidate className="inv-form">
-        <PhoneField label={t("register.mobile")} placeholder={t("register.mobileHint")} value={phone} onValueChange={setPhone} error={touched && invalid ? t(invalid) : undefined} autoFocus />
-        {AUTH_MODE === "mock" ? (
-          <p className="inv-right">
-            <Link to="/forgot-password" className="inv-link">
-              {t("login.forgot")}
-            </Link>
-          </p>
-        ) : null}
-        {message ? (
-          <p role="status" className="inv-note">
-            {message}
-          </p>
-        ) : null}
-        {requestOtp.error ? (
+        <Input label={t("register.username")} placeholder={t("login.usernameHint")} value={username} autoComplete="username" onChange={(e) => setUsername(e.target.value)} error={touched && !username.trim() ? t("validation.usernameEmpty") : undefined} autoFocus />
+        <PasswordField label={t("login.password")} placeholder={t("login.passwordHint")} value={password} onValueChange={setPassword} autoComplete="current-password" error={touched && !password ? t("login.passwordHint") : undefined} />
+        <p className="inv-right">
+          <Link to="/forgot-password" className="inv-link">
+            {t("login.forgot")}
+          </Link>
+        </p>
+        {login.error ? (
           <p role="alert" className="inv-error">
-            {friendlyError(requestOtp.error, t("login.error"))}
+            {friendlyError(login.error, t("login.error"))}
           </p>
         ) : null}
-        <Button type="submit" block loading={requestOtp.isPending}>
-          {t("login.otpSubmit")}
+        <Button type="submit" block loading={login.isPending}>
+          {t("login.submit")}
         </Button>
       </form>
       <p className="inv-center t-body-m">

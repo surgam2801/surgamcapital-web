@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, Calculator, GraduationCap, House, Search, User, type LucideIcon } from "lucide-react";
+import { BriefcaseBusiness, Compass, Flag, GraduationCap, House, User, type LucideIcon } from "lucide-react";
 
 export type TabId = "home" | "explore" | "portfolio" | "goals" | "learn" | "profile";
 
@@ -6,9 +6,9 @@ export type NavTab = { id: TabId; labelKey: string; to: string; icon: LucideIcon
 
 const TABS: Record<TabId, NavTab> = {
   home: { id: "home", labelKey: "navHome", to: "/", icon: House },
-  explore: { id: "explore", labelKey: "navExplore", to: "/explore", icon: Search },
+  explore: { id: "explore", labelKey: "navExplore", to: "/explore", icon: Compass },
   portfolio: { id: "portfolio", labelKey: "navPortfolio", to: "/investor/portfolio", icon: BriefcaseBusiness },
-  goals: { id: "goals", labelKey: "navGoals", to: "/calculators", icon: Calculator },
+  goals: { id: "goals", labelKey: "navGoals", to: "/calculators", icon: Flag },
   learn: { id: "learn", labelKey: "navLearn", to: "/education", icon: GraduationCap },
   profile: { id: "profile", labelKey: "navProfile", to: "/investor", icon: User },
 };

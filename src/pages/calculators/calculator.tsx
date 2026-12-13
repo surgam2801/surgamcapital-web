@@ -9,7 +9,7 @@ import { NumberSlider } from "@/features/public/NumberSlider";
 import { goalProjection, lumpsumProjection, sampleRows, sipProjection, type Projection } from "@/features/public/projection";
 import { useAuth, loginPath } from "@/lib/auth";
 import { formatInr, formatInrShort, percent } from "@/lib/format";
-import { trpc } from "@/lib/trpc";
+import { useAddGoal } from "@/features/investor/repos/goals";
 import "@/features/public/public.css";
 
 type Kind = "goal" | "sip" | "lumpsum";
@@ -329,7 +329,7 @@ function ToolBody({ id, title, kind }: { id: string; title: string; kind: Kind }
   const navigate = useNavigate();
   const toast = useToast();
   const { isAuthenticated } = useAuth();
-  const add = trpc.goals.add.useMutation();
+  const add = useAddGoal();
   const build = (save: SaveData | null) => {
     if (!isAuthenticated) {
       toast.show(t("calc.signInToSave"));
@@ -341,7 +341,7 @@ function ToolBody({ id, title, kind }: { id: string; title: string; kind: Kind }
       return;
     }
     add.mutate(
-      { name: title, kind: id, targetToday: save.targetToday, years: save.years, inflationPct: save.inflationPct, returnPct: save.returnPct },
+      { name: title, goalType: id, targetToday: save.targetToday, years: save.years, inflationPct: save.inflationPct, returnPct: save.returnPct },
       {
         onSuccess: () => {
           toast.show(t("calc.goalAdded", { title }));

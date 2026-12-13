@@ -306,23 +306,21 @@
     }
   },
   "landing": {
-    "heroTitle": "Invest with Clarity.\nGrow with Confidence.",
-    "heroSubtitle": "Explore mutual funds, understand your options and take informed steps towards your financial goals with Surgam Capital.",
-    "exploreFunds": "Explore funds",
+    "heroTitle": "Mutual funds, researched in one app",
+    "heroSubtitle": "Compare schemes on NAV, expense ratio and risk. Learn the basics, then start KYC when you're ready.",
+    "exploreFunds": "Browse funds",
     "goals": "Goals",
     "panelTitle": "Research. Learn. Decide.",
-    "panelSubtitle": "Clear information for every step.",
+    "panelSubtitle": "NAV, costs and risk for each scheme.",
     "learnTitle": "Learn before you invest",
     "readMore": "Read more",
     "whyTitle": "Why Surgam Capital",
-    "why1Title": "Investor-focused",
-    "why1Body": "Clear paths designed around investor understanding.",
-    "why2Title": "Transparent information",
-    "why2Body": "Educational content that distinguishes guidance from execution.",
-    "why3Title": "Simple digital experience",
-    "why3Body": "A focused interface for learning and account access.",
-    "why4Title": "Educational resources",
-    "why4Body": "Plain-language articles for first-time mutual fund investors."
+    "why1Title": "Scheme data from AMFI",
+    "why1Body": "Scheme names, categories and NAV dates come from AMFI records.",
+    "why2Title": "Plain-language articles for first-time investors",
+    "why2Body": "Short reads on SIPs, risk and costs.",
+    "why3Title": "Calculators for SIP and goals",
+    "why3Body": "Estimate a monthly SIP or a goal amount before you invest."
   },
   "explore": {
     "appBar": "Explore",

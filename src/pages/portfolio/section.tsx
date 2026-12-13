@@ -6,7 +6,7 @@ import { Button, EmptyState, ErrorState, GainText, RecordCard, RecordRow, Sample
 import { RequireAuth } from "@/lib/auth";
 import { formatInr, ordinal } from "@/lib/format";
 import { friendlyError } from "@/lib/mf/errors";
-import { trpc } from "@/lib/trpc";
+import { useOrders, useSipAction, useSips } from "@/features/investor/repos/orders";
 import { Donut } from "@/features/investor/components/Donut";
 import { DemoNote, Page, ScreenBar } from "@/features/investor/components/Sections";
 import { PORTFOLIO_DEMO_MODE } from "@/features/investor/config";
@@ -15,8 +15,8 @@ import { allocation, demoData, equityGap, holdingsFor } from "@/features/investo
 const SECTIONS = ["holdings", "sips", "orders", "transactions", "allocation"] as const;
 type Section = (typeof SECTIONS)[number];
 
-const ORDER_TONE: Record<string, Tone> = { PENDING_PAYMENT: "info", SUBMITTED: "info", ALLOTTED: "success", CANCELLED: "neutral" };
-const ORDER_LABEL: Record<string, string> = { PENDING_PAYMENT: "portfolio.status.pendingPayment", SUBMITTED: "portfolio.status.processing", ALLOTTED: "portfolio.status.allotted", CANCELLED: "portfolio.status.cancelled" };
+const ORDER_TONE: Record<string, Tone> = { PENDING: "info", PROCESSING: "info", SUCCESSFUL: "success", FAILED: "neutral" };
+const ORDER_LABEL: Record<string, string> = { PENDING: "portfolio.status.pendingPayment", PROCESSING: "portfolio.status.processing", SUCCESSFUL: "portfolio.status.allotted", FAILED: "portfolio.status.failed" };
 const SIP_TONE: Record<string, Tone> = { ACTIVE: "success", PAUSED: "warning", STOPPED: "neutral" };
 
 function Holdings() {
@@ -43,12 +43,8 @@ function Holdings() {
 function Sips() {
   const { t } = useTranslation();
   const toast = useToast();
-  const utils = trpc.useUtils();
-  const q = trpc.orders.sips.useQuery(undefined, { retry: false });
-  const set = trpc.orders.setSipStatus.useMutation({
-    onSuccess: () => utils.orders.sips.invalidate(),
-    onError: (e) => toast.show(friendlyError(e), { tone: "error" }),
-  });
+  const q = useSips();
+  const set = useSipAction({ onError: (e) => toast.show(friendlyError(e), { tone: "error" }) });
   if (q.isPending) return <ListSkeleton />;
   if (q.isError) return <ErrorState title={t("portfolio.loadError")} description={friendlyError(q.error)} onRetry={() => void q.refetch()} />;
   const demo = PORTFOLIO_DEMO_MODE ? demoData.sips : [];
@@ -64,14 +60,14 @@ function Sips() {
                 <StatusBadge tone={SIP_TONE[s.status] ?? "neutral"} label={t(`portfolio.sipStatus.${s.status.toLowerCase()}`)} />
               </div>
               <p className="t-body-m t-muted">
-                {t("portfolio.sipLine", { amount: formatInr(s.amount), day: ordinal(s.day) })}
-                {s.stepUpPct ? ` · ${t("portfolio.stepUp", { pct: s.stepUpPct })}` : ""}
-                {s.status === "ACTIVE" ? ` · ${t("portfolio.nextRun", { date: s.nextRun })}` : ""}
+                {t("portfolio.sipLine", { amount: formatInr(s.amount), day: ordinal(s.sipDay) })}
+                {s.annualStepUpPercent ? ` · ${t("portfolio.stepUp", { pct: s.annualStepUpPercent })}` : ""}
+                {s.status === "ACTIVE" ? ` · ${t("portfolio.nextRun", { date: s.nextInstalment })}` : ""}
               </p>
               <div className="inv-wrap">
-                {s.status === "ACTIVE" ? <Button variant="outlined" loading={set.isPending && set.variables?.id === s.id} onClick={() => set.mutate({ id: s.id, status: "PAUSED" })}>{t("portfolio.pause")}</Button> : null}
-                {s.status === "PAUSED" ? <Button variant="outlined" loading={set.isPending && set.variables?.id === s.id} onClick={() => set.mutate({ id: s.id, status: "ACTIVE" })}>{t("portfolio.resume")}</Button> : null}
-                {s.status !== "STOPPED" ? <Button variant="text" onClick={() => set.mutate({ id: s.id, status: "STOPPED" })}>{t("portfolio.stop")}</Button> : null}
+                {s.status === "ACTIVE" ? <Button variant="outlined" loading={set.isPending && set.variables?.id === s.id} onClick={() => set.mutate({ id: s.id, action: "pause" })}>{t("portfolio.pause")}</Button> : null}
+                {s.status === "PAUSED" ? <Button variant="outlined" loading={set.isPending && set.variables?.id === s.id} onClick={() => set.mutate({ id: s.id, action: "resume" })}>{t("portfolio.resume")}</Button> : null}
+                {s.status !== "STOPPED" ? <Button variant="text" onClick={() => set.mutate({ id: s.id, action: "stop" })}>{t("portfolio.stop")}</Button> : null}
               </div>
             </li>
           ))}
@@ -93,12 +89,7 @@ function Sips() {
 
 function Orders() {
   const { t } = useTranslation();
-  const toast = useToast();
-  const utils = trpc.useUtils();
-  const q = trpc.orders.list.useQuery(undefined, { retry: false });
-  const refresh = () => utils.orders.list.invalidate();
-  const pay = trpc.orders.confirmPayment.useMutation({ onSuccess: refresh, onError: (e) => toast.show(friendlyError(e), { tone: "error" }) });
-  const cancel = trpc.orders.cancel.useMutation({ onSuccess: refresh, onError: (e) => toast.show(friendlyError(e), { tone: "error" }) });
+  const q = useOrders();
   if (q.isPending) return <ListSkeleton />;
   if (q.isError) return <ErrorState title={t("portfolio.loadError")} description={friendlyError(q.error)} onRetry={() => void q.refetch()} />;
   const demo = PORTFOLIO_DEMO_MODE ? demoData.orders : [];
@@ -108,16 +99,15 @@ function Orders() {
       {q.data.length ? (
         <ul className="inv-list">
           {q.data.map((o) => (
-            <li key={o.id} className="ui-card inv-sipcard">
+            <li key={o.reference} className="ui-card inv-sipcard">
               <div className="inv-between">
-                <span className="t-title-s">{o.schemeName}</span>
+                <span className="t-title-s">{o.lines.map((l) => l.schemeName).join(", ")}</span>
                 <StatusBadge tone={ORDER_TONE[o.status] ?? "neutral"} label={t(ORDER_LABEL[o.status] ?? "portfolio.status.processing")} />
               </div>
-              <p className="t-body-m t-muted t-num">{`${t(o.kind === "SIP" ? "portfolio.kindSip" : "portfolio.kindLumpsum")} · ${formatInr(o.amount)} · ${o.createdAt.slice(0, 10)} · ${o.id}`}</p>
-              {o.status === "PENDING_PAYMENT" ? (
+              <p className="t-body-m t-muted t-num">{`${o.mode === "REDEMPTION" ? "" : `${t(o.mode === "SIP" ? "portfolio.kindSip" : "portfolio.kindLumpsum")} · `}${formatInr(o.amount ?? 0)} · ${o.createdAt.slice(0, 10)} · ${o.reference}`}</p>
+              {o.status === "PENDING" && o.payment?.url ? (
                 <div className="inv-wrap">
-                  <Button variant="filled" loading={pay.isPending && pay.variables?.id === o.id} onClick={() => pay.mutate({ id: o.id })}>{t("portfolio.payNow")}</Button>
-                  <Button variant="text" loading={cancel.isPending && cancel.variables?.id === o.id} onClick={() => cancel.mutate({ id: o.id })}>{t("portfolio.cancelOrder")}</Button>
+                  <a className="inv-link" href={o.payment.url} rel="noreferrer" target="_blank">{t("portfolio.payNow")}</a>
                 </div>
               ) : null}
             </li>

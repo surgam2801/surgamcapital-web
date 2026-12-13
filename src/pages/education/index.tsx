@@ -11,7 +11,7 @@ export default function EducationPage() {
   return (
     <PageColumn>
       <div className="pub-page">
-        <PageHeader title={t("navLearn")} subtitle={t("landing.why4Body")} />
+        <PageHeader title={t("navLearn")} subtitle={t("landing.why2Body")} />
         <ul className="pub-grid pub-grid--3">
           {ARTICLES.map((a) => {
             return (

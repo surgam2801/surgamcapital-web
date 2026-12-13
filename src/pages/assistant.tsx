@@ -5,10 +5,10 @@ import { useNavigate } from "react-router-dom";
 import { Button, IconButton, PillTab, Sheet } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 import { cn } from "@/lib/cn";
+import { friendlyError } from "@/lib/mf/errors";
 import { DemoNote, Page, ScreenBar } from "@/features/investor/components/Sections";
 import { PhoneField } from "@/features/investor/components/Forms";
 import { CALLBACK_SLOTS, CALLBACK_TOPICS, QUICK_QUESTIONS, requestCallback, sakhiReply, startAdvisorChat, type SakhiAction } from "@/features/investor/repos/assistant";
-import { kycRepository } from "@/features/investor/repos/kyc";
 import { validateMobile } from "@/features/investor/validators";
 
 type Msg = { id: number; from: "user" | "sakhi"; text: string; actions?: SakhiAction[]; team?: boolean };
@@ -19,7 +19,7 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** Sakhi: rule-based FAQ assistant with a human hand-off (spec 5.12). Answers are mock rules, see repos/assistant.ts. */
 export default function AssistantPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
   const [messages, setMessages] = useState<Msg[]>(() => [{ id: 0, from: "sakhi", text: "", team: true }]);
@@ -46,9 +46,7 @@ export default function AssistantPage() {
     push({ from: "user", text: display });
     setTyping(true);
     try {
-      let status: string | null | undefined = null;
-      if (isAuthenticated) status = await kycRepository.get().then((a) => a.status, () => undefined);
-      const r = await sakhiReply(topicText, status);
+      const r = await sakhiReply(topicText, i18n.language);
       push({ from: "sakhi", text: r.text, actions: r.actions, team: r.offerTeam });
     } catch {
       push({ from: "sakhi", text: t("sakhi.replyError"), team: true });
@@ -67,8 +65,12 @@ export default function AssistantPage() {
 
   async function advisorChat() {
     push({ from: "user", text: t("sakhi.advisorEcho") });
-    const advisor = await startAdvisorChat();
-    push({ from: "sakhi", text: t("sakhi.advisorDone", { advisor }) });
+    try {
+      const advisor = await startAdvisorChat(t("sakhi.advisorEcho"));
+      push({ from: "sakhi", text: t("sakhi.advisorDone", { advisor }) });
+    } catch (err) {
+      push({ from: "sakhi", text: friendlyError(err, t("sakhi.replyError")) });
+    }
   }
 
   async function bookCallback() {
@@ -78,7 +80,7 @@ export default function AssistantPage() {
     try {
       const topicLabel = t(TOPIC_KEYS[topic]);
       const slotLabel = t(SLOT_KEYS[slot]);
-      const reference = await requestCallback();
+      const reference = await requestCallback({ topic: topicLabel, slot: slotLabel, mobile: isAuthenticated ? null : phone });
       setSheet(false);
       push({ from: "user", text: t("sakhi.callbackEcho", { topic: topicLabel }) });
       push({ from: "sakhi", text: t("sakhi.callbackDone", { slot: slotLabel, topic: topicLabel, reference }) });

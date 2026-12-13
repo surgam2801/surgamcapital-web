@@ -4,10 +4,9 @@ import { Link } from "react-router-dom";
 import { Card, Disclaimer, PageColumn, SectionHeading, Skeleton, SpotlightPanel } from "@/components/ui";
 import { GOAL_TOOLS, INVESTMENT_TOOLS, type CalculatorTool } from "@/features/public/catalog";
 import { Glyph } from "@/features/public/icons";
-import { goalProjection } from "@/features/public/projection";
 import { useAuth } from "@/lib/auth";
 import { formatInr, formatInrShort } from "@/lib/format";
-import { trpc } from "@/lib/trpc";
+import { useGoalList } from "@/features/investor/repos/goals";
 import "@/features/public/public.css";
 
 function Tile({ tool }: { tool: CalculatorTool }) {
@@ -33,7 +32,7 @@ function Tile({ tool }: { tool: CalculatorTool }) {
 function YourGoals() {
   const { t } = useTranslation();
   const { isAuthenticated } = useAuth();
-  const q = trpc.goals.list.useQuery(undefined, { enabled: isAuthenticated, retry: false });
+  const q = useGoalList();
   if (!isAuthenticated) return null;
   const goals = q.data ?? [];
   if (q.isLoading) return <Skeleton height={96} radius="var(--radius-lg)" />;
@@ -43,15 +42,14 @@ function YourGoals() {
       <SectionHeading id="your-goals" title={t("yourGoals")} />
       <ul className="pub-carousel pub-carousel--goals" aria-labelledby="your-goals">
         {goals.map((g) => {
-          const p = goalProjection(g.targetToday, g.years, Math.min(g.returnPct, 100), g.inflationPct);
           return (
             <li key={g.id}>
               <Card className="pub-goalcard">
                 <Link to="/investor/portfolio" className="t-title-s pub-clamp1">
                   {g.name}
                 </Link>
-                <p className="t-body-s t-muted">{t("goals.goalMeta", { years: g.years, target: formatInrShort(p.futureCost) })}</p>
-                <p className="t-label-l pub-accent t-num">{t("goals.goalSip", { amount: formatInr(p.monthlySip) })}</p>
+                <p className="t-body-s t-muted">{t("goals.goalMeta", { years: g.years, target: formatInrShort(g.targetAmount) })}</p>
+                <p className="t-label-l pub-accent t-num">{t("goals.goalSip", { amount: formatInr(g.requiredMonthlySip) })}</p>
               </Card>
             </li>
           );

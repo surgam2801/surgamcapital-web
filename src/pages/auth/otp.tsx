@@ -1,25 +1,21 @@
+import { useMutation } from "@tanstack/react-query";
 import { useEffect, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import { Button, EmptyState } from "@/components/ui";
-import { clearOtpFlow, displayPhone, readOtpFlow, safeNext, saveOtpFlow, useAuth } from "@/lib/auth";
+import { authApi, clearOtpFlow, readOtpFlow, RESEND_SECONDS, safeNext, saveOtpFlow, useAuth } from "@/lib/auth";
 import { friendlyError } from "@/lib/mf/errors";
-import { trpc } from "@/lib/trpc";
 import { AuthCard } from "@/features/investor/components/Sections";
 import { OtpField } from "@/features/investor/components/Forms";
 import { signedInHome } from "@/features/investor/home-route";
-import { authFlowStore, RESEND_SECONDS, startFlow } from "@/features/investor/repos/auth-flow";
 import { validateOtp } from "@/features/investor/validators";
 
 /** OTP verification for sign-in (/otp) and sign-up (/register/verify), spec 5.4. */
 export default function OtpPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { requestOtp, verifyOtp } = useAuth();
-  const updateName = trpc.investor.updateName.useMutation();
-  const [flow] = useState(() => readOtpFlow());
-  const extra = authFlowStore.use();
-  const kind = extra?.kind ?? "signin";
+  const { verifyOtp } = useAuth();
+  const [flow, setFlow] = useState(() => readOtpFlow());
   const [otp, setOtp] = useState("");
   const [touched, setTouched] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -30,6 +26,18 @@ export default function OtpPage() {
     return () => window.clearInterval(id);
   }, []);
 
+  const verify = useMutation({ mutationFn: verifyOtp });
+  const resend = useMutation({
+    mutationFn: authApi.resend,
+    onSuccess: (c) => {
+      if (!flow) return;
+      const next = { ...flow, challengeId: c.challengeId, resendAt: Date.now() + RESEND_SECONDS * 1000 };
+      saveOtpFlow(next);
+      setFlow(next);
+    },
+    onError: (err) => setError(friendlyError(err, t("otp.errorResend"))),
+  });
+
   if (!flow) {
     return (
       <AuthCard backTo="/login">
@@ -38,9 +46,8 @@ export default function OtpPage() {
     );
   }
 
-  const phone10 = displayPhone(flow.phone);
-  const masked = `******${phone10.slice(-4)}`;
-  const secondsLeft = Math.max(0, Math.ceil(((extra?.resendAt ?? 0) - now) / 1000));
+  const kind = flow.kind;
+  const secondsLeft = Math.max(0, Math.ceil((flow.resendAt - now) / 1000));
   const invalid = validateOtp(otp);
 
   async function onSubmit(e: FormEvent) {
@@ -49,45 +56,21 @@ export default function OtpPage() {
     setError(null);
     if (invalid || !flow) return;
     try {
-      await verifyOtp.mutateAsync({ phone: flow.phone, otp });
-      if (kind === "signup" && extra?.name) await updateName.mutateAsync({ name: extra.name }).catch(() => undefined);
+      await verify.mutateAsync({ challengeId: flow.challengeId, otp });
       clearOtpFlow();
-      authFlowStore.clear();
       navigate(kind === "signup" ? "/investor/onboarding" : safeNext(flow.next, await signedInHome()), { replace: true });
     } catch (err) {
       setError(friendlyError(err, t("otp.errorVerify")));
     }
   }
 
-  function resend() {
-    if (!flow) return;
-    setError(null);
-    requestOtp.mutate(
-      { phone: flow.phone },
-      {
-        onSuccess: (r) => {
-          if (r.ok) {
-            saveOtpFlow({ ...flow, devOtp: r.devOtp });
-            startFlow(kind, extra?.name, RESEND_SECONDS);
-          } else startFlow(kind, extra?.name, r.retryInSec);
-        },
-        onError: (err) => setError(friendlyError(err, t("otp.errorResend"))),
-      },
-    );
-  }
-
   return (
     <AuthCard backTo={kind === "signup" ? "/register" : "/login"}>
       <h1 className="t-headline-m inv-strong">{kind === "signup" ? t("otp.titleSignUp") : t("otp.titleSignIn")}</h1>
-      <p className="t-body-m t-muted inv-gap-sm">{t("otp.description", { destination: masked })}</p>
+      <p className="t-body-m t-muted inv-gap-sm">{t("otp.description", { destination: flow.destination })}</p>
       <form onSubmit={onSubmit} noValidate className="inv-form">
         <OtpField label={t("otp.label")} value={otp} onValueChange={setOtp} error={error ?? (touched && invalid ? t(invalid) : undefined)} autoFocus />
-        {flow.devOtp ? (
-          <p className="inv-note" role="note">
-            {t("otp.devNote", { otp: flow.devOtp })}
-          </p>
-        ) : null}
-        <Button type="submit" block loading={verifyOtp.isPending}>
+        <Button type="submit" block loading={verify.isPending}>
           {t("otp.verify")}
         </Button>
       </form>
@@ -97,7 +80,7 @@ export default function OtpPage() {
             {t("otp.resendIn", { seconds: secondsLeft })}
           </p>
         ) : (
-          <Button variant="text" onClick={resend} loading={requestOtp.isPending}>
+          <Button variant="text" onClick={() => resend.mutate(flow.challengeId)} loading={resend.isPending}>
             {t("otp.resend")}
           </Button>
         )}

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { Button, ErrorState, LinkCard, PageHeader, SectionHeading, Skeleton, SpotlightPanel, useToast } from "@/components/ui";
-import { RequireAuth, displayPhone, useAuth } from "@/lib/auth";
+import { RequireAuth, useAuth } from "@/lib/auth";
 import { friendlyError } from "@/lib/mf/errors";
 import { DemoNote, Page, SakhiFab } from "@/features/investor/components/Sections";
 import { useKyc } from "@/features/investor/hooks";
@@ -46,7 +46,7 @@ function InvestorHome() {
     <Page>
       <PageHeader
         eyebrow={t("home.eyebrow")}
-        title={investor?.name ? t("home.titleNamed", { name: investor.name }) : t("home.title")}
+        title={investor?.fullName ? t("home.titleNamed", { name: investor.fullName }) : t("home.title")}
         subtitle={t("home.subtitle")}
         trailing={
           <Button variant="outlined" icon={LogOut} onClick={() => void signOut()} loading={busy}>
@@ -54,7 +54,7 @@ function InvestorHome() {
           </Button>
         }
       />
-      {investor ? <p className="t-body-m t-muted inv-gap-xs">{t("home.signedInAs", { phone: displayPhone(investor.phone) })}</p> : null}
+      {investor ? <p className="t-body-m t-muted inv-gap-xs">{t("home.signedInAs", { phone: investor.maskedMobile })}</p> : null}
 
       <div className="inv-gap-md">
         {query.isPending ? (

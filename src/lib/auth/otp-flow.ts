@@ -1,11 +1,12 @@
 /**
- * State carried from /login (phone) to /otp (code) within one tab, in sessionStorage so a reload
- * of /otp keeps working. Holds no secrets except the dev-mode OTP the API returns when no SMS
- * provider is configured.
+ * The code challenge carried from sign in or sign up to the code screen, within one tab, in
+ * sessionStorage so a reload keeps working. Holds no passwords or codes.
  */
 const KEY = "surgam_otp_flow";
 
-export type OtpFlow = { phone: string; next?: string; devOtp?: string };
+export type OtpFlow = { challengeId: string; destination: string; kind: "signin" | "signup"; next?: string; /** epoch ms when "Resend OTP" becomes available */ resendAt: number };
+
+export const RESEND_SECONDS = 30;
 
 /** Last 10 digits of an Indian mobile number, for display ("+91 98xxxxxx10"). */
 export function displayPhone(phone: string): string {
@@ -29,7 +30,7 @@ export function readOtpFlow(): OtpFlow | null {
     const raw = sessionStorage.getItem(KEY);
     if (!raw) return null;
     const v = JSON.parse(raw) as Partial<OtpFlow>;
-    return typeof v.phone === "string" ? (v as OtpFlow) : null;
+    return typeof v.challengeId === "string" ? (v as OtpFlow) : null;
   } catch {
     return null;
   }

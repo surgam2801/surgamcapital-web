@@ -50,7 +50,7 @@ src/pages/**               one file per route, default export (most are placehol
 src/components/            layout (RootLayout), Placeholder, RouteError
 src/lib/trpc.ts            tRPC client (httpBatchLink + superjson, bearer token, credentials: include)
 src/lib/api-base.ts        API base URL resolution
-src/lib/auth/              phone + OTP sign-in: useAuth, RequireAuth, safe ?next= redirects, OTP step state
+src/lib/auth/              password + OTP sign-in: useAuth, RequireAuth, safe ?next= redirects, OTP step state
 src/lib/mf/                investor token storage (localStorage `surgam_investor_token`), friendly API errors
 src/shared/mf/             fund maths, copy, types SHARED WITH THE API (see below)
 src/i18n/                  i18next setup, locales/{en,hi,mr}.json, language persisted in localStorage

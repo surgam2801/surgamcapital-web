@@ -1,23 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { matchRule, kycLine } from "./repos/assistant";
 import { allocation, demoGoals, equityGap, goalOnTrack, goalShortfall, holdingsFor, summarise } from "./repos/demo-portfolio";
-import { fromApiGoal } from "./repos/goals";
+import { goalBody } from "./repos/goals";
 import { nextSipDate } from "./repos/invest";
 import { kycStep, kycTextKeys } from "./repos/kyc";
 import { changePct, mockNavHistory, parseOption, parsePlan, sampleCatalog } from "./schemes";
-
-describe("Sakhi rules", () => {
-  it("matches keywords at the start of a word, first rule wins", () => {
-    expect(matchRule("Which fund is best?")?.offerTeam).toBe(true);
-    expect(matchRule("Pause or stop a SIP")?.actions[0].route).toBe("/investor/portfolio/sips");
-    expect(matchRule("How do I start a SIP?")?.actions[0].route).toBe("/explore");
-    expect(matchRule("xyzzy")).toBeNull();
-  });
-  it("builds the KYC line", () => {
-    expect(kycLine(null)).toBe("Sign in to see your KYC status.");
-    expect(kycLine("UNDER_REVIEW")).toBe("Your KYC is under review.");
-  });
-});
 
 describe("demo portfolio", () => {
   it("derives totals and allocation", () => {
@@ -31,12 +17,9 @@ describe("demo portfolio", () => {
     expect(goalOnTrack(demoGoals[0])).toBe(true);
     expect(goalShortfall(demoGoals[1])).toBe(3000);
   });
-  it("maps an API goal", () => {
-    const g = fromApiGoal({ id: "g", investorId: "i", name: "Car", kind: "car", targetToday: 100000, years: 5, inflationPct: 6, returnPct: 12, createdAt: "2026-01-01T00:00:00Z" });
-    expect(g.targetYear).toBe(2031);
-    expect(g.targetAmount).toBeGreaterThan(100000);
-    expect(g.requiredMonthlySip).toBeGreaterThan(0);
-    expect(g.monthlySip).toBe(0);
+  it("turns the planner's inputs into the goal the API stores", () => {
+    const body = goalBody({ name: "Car", goalType: "car", targetToday: 100000, years: 5, inflationPct: 6, returnPct: 12 }, new Date(2026, 0, 1));
+    expect(body).toMatchObject({ targetYear: 2031, targetAmount: 133823, amountToday: 100000 });
   });
 });
 

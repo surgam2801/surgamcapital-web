@@ -1,4 +1,4 @@
-import { useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
@@ -6,18 +6,19 @@ import { Button, Card, ErrorState, Input, Modal, Sheet, Skeleton, useToast } fro
 import { RequireAuth } from "@/lib/auth";
 import { formatDayMonth, formatInr, ordinal } from "@/lib/format";
 import { friendlyError } from "@/lib/mf/errors";
-import { trpc } from "@/lib/trpc";
 import { DemoNote, Page, ScreenBar } from "@/features/investor/components/Sections";
 import { OtpField } from "@/features/investor/components/Forms";
 import { useGoals, useInvestSetup } from "@/features/investor/hooks";
 import {
-  confirmOrderOtp,
+  placeOrder,
+  sendOrderOtp,
+  type Purchase,
   DEFAULT_SIP_DAY,
   investRequestStore,
   MIN_AMOUNT,
   nextMockReference,
   nextSipDate,
-  ORDER_OTP_SENT_TO,
+  
   SIP_DAYS,
   STEP_UP_PCT,
   type InvestRequest,
@@ -31,8 +32,8 @@ function Invest({ request }: { request: InvestRequest }) {
   const navigate = useNavigate();
   const toast = useToast();
   const qc = useQueryClient();
-  const place = trpc.orders.place.useMutation();
-  const pay = trpc.orders.confirmPayment.useMutation();
+  const [challengeId, setChallengeId] = useState<string | null>(null);
+  const [destination, setDestination] = useState("");
   const setup = useInvestSetup();
   const { goals } = useGoals();
   const isSip = request.mode === "SIP";
@@ -61,32 +62,42 @@ function Invest({ request }: { request: InvestRequest }) {
   const firstDebit = nextSipDate(sipDay);
   const otpErr = validateOtp(otp);
 
+  // Goal plan lines are demo schemes without an AMFI code: simulated, not sent to the API.
+  const order: Purchase = {
+    mode: request.mode,
+    goalId: goalId && /^\d+$/.test(goalId) ? goalId : null,
+    lines: request.lines.flatMap((l) => (l.code ? [{ schemeId: l.code, amount: Math.round(amount * l.share) }] : [])),
+    sipDay: isSip ? sipDay : undefined,
+    annualStepUpPercent: isSip && stepUp ? STEP_UP_PCT : 0,
+    payment,
+  };
+  const sendCode = useMutation({
+    mutationFn: sendOrderOtp,
+    onSuccess: (c) => {
+      setChallengeId(c.challengeId);
+      setDestination(c.maskedDestination);
+      setOtpOpen(true);
+    },
+    onError: (err) => toast.show(friendlyError(err, t("invest.placeError")), { tone: "error" }),
+  });
+
+  function openCode() {
+    setOtp("");
+    setOtpTouched(false);
+    setOtpError(null);
+    if (order.lines.length) return sendCode.mutate(order);
+    setChallengeId(null);
+    setDestination("");
+    setOtpOpen(true);
+  }
+
   async function confirm() {
     setOtpTouched(true);
     setOtpError(null);
     if (otpErr) return;
     setPlacing(true);
     try {
-      if (!(await confirmOrderOtp(otp))) throw new Error(t("validation.otpSixDigits"));
-      let reference = "";
-      for (const [i, line] of request.lines.entries()) {
-        const lineAmount = Math.round(amount * line.share);
-        if (line.code) {
-          const res = await place.mutateAsync({
-            code: line.code,
-            kind: request.mode,
-            amount: lineAmount,
-            sipDay: isSip ? sipDay : undefined,
-            stepUpPct: isSip && stepUp ? STEP_UP_PCT : 0,
-            idempotencyKey: `${attempt.current}-${i}`,
-          });
-          await pay.mutateAsync({ id: res.order.id });
-          reference ||= res.order.id;
-        } else {
-          // Goal plan lines are demo schemes without an AMFI code: simulated, not sent to the API.
-          reference ||= nextMockReference();
-        }
-      }
+      const reference = challengeId ? (await placeOrder(order, { otp, challengeId }, attempt.current)).reference : nextMockReference();
       investRequestStore.clear();
       await qc.invalidateQueries();
       toast.show(t(isSip ? "invest.sipConfirmed" : "invest.orderConfirmed", { reference }), { tone: "success" });
@@ -197,7 +208,7 @@ function Invest({ request }: { request: InvestRequest }) {
 
       <div className="inv-actionbar">
         <div className="inv-actionbar__inner inv-actionbar__inner--col">
-          <Button block disabled={!setup.data || amount < min} onClick={() => { setOtp(""); setOtpTouched(false); setOtpError(null); setOtpOpen(true); }}>
+          <Button block disabled={!setup.data || amount < min} loading={sendCode.isPending} onClick={openCode}>
             {confirmLabel}
           </Button>
           <p className="t-body-s t-muted inv-center">{t("invest.risk")}</p>
@@ -247,7 +258,7 @@ function Invest({ request }: { request: InvestRequest }) {
       </Sheet>
 
       <Sheet open={otpOpen} onClose={() => !placing && setOtpOpen(false)} title={t("invest.otpTitle")}>
-        <p className="t-body-m t-muted">{t("invest.otpSentTo", { masked: ORDER_OTP_SENT_TO })}</p>
+        <p className="t-body-m t-muted">{t("invest.otpSentTo", { masked: destination })}</p>
         <form
           className="inv-form"
           noValidate
@@ -259,7 +270,7 @@ function Invest({ request }: { request: InvestRequest }) {
           <OtpField label={t("invest.otpLabel")} value={otp} onValueChange={setOtp} error={otpError ?? (otpTouched && otpErr ? t(otpErr) : undefined)} autoFocus />
           <Button type="submit" block loading={placing}>{t("invest.otpConfirm")}</Button>
         </form>
-        <div className="inv-gap-xs"><DemoNote compact>{t("demo.orderOtp")}</DemoNote></div>
+        {challengeId ? null : <div className="inv-gap-xs"><DemoNote compact>{t("demo.orderOtp")}</DemoNote></div>}
       </Sheet>
     </Page>
   );

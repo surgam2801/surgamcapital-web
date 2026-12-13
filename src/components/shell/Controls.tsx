@@ -31,9 +31,9 @@ export function LanguageToggle() {
 }
 
 const SWATCH: Record<(typeof THEMES)[number], string> = {
-  light: "linear-gradient(135deg, #168568, #066B63)",
-  dark: "linear-gradient(135deg, #3CC29A, #0B3B37)",
-  rose: "linear-gradient(135deg, #C2185B, #8E3BB5)",
+  light: "linear-gradient(135deg, #0E7C72, #0A6A62)",
+  dark: "linear-gradient(135deg, #3FBFB0, #0B3B37)",
+  rose: "linear-gradient(135deg, #A3164F, #8E3BB5)",
 };
 
 /** Palette icon button opening a Light / Dark / Rose menu. */

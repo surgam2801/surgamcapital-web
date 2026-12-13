@@ -189,10 +189,10 @@
 .inv-sipcard p { margin: 0; }
 
 /* Sakhi */
-.inv-sakhi { position: fixed; right: 16px; bottom: calc(var(--navbar-height) + env(safe-area-inset-bottom) + 16px); z-index: 6; display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px 9px 10px; min-height: var(--tap); color: #fff; font-size: 13px; font-weight: 800; text-decoration: none; background: var(--sakhi-gradient); box-shadow: var(--shadow-sakhi); border-radius: 18px 18px 4px 18px; transition: transform var(--duration-fast) var(--ease-out); }
+.inv-sakhi { position: fixed; right: 16px; bottom: calc(var(--navbar-height) + env(safe-area-inset-bottom) + 16px); z-index: 6; display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px 9px 10px; min-height: var(--tap); color: var(--color-on-assistant); font-size: 13px; font-weight: 800; text-decoration: none; background: var(--sakhi-gradient); box-shadow: var(--shadow-sakhi); border-radius: 18px 18px 4px 18px; transition: transform var(--duration-fast) var(--ease-out); }
 .inv-sakhi:active { transform: scale(0.96); }
 @media (min-width: 900px) { .inv-sakhi { bottom: 24px; right: 24px; } }
-.inv-sakhi-avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #fff; background: var(--sakhi-gradient); }
+.inv-sakhi-avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--color-on-assistant); background: var(--sakhi-gradient); }
 .inv-chat { display: flex; flex-direction: column; min-height: calc(100dvh - 220px); }
 .inv-messages { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 12px 0; min-height: 240px; }
 .inv-msg { display: grid; gap: 4px; max-width: min(320px, 88%); }

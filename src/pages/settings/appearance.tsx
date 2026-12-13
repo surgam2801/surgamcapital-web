@@ -6,9 +6,9 @@ import { THEMES, type Theme } from "@/theme/theme";
 
 /** Swatch colours from the spec (theme background + blue to hero gradient end). */
 const SWATCH: Record<Theme, { bg: string; gradient: string }> = {
-  light: { bg: "#F5F7FA", gradient: "linear-gradient(135deg, #168568, #066B63)" },
-  dark: { bg: "#0F1720", gradient: "linear-gradient(135deg, #3CC29A, #0B3B37)" },
-  rose: { bg: "#FFF6F9", gradient: "linear-gradient(135deg, #C2185B, #8E3BB5)" },
+  light: { bg: "#F5F7FA", gradient: "linear-gradient(135deg, #0E7C72, #0A6A62)" },
+  dark: { bg: "#0F1720", gradient: "linear-gradient(135deg, #3FBFB0, #0B3B37)" },
+  rose: { bg: "#FFF6F9", gradient: "linear-gradient(135deg, #A3164F, #8E3BB5)" },
 };
 
 export default function AppearancePage() {

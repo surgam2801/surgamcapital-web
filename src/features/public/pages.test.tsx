@@ -54,7 +54,7 @@ describe("public pages render", () => {
       );
       expect(html.length).toBeGreaterThan(200);
       if (url === "/calculators/retirement") expect(html).toContain("Inflation-adjusted goal");
-      if (url === "/") expect(html).toContain("Invest with Clarity.");
+      if (url === "/") expect(html).toContain("Mutual funds, researched in one app");
       // A missing i18n key renders as its dotted path.
       expect(html).not.toMatch(/(landing|explore|goals|calc|edu|mf|featured)\.[a-zA-Z-]+(\.[a-zA-Z -]+)*</);
     });

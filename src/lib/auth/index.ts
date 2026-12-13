@@ -1,4 +1,4 @@
 export { RequireAuth } from "./RequireAuth";
-export { clearOtpFlow, displayPhone, isValidPhoneInput, readOtpFlow, saveOtpFlow, type OtpFlow } from "./otp-flow";
+export { clearOtpFlow, displayPhone, isValidPhoneInput, readOtpFlow, RESEND_SECONDS, saveOtpFlow, type OtpFlow } from "./otp-flow";
 export { loginPath, safeNext } from "./redirect";
-export { useAuth, useInvestorToken, type Investor } from "./use-auth";
+export { authApi, useAuth, useInvestorToken, type Investor, type OtpChallenge } from "./use-auth";

@@ -3,14 +3,14 @@ import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import { Button, EmptyState, useToast } from "@/components/ui";
-import { AuthCard, DemoNote } from "@/features/investor/components/Sections";
+import { AuthCard } from "@/features/investor/components/Sections";
 import { OtpField, PasswordField } from "@/features/investor/components/Forms";
-import { AUTH_MODE } from "@/features/investor/config";
-import { passwordResetRepository, resetChallengeStore } from "@/features/investor/repos/password-reset";
+import { resetChallengeStore } from "@/features/investor/repos/password-reset";
 import { validateNewPassword, validateOtp } from "@/features/investor/validators";
+import { authApi } from "@/lib/auth";
 import { friendlyError } from "@/lib/mf/errors";
 
-/** Reset password (spec 5.6). Mock only: the API has no passwords. */
+/** Reset password (spec 5.6). */
 export default function ResetPasswordPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -22,10 +22,10 @@ export default function ResetPasswordPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  if (AUTH_MODE !== "mock" || !challenge) {
+  if (!challenge) {
     return (
       <AuthCard backTo="/login">
-        <EmptyState icon={KeyRound} title={t("reset.title")} description={AUTH_MODE === "mock" ? t("reset.missing") : t("forgot.unavailable")} action={<Button to="/login">{t("otp.backToSignIn")}</Button>} />
+        <EmptyState icon={KeyRound} title={t("reset.title")} description={t("reset.missing")} action={<Button to="/login">{t("otp.backToSignIn")}</Button>} />
       </AuthCard>
     );
   }
@@ -40,7 +40,7 @@ export default function ResetPasswordPage() {
     if (otpErr || pwErr || !challenge) return;
     setBusy(true);
     try {
-      await passwordResetRepository.resetPassword({ challengeId: challenge.challengeId, otp, newPassword: password });
+      await authApi.resetPassword({ challengeId: challenge.challengeId, otp, newPassword: password });
       resetChallengeStore.clear();
       toast.show(t("reset.success"), { tone: "success" });
       navigate("/login", { replace: true });
@@ -63,7 +63,6 @@ export default function ResetPasswordPage() {
             {error}
           </p>
         ) : null}
-        <DemoNote compact>{t("demo.passwordReset")}</DemoNote>
         <Button type="submit" block loading={busy}>
           {t("reset.submit")}
         </Button>

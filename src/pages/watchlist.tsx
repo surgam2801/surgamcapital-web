@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { Button, Card, EmptyState, IconButton, useToast } from "@/components/ui";
 import { RequireAuth } from "@/lib/auth";
 import { formatNav } from "@/lib/format";
-import { DemoNote, Page, ScreenBar } from "@/features/investor/components/Sections";
+import { Page, ScreenBar } from "@/features/investor/components/Sections";
 import { removeFromWatchlist, useWatchlist } from "@/features/investor/repos/watchlist";
 
 function Watchlist() {
@@ -15,9 +15,6 @@ function Watchlist() {
   return (
     <Page width={760}>
       <ScreenBar title={t("watchlist.title")} fallback="/investor" />
-      <div className="inv-gap-sm">
-        <DemoNote compact>{t("demo.watchlist")}</DemoNote>
-      </div>
       <div className="inv-gap-md">
         {items.length === 0 ? (
           <EmptyState title={t("watchlist.empty")} action={<Button to="/investor/funds">{t("watchlist.explore")}</Button>} />

@@ -22,9 +22,9 @@ export function Brand({ compact, markOnly, to, className }: BrandProps) {
   // Inside a link the link carries the accessible name, so the image is decorative.
   const alt = to ? "" : t("app.name");
   const img = markOnly ? (
-    <img src="/brand/surgam-mark.png" alt={alt} width={h} height={h} style={{ height: h, width: h }} decoding="async" />
+    <img src={`${import.meta.env.BASE_URL}brand/surgam-mark.png`} alt={alt} width={h} height={h} style={{ height: h, width: h }} decoding="async" />
   ) : (
-    <img src="/brand/surgam-logo.png" alt={alt} width={Math.round(h * 3.315)} height={h} style={{ height: h, width: "auto" }} decoding="async" />
+    <img src={`${import.meta.env.BASE_URL}brand/surgam-logo.png`} alt={alt} width={Math.round(h * 3.315)} height={h} style={{ height: h, width: "auto" }} decoding="async" />
   );
   const cls = cn("ui-brand", !markOnly && "ui-brand--plate", className);
   if (to) {

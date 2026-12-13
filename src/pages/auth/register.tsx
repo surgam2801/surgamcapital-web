@@ -1,55 +1,53 @@
+import { useMutation } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Button, Input, PageHeader } from "@/components/ui";
-import { saveOtpFlow, useAuth } from "@/lib/auth";
+import { authApi, RESEND_SECONDS, saveOtpFlow } from "@/lib/auth";
 import { friendlyError } from "@/lib/mf/errors";
 import { Page } from "@/features/investor/components/Sections";
-import { PhoneField } from "@/features/investor/components/Forms";
-import { startFlow } from "@/features/investor/repos/auth-flow";
-import { validateMobile } from "@/features/investor/validators";
+import { PasswordField, PhoneField } from "@/features/investor/components/Forms";
+import { validateEmail, validateMobile, validateNewPassword } from "@/features/investor/validators";
 
-/**
- * Create account (spec 5.7). The API has no password accounts yet (NEEDS NEW BACKEND:
- * `investor.register`), so signing up is a first mobile-OTP sign-in that creates the investor;
- * the name is saved after verification.
- */
+/** Create account: the account exists once the mobile number is verified on the next screen. */
 export default function RegisterPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [params] = useSearchParams();
-  const { requestOtp } = useAuth();
-  const [name, setName] = useState("");
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [password, setPassword] = useState("");
   const [touched, setTouched] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
-  const invalid = validateMobile(phone);
+  const register = useMutation({
+    mutationFn: authApi.register,
+    onSuccess: (c) => {
+      saveOtpFlow({ challengeId: c.challengeId, destination: c.maskedDestination, kind: "signup", next: params.get("next") ?? undefined, resendAt: Date.now() + RESEND_SECONDS * 1000 });
+      navigate("/register/verify");
+    },
+  });
+  const errors = {
+    username: /^[a-zA-Z0-9._-]{3,40}$/.test(username.trim()) ? null : "validation.username",
+    email: validateEmail(email),
+    mobile: validateMobile(phone),
+    password: validateNewPassword(password),
+  };
+  const shown = (key: keyof typeof errors) => (touched && errors[key] ? t(errors[key]) : undefined);
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
     setTouched(true);
-    setMessage(null);
-    if (invalid) return;
-    requestOtp.mutate(
-      { phone },
-      {
-        onSuccess: (r) => {
-          if (!r.ok) return setMessage(t("login.wait", { seconds: r.retryInSec }));
-          saveOtpFlow({ phone, next: params.get("next") ?? undefined, devOtp: r.devOtp });
-          startFlow("signup", name.trim() || undefined);
-          navigate("/register/verify");
-        },
-      },
-    );
+    if (Object.values(errors).every((x) => !x)) register.mutate({ username: username.trim(), email: email.trim(), mobileNumber: phone, password });
   }
 
   return (
     <Page width={620}>
       <PageHeader eyebrow={t("register.eyebrow")} title={t("register.title")} subtitle={t("register.subtitle")} />
       <form onSubmit={onSubmit} noValidate className="inv-form inv-form--card">
-        <Input label={t("register.name")} hint={t("common.optional")} value={name} maxLength={80} autoComplete="name" onChange={(e) => setName(e.target.value)} />
-        <PhoneField label={t("register.mobile")} placeholder={t("register.mobileHint")} value={phone} onValueChange={setPhone} error={touched && invalid ? t(invalid) : undefined} />
-        <p className="t-body-s t-muted">{t("register.mobileOnlyNote")}</p>
+        <Input label={t("register.username")} value={username} maxLength={40} autoComplete="username" onChange={(e) => setUsername(e.target.value)} error={shown("username")} />
+        <Input label={t("register.email")} type="email" value={email} maxLength={320} autoComplete="email" onChange={(e) => setEmail(e.target.value)} error={shown("email")} />
+        <PhoneField label={t("register.mobile")} placeholder={t("register.mobileHint")} value={phone} onValueChange={setPhone} error={shown("mobile")} />
+        <PasswordField label={t("register.password")} hint={t("register.passwordHelper")} value={password} onValueChange={setPassword} autoComplete="new-password" error={shown("password")} />
         <section className="inv-next" aria-labelledby="register-next">
           <h2 id="register-next" className="t-title-s inv-strong">
             {t("register.nextTitle")}
@@ -62,17 +60,12 @@ export default function RegisterPage() {
             ))}
           </ul>
         </section>
-        {message ? (
-          <p role="status" className="inv-note">
-            {message}
-          </p>
-        ) : null}
-        {requestOtp.error ? (
+        {register.error ? (
           <p role="alert" className="inv-error">
-            {friendlyError(requestOtp.error, t("register.error"))}
+            {friendlyError(register.error, t("register.error"))}
           </p>
         ) : null}
-        <Button type="submit" block loading={requestOtp.isPending}>
+        <Button type="submit" block loading={register.isPending}>
           {t("register.submit")}
         </Button>
         <p className="inv-center">
