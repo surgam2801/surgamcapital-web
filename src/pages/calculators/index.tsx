@@ -7,7 +7,7 @@ import { Glyph } from "@/features/public/icons";
 import { goalProjection } from "@/features/public/projection";
 import { useAuth } from "@/lib/auth";
 import { formatInr, formatInrShort } from "@/lib/format";
-import { trpc } from "@/lib/trpc";
+import { useGoalList } from "@/features/investor/repos/goals";
 import "@/features/public/public.css";
 
 function Tile({ tool }: { tool: CalculatorTool }) {
@@ -33,7 +33,7 @@ function Tile({ tool }: { tool: CalculatorTool }) {
 function YourGoals() {
   const { t } = useTranslation();
   const { isAuthenticated } = useAuth();
-  const q = trpc.goals.list.useQuery(undefined, { enabled: isAuthenticated, retry: false });
+  const q = useGoalList();
   if (!isAuthenticated) return null;
   const goals = q.data ?? [];
   if (q.isLoading) return <Skeleton height={96} radius="var(--radius-lg)" />;

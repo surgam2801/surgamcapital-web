@@ -380,7 +380,8 @@
     "aadhaar": "Enter your 12-digit Aadhaar number",
     "mobile": "Enter a valid 10-digit mobile number",
     "email": "Enter a valid email address",
-    "password12": "Password must be at least 12 characters"
+    "password12": "Password must be at least 12 characters",
+    "username": "Use 3 to 40 letters, numbers, dots, dashes or underscores."
   },
   "auth": {
     "showPassword": "Show password",
@@ -395,7 +396,6 @@
     "fundMetrics": "Risk level, expense ratio and minimum SIP are illustrative values, not live data.",
     "kyc": "KYC runs on a simulated service for now: no real verification happens.",
     "passwordReset": "Password reset is simulated in this build. No real code is sent.",
-    "watchlist": "Your watchlist is saved in this browser only.",
     "invest": "Mandates, payment methods and the nominee are sample details. Orders for real schemes are sent to the order service; the OTP step is simulated.",
     "orderOtp": "Simulated OTP: any six digits are accepted.",
     "portfolio": "Holdings, transactions and the advisor are fictional sample data. Orders and SIPs you place appear under their own tabs.",
@@ -462,7 +462,8 @@
       "pendingPayment": "Pending payment",
       "processing": "Processing",
       "allotted": "Allotted",
-      "cancelled": "Cancelled"
+      "cancelled": "Cancelled",
+      "failed": "Failed"
     },
     "activeSips_one": "{{count}} active SIP"
   }

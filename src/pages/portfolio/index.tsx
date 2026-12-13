@@ -6,7 +6,7 @@ import { Button, Card, EmptyState, ErrorState, LinkCard, MetricTile, PageHeader,
 import { RequireAuth, useAuth } from "@/lib/auth";
 import { formatDate, formatInr, formatInrShort } from "@/lib/format";
 import { friendlyError } from "@/lib/mf/errors";
-import { trpc } from "@/lib/trpc";
+import { useOrders, useSips } from "@/features/investor/repos/orders";
 import { Donut } from "@/features/investor/components/Donut";
 import { LineChart } from "@/features/investor/components/LineChart";
 import { DemoNote, Page, SakhiFab } from "@/features/investor/components/Sections";
@@ -165,11 +165,11 @@ function HoldingsPreview({ member }: { member: string }) {
 
 function RealSummary() {
   const { t } = useTranslation();
-  const orders = trpc.orders.list.useQuery(undefined, { retry: false });
-  const sips = trpc.orders.sips.useQuery(undefined, { retry: false });
+  const orders = useOrders();
+  const sips = useSips();
   const active = sips.data?.filter((s) => s.status === "ACTIVE") ?? [];
   const monthly = active.reduce((a, s) => a + s.amount, 0);
-  const open = orders.data?.filter((o) => o.status === "PENDING_PAYMENT" || o.status === "SUBMITTED").length ?? 0;
+  const open = orders.data?.filter((o) => o.status === "PENDING" || o.status === "PROCESSING").length ?? 0;
   if (orders.isError || sips.isError) {
     return <ErrorState title={t("portfolio.loadError")} description={friendlyError(orders.error ?? sips.error)} onRetry={() => { void orders.refetch(); void sips.refetch(); }} />;
   }
@@ -193,7 +193,7 @@ function Portfolio() {
     <Page width={1120}>
       <PageHeader
         eyebrow={PORTFOLIO_DEMO_MODE ? undefined : t("portfolio.eyebrow")}
-        title={PORTFOLIO_DEMO_MODE ? t("samplePortfolio") : investor?.name ? t("portfolio.titleNamed", { name: investor.name }) : t("navPortfolio")}
+        title={PORTFOLIO_DEMO_MODE ? t("samplePortfolio") : investor?.fullName ? t("portfolio.titleNamed", { name: investor.fullName }) : t("navPortfolio")}
         subtitle={PORTFOLIO_DEMO_MODE ? t("samplePortfolioNote") : t("portfolio.subtitle")}
         trailing={PORTFOLIO_DEMO_MODE ? <SampleBadge /> : undefined}
       />

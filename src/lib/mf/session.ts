@@ -1,6 +1,6 @@
 /**
- * Investor session token (JWT from `investor.verifyOtp`), stored in localStorage.
- * The key is unchanged from the Expo app so existing signed-in browsers stay signed in.
+ * Investor session for the shared `/api/v1`: a short-lived access token and a one-use refresh
+ * token, stored in localStorage.
  */
 export const INVESTOR_TOKEN_KEY = "surgam_investor_token";
 
@@ -12,14 +12,28 @@ export function getInvestorToken(): string | null {
   }
 }
 
-export function setInvestorToken(token: string) {
-  localStorage.setItem(INVESTOR_TOKEN_KEY, token);
+const REFRESH_TOKEN_KEY = "surgam_refresh_token";
+
+export type Tokens = { accessToken: string; refreshToken: string };
+
+export function getRefreshToken(): string | null {
+  try {
+    return typeof localStorage === "undefined" ? null : localStorage.getItem(REFRESH_TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function setSession(tokens: Tokens) {
+  localStorage.setItem(REFRESH_TOKEN_KEY, tokens.refreshToken);
+  localStorage.setItem(INVESTOR_TOKEN_KEY, tokens.accessToken);
   emit();
 }
 
-export function clearInvestorToken() {
+export function clearSession() {
   try {
     localStorage.removeItem(INVESTOR_TOKEN_KEY);
+    localStorage.removeItem(REFRESH_TOKEN_KEY);
   } catch {
     // ignore
   }

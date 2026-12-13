@@ -1,10 +1,5 @@
-/**
- * KYC repository. NEEDS NEW BACKEND: the tRPC API has no KYC endpoints, so this ships a mock that
- * mirrors the mobile `MockOnboardingRepository` (data/onboarding_mock.json) and persists in
- * localStorage. Swap `kycRepository` for an API-backed object with the same interface later.
- */
-import mock from "../data/onboarding_mock.json";
-import { createStore } from "../storage";
+/** KYC on the shared API (`/api/v1/onboarding`), so progress is the same on web and mobile. */
+import { api } from "@/lib/api/client";
 
 export type KycStatus = "NOT_STARTED" | "OTP_SENT" | "SELFIE_REQUIRED" | "READY_TO_SUBMIT" | "UNDER_REVIEW" | "COMPLETED" | "REJECTED";
 
@@ -28,60 +23,28 @@ export interface KycRepository {
   verifyOtp(otp: string): Promise<KycApplication>;
   uploadSelfie(jpeg: Blob): Promise<KycApplication>;
   submit(): Promise<KycApplication>;
-  /** Test mode only. */
-  setStatus?(status: KycStatus): Promise<KycApplication>;
 }
 
-export const KYC_STATUSES = mock.statuses as KycStatus[];
-const DELAY_MS = mock.delaysMs;
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+/** Every step needs the application id; asking for it also returns the latest state. */
+const current = () => api<KycApplication>("/onboarding", { method: "POST" });
 
-const store = createStore<KycApplication>("surgam_mock_kyc", { ...(mock.initialApplication as KycApplication) });
-
-const details = (source: string): KycDetails => ({ ...mock.sampleDetails, source });
-
-function save(next: KycApplication) {
-  store.set(next);
-  return next;
+async function step(action: string, body?: unknown): Promise<KycApplication> {
+  const { applicationId } = await current();
+  return api<KycApplication>(`/onboarding/${applicationId}/kyc/${action}`, { method: "POST", body });
 }
 
-export const mockKycRepository: KycRepository = {
-  async get() {
-    await sleep(DELAY_MS / 2);
-    return store.get();
+export const kycRepository: KycRepository = {
+  get: current,
+  // The onboarding screen requires the consent box before this is called.
+  start: ({ pan, aadhaar }) => step("start", { pan, aadhaarNumber: aadhaar, consent: true }),
+  verifyOtp: (otp) => step("verify-otp", { otp }),
+  uploadSelfie: (jpeg) => {
+    const form = new FormData();
+    form.append("photo", jpeg, "selfie.jpg");
+    return step("selfie", form);
   },
-  async start({ pan, aadhaar }) {
-    await sleep(DELAY_MS);
-    const base = store.get();
-    const common = { ...base, maskedPan: `******${pan.slice(6)}`, maskedAadhaar: `XXXX XXXX ${aadhaar.slice(8)}`, rejectionReason: undefined };
-    if (pan === mock.existingKycPan) return save({ ...common, status: "COMPLETED", details: details(mock.detailSources.existingKyc), submittedAt: new Date().toISOString() });
-    return save({ ...common, status: "OTP_SENT", otpSentTo: mock.masking.otpSentTo });
-  },
-  async verifyOtp() {
-    await sleep(DELAY_MS);
-    return save({ ...store.get(), status: "SELFIE_REQUIRED", details: details(mock.detailSources.aadhaarEkyc) });
-  },
-  async uploadSelfie() {
-    await sleep(DELAY_MS);
-    return save({ ...store.get(), status: "READY_TO_SUBMIT" });
-  },
-  async submit() {
-    await sleep(DELAY_MS);
-    return save({ ...store.get(), status: "UNDER_REVIEW", submittedAt: new Date().toISOString() });
-  },
-  async setStatus(status) {
-    await sleep(120);
-    const j = mock.jumpToSample;
-    const base: KycApplication = { ...(mock.initialApplication as KycApplication), status };
-    if (status !== "NOT_STARTED") Object.assign(base, { maskedPan: j.maskedPan, maskedAadhaar: j.maskedAadhaar, otpSentTo: j.otpSentTo });
-    if (status === "SELFIE_REQUIRED" || status === "READY_TO_SUBMIT" || status === "UNDER_REVIEW" || status === "COMPLETED" || status === "REJECTED") base.details = details(mock.detailSources.aadhaarEkyc);
-    if (status === "UNDER_REVIEW" || status === "COMPLETED") base.submittedAt = new Date().toISOString();
-    if (status === "REJECTED") base.rejectionReason = j.rejectionReason;
-    return save(base);
-  },
+  submit: () => step("submit"),
 };
-
-export const kycRepository: KycRepository = mockKycRepository;
 
 /** Title/description i18n keys per status (parity spec 5.17). */
 export function kycTextKeys(status: KycStatus): { title: string; body: string } {

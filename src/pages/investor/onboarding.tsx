@@ -2,26 +2,16 @@ import { BadgeCheck, Camera, Hourglass, RefreshCw, ScanFace, Search } from "luci
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { Button, ErrorState, Input, PageHeader, Panel, PillTab, ProgressSteps, SectionHeading, SourceNote, Spinner, StatusBadge, useToast } from "@/components/ui";
+import { Button, ErrorState, Input, PageHeader, Panel, ProgressSteps, SectionHeading, SourceNote, Spinner, StatusBadge } from "@/components/ui";
 import { RequireAuth } from "@/lib/auth";
 import { friendlyError } from "@/lib/mf/errors";
 import { DemoNote, Page } from "@/features/investor/components/Sections";
 import { DigitsField, OtpField } from "@/features/investor/components/Forms";
-import { AUTH_MODE } from "@/features/investor/config";
 import { signedInHome } from "@/features/investor/home-route";
 import { useKyc } from "@/features/investor/hooks";
-import { KYC_STATUSES, kycInProgress, kycStep, kycTextKeys, type KycApplication, type KycStatus } from "@/features/investor/repos/kyc";
+import { kycInProgress, kycStep, kycTextKeys, type KycApplication } from "@/features/investor/repos/kyc";
 import { validateAadhaar, validateOtp, validatePan } from "@/features/investor/validators";
 
-const TEST_LABEL: Record<KycStatus, string> = {
-  NOT_STARTED: "kyc.test.notStarted",
-  OTP_SENT: "kyc.test.otpSent",
-  SELFIE_REQUIRED: "kyc.test.selfie",
-  READY_TO_SUBMIT: "kyc.test.review",
-  UNDER_REVIEW: "kyc.test.inReview",
-  COMPLETED: "kyc.test.completed",
-  REJECTED: "kyc.test.rejected",
-};
 
 /** Downscale a photo to <= 1080px wide JPEG at quality 0.8 before it is uploaded. */
 async function toJpeg(file: File): Promise<Blob> {
@@ -65,8 +55,7 @@ function Details({ app }: { app: KycApplication }) {
 function Onboarding() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const toast = useToast();
-  const { query, start, verifyOtp, uploadSelfie, submit, setStatus } = useKyc();
+  const { query, start, verifyOtp, uploadSelfie, submit } = useKyc();
   const app = query.data;
   const [view, setView] = useState<number | null>(null);
   const [pan, setPan] = useState("");
@@ -269,27 +258,6 @@ function Onboarding() {
       <div className="inv-gap-sm">
         <DemoNote>{t("demo.kyc")}</DemoNote>
       </div>
-      {AUTH_MODE === "mock" ? (
-        <section className="inv-testpanel" aria-labelledby="kyc-test">
-          <h2 id="kyc-test" className="t-title-s">
-            {t("kyc.testTitle")}
-          </h2>
-          <p className="t-body-s t-muted">{t("kyc.testNote")}</p>
-          <div className="inv-wrap">
-            {KYC_STATUSES.map((s) => (
-              <PillTab
-                key={s}
-                label={t(TEST_LABEL[s])}
-                selected={s === status}
-                onClick={() => {
-                  setView(null);
-                  setStatus.mutate(s, { onError: (e) => toast.show(friendlyError(e), { tone: "error" }) });
-                }}
-              />
-            ))}
-          </div>
-        </section>
-      ) : null}
     </Page>
   );
 }

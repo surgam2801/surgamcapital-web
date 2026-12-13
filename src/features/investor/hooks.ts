@@ -1,8 +1,8 @@
 import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import "./i18n";
 import { FUND_SAMPLE_MODE, PORTFOLIO_DEMO_MODE } from "./config";
-import { kycRepository, type KycApplication, type KycStatus } from "./repos/kyc";
-import { fromApiGoal } from "./repos/goals";
+import { kycRepository, type KycApplication, } from "./repos/kyc";
+import { useGoalList } from "./repos/goals";
 import { demoGoals, type PortfolioGoal } from "./repos/demo-portfolio";
 import { loadInvestSetup } from "./repos/invest";
 import {
@@ -125,7 +125,7 @@ export function useDataSource() {
   return status.data;
 }
 
-// ------------------------------------------------------------------ KYC (mock repository)
+// ------------------------------------------------------------------ KYC
 
 export function useKyc() {
   const { isAuthenticated } = useAuth();
@@ -136,11 +136,7 @@ export function useKyc() {
   const verifyOtp = useMutation({ mutationFn: (otp: string) => kycRepository.verifyOtp(otp), onSuccess: set });
   const uploadSelfie = useMutation({ mutationFn: (b: Blob) => kycRepository.uploadSelfie(b), onSuccess: set });
   const submit = useMutation({ mutationFn: () => kycRepository.submit(), onSuccess: set });
-  const setStatus = useMutation({
-    mutationFn: (s: KycStatus) => (kycRepository.setStatus ? kycRepository.setStatus(s) : kycRepository.get()),
-    onSuccess: set,
-  });
-  return { query, start, verifyOtp, uploadSelfie, submit, setStatus };
+  return { query, start, verifyOtp, uploadSelfie, submit };
 }
 
 // ------------------------------------------------------------------ goals
@@ -148,8 +144,8 @@ export function useKyc() {
 /** Goals for the signed-in investor: API goals, or the demo goals when the demo portfolio is on and there are none. */
 export function useGoals() {
   const { isAuthenticated } = useAuth();
-  const q = trpc.goals.list.useQuery(undefined, { enabled: isAuthenticated, retry: false });
-  const goals: PortfolioGoal[] | undefined = q.data ? (q.data.length ? q.data.map(fromApiGoal) : PORTFOLIO_DEMO_MODE ? demoGoals : []) : undefined;
+  const q = useGoalList();
+  const goals: PortfolioGoal[] | undefined = q.data ? (q.data.length ? q.data : PORTFOLIO_DEMO_MODE ? demoGoals : []) : undefined;
   return { goals, isLoading: q.isPending && isAuthenticated, error: q.error, refetch: q.refetch, demo: !!q.data && !q.data.length && PORTFOLIO_DEMO_MODE };
 }
 

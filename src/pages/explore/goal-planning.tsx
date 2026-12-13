@@ -7,7 +7,7 @@ import { goalProjection } from "@/features/public/projection";
 import { Stat, ToolPage } from "@/features/public/ToolPage";
 import { useAuth, loginPath } from "@/lib/auth";
 import { formatInr, formatInrShort } from "@/lib/format";
-import { trpc } from "@/lib/trpc";
+import { useAddGoal, useGoalList, useRemoveGoal } from "@/features/investor/repos/goals";
 
 const KINDS = ["Education", "Wedding", "Home", "Vacation", "Car", "Emergency fund", "Other"] as const;
 
@@ -23,10 +23,9 @@ export default function GoalPlanningPage() {
   const { t } = useTranslation();
   const toast = useToast();
   const { isAuthenticated } = useAuth();
-  const utils = trpc.useUtils();
-  const goals = trpc.goals.list.useQuery(undefined, { enabled: isAuthenticated, retry: false });
-  const add = trpc.goals.add.useMutation({ onSuccess: () => utils.goals.list.invalidate() });
-  const remove = trpc.goals.remove.useMutation({ onSuccess: () => utils.goals.list.invalidate(), onError: () => toast.show(t("explore.goals.deleteFailed"), { tone: "error" }) });
+  const goals = useGoalList();
+  const add = useAddGoal();
+  const remove = useRemoveGoal({ onError: () => toast.show(t("explore.goals.deleteFailed"), { tone: "error" }) });
 
   const [name, setName] = useState("");
   const [kind, setKind] = useState<string>(KINDS[0]);
@@ -63,7 +62,7 @@ export default function GoalPlanningPage() {
               icon={Plus}
               loading={add.isPending}
               disabled={!name.trim()}
-              onClick={() => add.mutate({ name: name.trim(), kind, targetToday: target, years, inflationPct: inflation, returnPct: ret }, { onSuccess: () => { setName(""); toast.show(t("calc.goalAdded", { title: name.trim() })); } })}
+              onClick={() => add.mutate({ name: name.trim(), goalType: kind, targetToday: target, years, inflationPct: inflation, returnPct: ret }, { onSuccess: () => { setName(""); toast.show(t("calc.goalAdded", { title: name.trim() })); } })}
             >
               {t("explore.goals.save")}
             </Button>
@@ -101,9 +100,9 @@ export default function GoalPlanningPage() {
                     <li key={g.id} className="pub-goal">
                       <div className="pub-goal__head">
                         <h3 className="t-title-s">{g.name}</h3>
-                        <IconButton icon={Trash2} label={t("explore.goals.delete", { name: g.name })} onClick={() => remove.mutate({ id: g.id })} />
+                        <IconButton icon={Trash2} label={t("explore.goals.delete", { name: g.name })} onClick={() => remove.mutate(g.id)} />
                       </div>
-                      <p className="t-body-s t-muted">{t("explore.goals.meta", { kind: g.kind, years: g.years, future: formatInrShort(p?.futureCost) })}</p>
+                      <p className="t-body-s t-muted">{t("explore.goals.meta", { kind: g.goalType, years: g.years, future: formatInrShort(p?.futureCost) })}</p>
                       <p className="t-label-l pub-accent t-num">{t("explore.goals.perMonth", { amount: formatInr(p?.monthlySip) })}</p>
                     </li>
                   );

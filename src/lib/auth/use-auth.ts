@@ -1,46 +1,55 @@
-import type { inferRouterOutputs } from "@trpc/server";
-import { useCallback, useEffect, useSyncExternalStore } from "react";
-import type { AppRouter } from "@/server/routers";
-import { clearInvestorToken, getInvestorToken, setInvestorToken, subscribeInvestorToken } from "@/lib/mf/session";
-import { trpc } from "@/lib/trpc";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useCallback, useSyncExternalStore } from "react";
+import { clearWatchlist } from "@/features/investor/repos/watchlist";
+import { api } from "@/lib/api/client";
+import { clearSession, getInvestorToken, setSession, subscribeInvestorToken, type Tokens } from "@/lib/mf/session";
 
-export type Investor = NonNullable<inferRouterOutputs<AppRouter>["investor"]["me"]>;
+/** `GET /investors/me`. */
+export type Investor = {
+  fullName: string | null;
+  maskedMobile: string;
+  email: string | null;
+  kycStatus: string;
+};
 
-/** Reactive read of the stored investor JWT. */
+/** A code sent to the investor's mobile, to be entered on the next screen. */
+export type OtpChallenge = { challengeId: string; maskedDestination: string; expiresInSeconds: number };
+
+/** Reactive read of the stored access token. */
 export function useInvestorToken(): string | null {
   return useSyncExternalStore(subscribeInvestorToken, getInvestorToken, () => null);
 }
 
-/**
- * Investor auth: phone + OTP, JWT bearer token kept in localStorage (see lib/mf/session.ts) and sent
- * by the tRPC link as `Authorization: Bearer <token>`.
- *
- * - `requestOtp.mutate({ phone })` -> `{ ok: true, devOtp? } | { ok: false, retryInSec }`
- * - `verifyOtp.mutateAsync({ phone, otp })` stores the token and refetches everything.
- * - `logout()` forgets the token and refetches.
- */
+const post = <T>(path: string, body: unknown) => api<T>(path, { method: "POST", body });
+
+/** Sign in and sign up work as in the mobile app: details first, then a code sent to the mobile number. */
+export const authApi = {
+  login: (input: { username: string; password: string }) => post<OtpChallenge>("/auth/login", input),
+  register: (input: { username: string; password: string; email: string; mobileNumber: string }) => post<OtpChallenge>("/auth/register", input),
+  resend: (challengeId: string) => post<OtpChallenge>("/auth/otp/resend", { challengeId }),
+  forgotPassword: (identifier: string) => post<{ challengeId: string; expiresInSeconds: number }>("/auth/forgot-password", { identifier }),
+  resetPassword: (input: { challengeId: string; otp: string; newPassword: string }) => post<{ updated: boolean }>("/auth/reset-password", input),
+};
+
 export function useAuth() {
-  const utils = trpc.useUtils();
+  const queryClient = useQueryClient();
   const token = useInvestorToken();
-  const me = trpc.investor.me.useQuery(undefined, { enabled: !!token, retry: false, staleTime: 60_000 });
+  const me = useQuery({ queryKey: ["me"], queryFn: () => api<Investor>("/investors/me"), enabled: !!token, retry: false, staleTime: 60_000 });
 
-  // A token the API no longer accepts (expired, secret rotated) resolves to `null`: drop it.
-  useEffect(() => {
-    if (token && me.isSuccess && me.data == null) clearInvestorToken();
-  }, [token, me.isSuccess, me.data]);
-
-  const requestOtp = trpc.investor.requestOtp.useMutation();
-  const verifyOtp = trpc.investor.verifyOtp.useMutation({
-    onSuccess: async (r) => {
-      setInvestorToken(r.token);
-      await utils.invalidate();
+  const verifyOtp = useCallback(
+    async (input: { challengeId: string; otp: string }) => {
+      setSession(await post<Tokens>("/auth/otp/verify", input));
+      await queryClient.invalidateQueries();
     },
-  });
+    [queryClient],
+  );
 
   const logout = useCallback(async () => {
-    clearInvestorToken();
-    await utils.invalidate();
-  }, [utils]);
+    await api("/auth/logout", { method: "POST" }).catch(() => undefined);
+    clearSession();
+    clearWatchlist();
+    queryClient.clear();
+  }, [queryClient]);
 
   const investor: Investor | null = token ? (me.data ?? null) : null;
 
@@ -49,7 +58,6 @@ export function useAuth() {
     isAuthenticated: !!investor,
     loading: !!token && me.isPending,
     error: me.error,
-    requestOtp,
     verifyOtp,
     logout,
     refresh: me.refetch,
