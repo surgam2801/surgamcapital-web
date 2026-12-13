@@ -20,6 +20,24 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Firebase settings: the same FIREBASE_CONFIG_JSON secret the mobile builds use. Without it the
+      # site builds without Firebase.
+      - name: Firebase settings from secret
+        env:
+          FIREBASE_CONFIG_JSON: ${{ secrets.FIREBASE_CONFIG_JSON }}
+        run: |
+          if [ -z "$FIREBASE_CONFIG_JSON" ]; then
+            echo "::warning::FIREBASE_CONFIG_JSON is not set; building without Firebase."
+            exit 0
+          fi
+          printf '%s' "$FIREBASE_CONFIG_JSON" | jq -r '
+            {VITE_FIREBASE_API_KEY: .FIREBASE_WEB_API_KEY, VITE_FIREBASE_APP_ID: .FIREBASE_WEB_APP_ID,
+             VITE_FIREBASE_PROJECT_ID: .FIREBASE_PROJECT_ID, VITE_FIREBASE_AUTH_DOMAIN: .FIREBASE_AUTH_DOMAIN,
+             VITE_FIREBASE_MESSAGING_SENDER_ID: .FIREBASE_MESSAGING_SENDER_ID,
+             VITE_FIREBASE_STORAGE_BUCKET: .FIREBASE_STORAGE_BUCKET,
+             VITE_FIREBASE_MEASUREMENT_ID: .FIREBASE_MEASUREMENT_ID}
+            | to_entries[] | select(.value != null and .value != "") | "\(.key)=\(.value)"' > .env.production.local
+          echo "Firebase is configured for this build ($(wc -l < .env.production.local) settings)."
       # build:static skips the typecheck, which needs the sibling surgamcapital-api repo.
       - run: pnpm run build:static --base=/surgamcapital-web/
         env:

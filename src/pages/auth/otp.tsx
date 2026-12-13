@@ -3,7 +3,15 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import { Button, EmptyState } from "@/components/ui";
-import { authApi, clearOtpFlow, readOtpFlow, RESEND_SECONDS, safeNext, saveOtpFlow, useAuth } from "@/lib/auth";
+import {
+  authApi,
+  clearOtpFlow,
+  readOtpFlow,
+  RESEND_SECONDS,
+  safeNext,
+  saveOtpFlow,
+  useAuth,
+} from "@/lib/auth";
 import { friendlyError } from "@/lib/mf/errors";
 import { AuthCard } from "@/features/investor/components/Sections";
 import { OtpField } from "@/features/investor/components/Forms";
@@ -31,7 +39,11 @@ export default function OtpPage() {
     mutationFn: authApi.resend,
     onSuccess: (c) => {
       if (!flow) return;
-      const next = { ...flow, challengeId: c.challengeId, resendAt: Date.now() + RESEND_SECONDS * 1000 };
+      const next = {
+        ...flow,
+        challengeId: c.challengeId,
+        resendAt: Date.now() + RESEND_SECONDS * 1000,
+      };
       saveOtpFlow(next);
       setFlow(next);
     },
@@ -41,7 +53,11 @@ export default function OtpPage() {
   if (!flow) {
     return (
       <AuthCard backTo="/login">
-        <EmptyState title={t("otp.titleSignIn")} description={t("otp.missingChallenge")} action={<Button to="/login">{t("otp.backToSignIn")}</Button>} />
+        <EmptyState
+          title={t("otp.titleSignIn")}
+          description={t("otp.missingChallenge")}
+          action={<Button to="/login">{t("otp.backToSignIn")}</Button>}
+        />
       </AuthCard>
     );
   }
@@ -58,7 +74,12 @@ export default function OtpPage() {
     try {
       await verify.mutateAsync({ challengeId: flow.challengeId, otp });
       clearOtpFlow();
-      navigate(kind === "signup" ? "/investor/onboarding" : safeNext(flow.next, await signedInHome()), { replace: true });
+      navigate(
+        kind === "signup"
+          ? "/investor/onboarding"
+          : safeNext(flow.next, await signedInHome()),
+        { replace: true },
+      );
     } catch (err) {
       setError(friendlyError(err, t("otp.errorVerify")));
     }
@@ -66,10 +87,20 @@ export default function OtpPage() {
 
   return (
     <AuthCard backTo={kind === "signup" ? "/register" : "/login"}>
-      <h1 className="t-headline-m inv-strong">{kind === "signup" ? t("otp.titleSignUp") : t("otp.titleSignIn")}</h1>
-      <p className="t-body-m t-muted inv-gap-sm">{t("otp.description", { destination: flow.destination })}</p>
+      <h1 className="t-headline-m inv-strong">
+        {kind === "signup" ? t("otp.titleSignUp") : t("otp.titleSignIn")}
+      </h1>
+      <p className="t-body-m t-muted inv-gap-sm">
+        {t("otp.description", { destination: flow.destination })}
+      </p>
       <form onSubmit={onSubmit} noValidate className="inv-form">
-        <OtpField label={t("otp.label")} value={otp} onValueChange={setOtp} error={error ?? (touched && invalid ? t(invalid) : undefined)} autoFocus />
+        <OtpField
+          label={t("otp.label")}
+          value={otp}
+          onValueChange={setOtp}
+          error={error ?? (touched && invalid ? t(invalid) : undefined)}
+          autoFocus
+        />
         <Button type="submit" block loading={verify.isPending}>
           {t("otp.verify")}
         </Button>
@@ -80,7 +111,11 @@ export default function OtpPage() {
             {t("otp.resendIn", { seconds: secondsLeft })}
           </p>
         ) : (
-          <Button variant="text" onClick={() => resend.mutate(flow.challengeId)} loading={resend.isPending}>
+          <Button
+            variant="text"
+            onClick={() => resend.mutate(flow.challengeId)}
+            loading={resend.isPending}
+          >
             {t("otp.resend")}
           </Button>
         )}
