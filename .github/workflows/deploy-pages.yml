@@ -39,7 +39,10 @@ jobs:
             | to_entries[] | select(.value != null and .value != "") | "\(.key)=\(.value)"' > .env.production.local
           echo "Firebase is configured for this build ($(wc -l < .env.production.local) settings)."
       # build:static skips the typecheck, which needs the sibling surgamcapital-api repo.
-      - run: pnpm run build:static --base=/surgamcapital-web/
+      # Base path for GitHub Pages. When the site moves to its own domain, set the repository
+      # variable WEB_BASE_PATH to / (Settings > Variables) and add the domain to Firebase
+      # Authentication > Settings > Authorised domains.
+      - run: pnpm run build:static --base=${{ vars.WEB_BASE_PATH || '/surgamcapital-web/' }}
         env:
           # Set repository variables VITE_API_BASE_URL etc. (Settings > Variables) for a live backend.
           VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
