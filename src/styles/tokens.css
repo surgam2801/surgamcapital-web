@@ -1,44 +1,46 @@
 /*
- * Design tokens, verbatim from the mobile app (parity spec section 1.3).
+ * Design tokens. The theme colours match the mobile app (surgamcapital-mobile lib/core/theme/app_colors.dart).
  * Themes: <html data-theme="light|dark|rose"> (src/theme/ThemeProvider.tsx).
  * Roles name the job, not the hue: --color-navy is heading ink, --color-blue is the action colour
- * (green in Light/Dark, rose in Rose). Greens stay on the blue side of green (hue >= 160deg).
+ * (teal in Light/Dark, rose in Rose).
  * Components must use these variables, never raw colours. Spacing tokens are px: --space-8 = 8px.
  */
 :root,
 [data-theme="light"] {
   color-scheme: light;
   --color-navy: #142B45;
-  --color-blue: #168568;
+  --color-blue: #0E7C72;
   --color-on-blue: #FFFFFF;
-  --color-teal: #5EB49B;
+  --color-teal: #2A9A8E;
   --color-background: #F5F7FA;
   --color-surface: #FFFFFF;
-  --color-surface-raised: #F0F6F4;
+  --color-surface-raised: #EEF6F5;
   --color-input-fill: #F8FAFB;
-  --color-track: #E2EBE8;
+  --color-track: #E0ECEA;
   --color-primary-text: #1E2E3D;
-  --color-secondary-text: #667684;
-  --color-success: #168568;
-  --color-warning: #A56608;
+  --color-secondary-text: #5E6E7C;
+  --color-success: #157A4A;
+  --color-warning: #8A5406;
   --color-warning-surface: #FFF4DF;
   --color-warning-border: #F0D89C;
   --color-error: #B63A3A;
   --color-info: #416887;
   --color-border: #E0E7E8;
   --color-hero: #142B45;
-  --color-hero-gradient-start: #08796F;
-  --color-hero-gradient-end: #066B63;
-  --color-hero-muted: #DCE5EF;
+  --color-hero-gradient-start: #0E7C72;
+  --color-hero-gradient-end: #0A6A62;
+  --color-hero-muted: #EEF3F7;
   --color-hero-accent: #B5D9CE;
+  --sakhi-gradient: linear-gradient(135deg, #FFC24D 0%, #FF8A4C 100%);
+  --color-on-assistant: #3A1E00;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
   --color-navy: #EEF3F6;
-  --color-blue: #3CC29A;
-  --color-on-blue: #06231B;
-  --color-teal: #5EB49B;
+  --color-blue: #3FBFB0;
+  --color-on-blue: #041F1C;
+  --color-teal: #5CC4B6;
   --color-background: #0F1720;
   --color-surface: #17222D;
   --color-surface-raised: #1E2B37;
@@ -46,24 +48,26 @@
   --color-track: #24323F;
   --color-primary-text: #D9E2E8;
   --color-secondary-text: #93A4B3;
-  --color-success: #5BD6AD;
+  --color-success: #4CC38A;
   --color-warning: #E6A94A;
   --color-warning-surface: #2E2614;
   --color-warning-border: #5A4720;
   --color-error: #F07A7A;
   --color-info: #8FB3D1;
   --color-border: #263443;
-  --color-hero: #1B2B3A;
+  --color-hero: #223A50;
   --color-hero-gradient-start: #125E54;
   --color-hero-gradient-end: #0B3B37;
   --color-hero-muted: #C9D6E0;
   --color-hero-accent: #9FD8C6;
+  --sakhi-gradient: linear-gradient(135deg, #FFC24D 0%, #FF8A4C 100%);
+  --color-on-assistant: #3A1E00;
 }
 
 [data-theme="rose"] {
   color-scheme: light;
   --color-navy: #4A1D3F;
-  --color-blue: #C2185B;
+  --color-blue: #A3164F;
   --color-on-blue: #FFFFFF;
   --color-teal: #8E3BB5;
   --color-background: #FFF6F9;
@@ -73,18 +77,20 @@
   --color-track: #F6E1EA;
   --color-primary-text: #3A2433;
   --color-secondary-text: #7D6573;
-  --color-success: #168568; /* Flutter: #1F8A5B (154deg, yellowish); proposed bluer equivalent */
-  --color-warning: #A56608;
+  --color-success: #1A7A50;
+  --color-warning: #8A5406;
   --color-warning-surface: #FFF4DF;
   --color-warning-border: #F0D89C;
   --color-error: #B63A3A;
   --color-info: #6B4C8A;
   --color-border: #F3DCE5;
   --color-hero: #5B1F4F;
-  --color-hero-gradient-start: #D6336C;
-  --color-hero-gradient-end: #8E3BB5;
+  --color-hero-gradient-start: #7A2259;
+  --color-hero-gradient-end: #5B1F4F;
   --color-hero-muted: #F6DDEA;
   --color-hero-accent: #FFC2DA;
+  --sakhi-gradient: linear-gradient(135deg, #FFC27A 0%, #F28A6B 100%);
+  --color-on-assistant: #3A1400;
 }
 
 /* Theme-independent tokens */
@@ -103,12 +109,11 @@
   --color-white-20: rgba(255, 255, 255, 0.20);  /* return toggle fill */
   --color-white-35: rgba(255, 255, 255, 0.35);  /* return toggle border */
 
-  --sakhi-gradient: linear-gradient(135deg, #FFB020 0%, #FF6A3D 100%);
   --shadow-sakhi: 0 6px 18px rgba(255, 106, 61, 0.45);
   --shadow-spotlight: 0 10px 22px rgba(20, 43, 69, 0.08);
   --shadow-menu: 0 2px 6px 2px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(0, 0, 0, 0.30); /* M3 elevation 3-4: popup menus */
   --shadow-button: 0 1px 2px rgba(0, 0, 0, 0.30), 0 1px 3px 1px rgba(0, 0, 0, 0.15); /* M3 level 1: ElevatedButton */
-  --chart-3: #5EB49B;
+  --chart-3: #2A9A8E;
   --chart-4: #8A6FAF;
   --chart-5: #E0A448;
   --chart-6: #5B91B8;
