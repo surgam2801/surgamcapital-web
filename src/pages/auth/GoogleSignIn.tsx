@@ -18,18 +18,9 @@ export function GoogleSignIn({ next }: { next?: string | null }) {
     setError(null);
     try {
       const { isNewUser } = await firebaseAuthApi.google();
-      navigate(
-        isNewUser
-          ? "/investor/onboarding"
-          : safeNext(next ?? null, await signedInHome()),
-        { replace: true },
-      );
+      navigate(isNewUser ? "/investor/onboarding" : safeNext(next ?? null, await signedInHome()), { replace: true });
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Google sign-in failed. Please try again.",
-      );
+      setError(err instanceof Error ? err.message : "Google sign-in failed. Please try again.");
     } finally {
       setBusy(false);
     }
@@ -38,13 +29,7 @@ export function GoogleSignIn({ next }: { next?: string | null }) {
   return (
     <>
       <p className="inv-center t-body-m t-muted">or</p>
-      <Button
-        type="button"
-        variant="outlined"
-        block
-        loading={busy}
-        onClick={onClick}
-      >
+      <Button type="button" variant="outlined" block loading={busy} onClick={onClick}>
         Continue with Google
       </Button>
       {error ? (

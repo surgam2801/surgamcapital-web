@@ -6,10 +6,7 @@ import { Button, EmptyState, useToast } from "@/components/ui";
 import { AuthCard } from "@/features/investor/components/Sections";
 import { OtpField, PasswordField } from "@/features/investor/components/Forms";
 import { resetChallengeStore } from "@/features/investor/repos/password-reset";
-import {
-  validateNewPassword,
-  validateOtp,
-} from "@/features/investor/validators";
+import { validateNewPassword, validateOtp } from "@/features/investor/validators";
 import { authApi } from "@/lib/auth";
 import { friendlyError } from "@/lib/mf/errors";
 
@@ -28,12 +25,7 @@ export default function ResetPasswordPage() {
   if (!challenge) {
     return (
       <AuthCard backTo="/login">
-        <EmptyState
-          icon={KeyRound}
-          title={t("reset.title")}
-          description={t("reset.missing")}
-          action={<Button to="/login">{t("otp.backToSignIn")}</Button>}
-        />
+        <EmptyState icon={KeyRound} title={t("reset.title")} description={t("reset.missing")} action={<Button to="/login">{t("otp.backToSignIn")}</Button>} />
       </AuthCard>
     );
   }
@@ -48,11 +40,7 @@ export default function ResetPasswordPage() {
     if (otpErr || pwErr || !challenge) return;
     setBusy(true);
     try {
-      await authApi.resetPassword({
-        challengeId: challenge.challengeId,
-        otp,
-        newPassword: password,
-      });
+      await authApi.resetPassword({ challengeId: challenge.challengeId, otp, newPassword: password });
       resetChallengeStore.clear();
       toast.show(t("reset.success"), { tone: "success" });
       navigate("/login", { replace: true });
@@ -68,21 +56,8 @@ export default function ResetPasswordPage() {
       <h1 className="t-headline-m inv-strong">{t("reset.title")}</h1>
       <p className="t-body-m t-muted inv-gap-sm">{t("reset.subtitle")}</p>
       <form onSubmit={onSubmit} noValidate className="inv-form">
-        <OtpField
-          label={t("reset.code")}
-          value={otp}
-          onValueChange={setOtp}
-          error={touched && otpErr ? t(otpErr) : undefined}
-          autoFocus
-        />
-        <PasswordField
-          label={t("reset.newPassword")}
-          hint={t("reset.helper")}
-          value={password}
-          onValueChange={setPassword}
-          autoComplete="new-password"
-          error={touched && pwErr ? t(pwErr) : undefined}
-        />
+        <OtpField label={t("reset.code")} value={otp} onValueChange={setOtp} error={touched && otpErr ? t(otpErr) : undefined} autoFocus />
+        <PasswordField label={t("reset.newPassword")} hint={t("reset.helper")} value={password} onValueChange={setPassword} autoComplete="new-password" error={touched && pwErr ? t(pwErr) : undefined} />
         {error ? (
           <p role="alert" className="inv-error">
             {error}

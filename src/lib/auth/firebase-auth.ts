@@ -33,8 +33,7 @@ export function maskEmail(email: string): string {
 }
 
 export function firebaseMessage(err: unknown): string {
-  const code =
-    err instanceof FirebaseError ? err.code.replace(/^auth\//, "") : "";
+  const code = err instanceof FirebaseError ? err.code.replace(/^auth\//, "") : "";
   switch (code) {
     case "invalid-email":
       return "That email address does not look right.";
@@ -86,17 +85,9 @@ function requireEmail(value: string, message: string): string {
 }
 
 export const firebaseAuthApi = {
-  async login(input: {
-    username: string;
-    password: string;
-  }): Promise<DoneChallenge> {
-    const email = requireEmail(
-      input.username,
-      "Sign in with the email address you registered.",
-    );
-    const { user } = await guard(() =>
-      signInWithEmailAndPassword(firebaseAuth(), email, input.password),
-    );
+  async login(input: { username: string; password: string }): Promise<DoneChallenge> {
+    const email = requireEmail(input.username, "Sign in with the email address you registered.");
+    const { user } = await guard(() => signInWithEmailAndPassword(firebaseAuth(), email, input.password));
     await storeSession(user);
     logEvent("login", { method: "password" });
     return {
@@ -105,19 +96,10 @@ export const firebaseAuthApi = {
       expiresInSeconds: 0,
     };
   },
-  async register(input: {
-    username: string;
-    password: string;
-    email: string;
-    mobileNumber: string;
-  }): Promise<DoneChallenge> {
+  async register(input: { username: string; password: string; email: string; mobileNumber: string }): Promise<DoneChallenge> {
     const email = requireEmail(input.email, "Enter a valid email address.");
-    const { user } = await guard(() =>
-      createUserWithEmailAndPassword(firebaseAuth(), email, input.password),
-    );
-    await updateProfile(user, { displayName: input.username.trim() }).catch(
-      () => undefined,
-    );
+    const { user } = await guard(() => createUserWithEmailAndPassword(firebaseAuth(), email, input.password));
+    await updateProfile(user, { displayName: input.username.trim() }).catch(() => undefined);
     await storeSession(user);
     logEvent("sign_up", { method: "password" });
     return {
@@ -128,21 +110,15 @@ export const firebaseAuthApi = {
   },
   /** Google sign-in in a popup. New users go on to onboarding (`isNewUser`). */
   async google(): Promise<{ isNewUser: boolean }> {
-    const result = await guard(() =>
-      signInWithPopup(firebaseAuth(), new GoogleAuthProvider()),
-    );
+    const result = await guard(() => signInWithPopup(firebaseAuth(), new GoogleAuthProvider()));
     await storeSession(result.user);
     const created = result.user.metadata.creationTime;
-    const isNewUser =
-      !!created && created === result.user.metadata.lastSignInTime;
+    const isNewUser = !!created && created === result.user.metadata.lastSignInTime;
     logEvent(isNewUser ? "sign_up" : "login", { method: "google" });
     return { isNewUser };
   },
   async forgotPassword(identifier: string): Promise<DoneChallenge> {
-    const email = requireEmail(
-      identifier,
-      "Enter the email address you registered.",
-    );
+    const email = requireEmail(identifier, "Enter the email address you registered.");
     await guard(() => sendPasswordResetEmail(firebaseAuth(), email));
     return {
       challengeId: "firebase-reset-email",

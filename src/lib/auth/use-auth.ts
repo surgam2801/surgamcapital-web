@@ -4,13 +4,7 @@ import { clearWatchlist } from "@/features/investor/repos/watchlist";
 import { api } from "@/lib/api/client";
 import { firebaseAuthEnabled } from "@/lib/firebase";
 import { firebaseAuthApi } from "./firebase-auth";
-import {
-  clearSession,
-  getInvestorToken,
-  setSession,
-  subscribeInvestorToken,
-  type Tokens,
-} from "@/lib/mf/session";
+import { clearSession, getInvestorToken, setSession, subscribeInvestorToken, type Tokens } from "@/lib/mf/session";
 
 /** `GET /investors/me`. */
 export type Investor = {
@@ -29,50 +23,20 @@ export type OtpChallenge = {
 
 /** Reactive read of the stored access token. */
 export function useInvestorToken(): string | null {
-  return useSyncExternalStore(
-    subscribeInvestorToken,
-    getInvestorToken,
-    () => null,
-  );
+  return useSyncExternalStore(subscribeInvestorToken, getInvestorToken, () => null);
 }
 
-const post = <T>(path: string, body: unknown) =>
-  api<T>(path, { method: "POST", body });
+const post = <T>(path: string, body: unknown) => api<T>(path, { method: "POST", body });
 
 /** Sign in and sign up work as in the mobile app: details first, then a code sent to the mobile number. */
 export const authApi = {
-  login: (input: {
-    username: string;
-    password: string;
-  }): Promise<OtpChallenge> =>
-    firebaseAuthEnabled
-      ? firebaseAuthApi.login(input)
-      : post<OtpChallenge>("/auth/login", input),
-  register: (input: {
-    username: string;
-    password: string;
-    email: string;
-    mobileNumber: string;
-  }): Promise<OtpChallenge> =>
-    firebaseAuthEnabled
-      ? firebaseAuthApi.register(input)
-      : post<OtpChallenge>("/auth/register", input),
-  resend: (challengeId: string) =>
-    post<OtpChallenge>("/auth/otp/resend", { challengeId }),
-  forgotPassword: (
-    identifier: string,
-  ): Promise<{ challengeId: string; expiresInSeconds: number }> =>
-    firebaseAuthEnabled
-      ? firebaseAuthApi.forgotPassword(identifier)
-      : post<{ challengeId: string; expiresInSeconds: number }>(
-          "/auth/forgot-password",
-          { identifier },
-        ),
-  resetPassword: (input: {
-    challengeId: string;
-    otp: string;
-    newPassword: string;
-  }) => post<{ updated: boolean }>("/auth/reset-password", input),
+  login: (input: { username: string; password: string }): Promise<OtpChallenge> => (firebaseAuthEnabled ? firebaseAuthApi.login(input) : post<OtpChallenge>("/auth/login", input)),
+  register: (input: { username: string; password: string; email: string; mobileNumber: string }): Promise<OtpChallenge> =>
+    firebaseAuthEnabled ? firebaseAuthApi.register(input) : post<OtpChallenge>("/auth/register", input),
+  resend: (challengeId: string) => post<OtpChallenge>("/auth/otp/resend", { challengeId }),
+  forgotPassword: (identifier: string): Promise<{ challengeId: string; expiresInSeconds: number }> =>
+    firebaseAuthEnabled ? firebaseAuthApi.forgotPassword(identifier) : post<{ challengeId: string; expiresInSeconds: number }>("/auth/forgot-password", { identifier }),
+  resetPassword: (input: { challengeId: string; otp: string; newPassword: string }) => post<{ updated: boolean }>("/auth/reset-password", input),
 };
 
 /** The investor from the API; with Firebase sign-in and no API reachable, the Firebase profile. */

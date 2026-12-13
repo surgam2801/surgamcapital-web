@@ -5,6 +5,7 @@ import { Button, Input } from "@/components/ui";
 import { AuthCard } from "@/features/investor/components/Sections";
 import { resetChallengeStore } from "@/features/investor/repos/password-reset";
 import { authApi } from "@/lib/auth";
+import { firebaseAuthEnabled } from "@/lib/firebase";
 import { friendlyError } from "@/lib/mf/errors";
 
 /** Forgot password (spec 5.5): sends a code to the account's mobile number. */
@@ -42,18 +43,14 @@ export default function ForgotPasswordPage() {
   return (
     <AuthCard backTo="/login">
       <h1 className="t-headline-m">{t("forgot.title")}</h1>
-      <p className="t-body-m t-muted inv-gap-sm">{t("forgot.subtitle")}</p>
+      <p className="t-body-m t-muted inv-gap-sm">{firebaseAuthEnabled ? t("forgot.subtitleEmail") : t("forgot.subtitle")}</p>
       <form onSubmit={onSubmit} noValidate className="inv-form">
         <Input
-          label={t("forgot.field")}
+          label={firebaseAuthEnabled ? t("forgot.fieldEmail") : t("forgot.field")}
           value={identifier}
           autoComplete="username"
           onChange={(e) => setIdentifier(e.target.value)}
-          error={
-            touched && !identifier.trim()
-              ? t("validation.usernameEmpty")
-              : undefined
-          }
+          error={touched && !identifier.trim() ? t("validation.usernameEmpty") : undefined}
           autoFocus
         />
         {error ? (
@@ -63,8 +60,7 @@ export default function ForgotPasswordPage() {
         ) : null}
         {sentTo ? (
           <p role="status" className="t-body-m">
-            If an account exists for {sentTo}, we have emailed a link to reset
-            the password.
+            {t("forgot.sentEmail", { email: sentTo })}
           </p>
         ) : null}
         <Button type="submit" block loading={busy}>

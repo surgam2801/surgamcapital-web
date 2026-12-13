@@ -1,4 +1,5 @@
 import { GoogleSignIn } from "./GoogleSignIn";
+import { firebaseAuthEnabled } from "@/lib/firebase";
 import { useMutation } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -7,15 +8,8 @@ import { Button, Input, PageHeader } from "@/components/ui";
 import { authApi, RESEND_SECONDS, saveOtpFlow } from "@/lib/auth";
 import { friendlyError } from "@/lib/mf/errors";
 import { Page } from "@/features/investor/components/Sections";
-import {
-  PasswordField,
-  PhoneField,
-} from "@/features/investor/components/Forms";
-import {
-  validateEmail,
-  validateMobile,
-  validateNewPassword,
-} from "@/features/investor/validators";
+import { PasswordField, PhoneField } from "@/features/investor/components/Forms";
+import { validateEmail, validateMobile, validateNewPassword } from "@/features/investor/validators";
 
 /** Create account: the account exists once the mobile number is verified on the next screen. */
 export default function RegisterPage() {
@@ -46,15 +40,12 @@ export default function RegisterPage() {
     },
   });
   const errors = {
-    username: /^[a-zA-Z0-9._-]{3,40}$/.test(username.trim())
-      ? null
-      : "validation.username",
+    username: /^[a-zA-Z0-9._-]{3,40}$/.test(username.trim()) ? null : "validation.username",
     email: validateEmail(email),
     mobile: validateMobile(phone),
     password: validateNewPassword(password),
   };
-  const shown = (key: keyof typeof errors) =>
-    touched && errors[key] ? t(errors[key]) : undefined;
+  const shown = (key: keyof typeof errors) => (touched && errors[key] ? t(errors[key]) : undefined);
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -70,52 +61,18 @@ export default function RegisterPage() {
 
   return (
     <Page width={620}>
-      <PageHeader
-        eyebrow={t("register.eyebrow")}
-        title={t("register.title")}
-        subtitle={t("register.subtitle")}
-      />
+      <PageHeader eyebrow={t("register.eyebrow")} title={t("register.title")} subtitle={firebaseAuthEnabled ? t("register.subtitleEmail") : t("register.subtitle")} />
       <form onSubmit={onSubmit} noValidate className="inv-form inv-form--card">
-        <Input
-          label={t("register.username")}
-          value={username}
-          maxLength={40}
-          autoComplete="username"
-          onChange={(e) => setUsername(e.target.value)}
-          error={shown("username")}
-        />
-        <Input
-          label={t("register.email")}
-          type="email"
-          value={email}
-          maxLength={320}
-          autoComplete="email"
-          onChange={(e) => setEmail(e.target.value)}
-          error={shown("email")}
-        />
-        <PhoneField
-          label={t("register.mobile")}
-          placeholder={t("register.mobileHint")}
-          value={phone}
-          onValueChange={setPhone}
-          error={shown("mobile")}
-        />
-        <PasswordField
-          label={t("register.password")}
-          hint={t("register.passwordHelper")}
-          value={password}
-          onValueChange={setPassword}
-          autoComplete="new-password"
-          error={shown("password")}
-        />
+        <Input label={t("register.username")} value={username} maxLength={40} autoComplete="username" onChange={(e) => setUsername(e.target.value)} error={shown("username")} />
+        <Input label={t("register.email")} type="email" value={email} maxLength={320} autoComplete="email" onChange={(e) => setEmail(e.target.value)} error={shown("email")} />
+        <PhoneField label={t("register.mobile")} placeholder={t("register.mobileHint")} value={phone} onValueChange={setPhone} error={shown("mobile")} />
+        <PasswordField label={t("register.password")} hint={t("register.passwordHelper")} value={password} onValueChange={setPassword} autoComplete="new-password" error={shown("password")} />
         <section className="inv-next" aria-labelledby="register-next">
           <h2 id="register-next" className="t-title-s inv-strong">
             {t("register.nextTitle")}
           </h2>
           <ul>
-            {(
-              ["register.next1", "register.next2", "register.next3"] as const
-            ).map((k) => (
+            {(["register.next1", "register.next2", "register.next3"] as const).map((k) => (
               <li key={k} className="t-body-m">
                 {t(k)}
               </li>
