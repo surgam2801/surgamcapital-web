@@ -4,6 +4,8 @@
  * An expired access token is refreshed once and the request repeated.
  */
 import { getApiBaseUrl } from "@/lib/api-base";
+import { firebaseAuthEnabled } from "@/lib/firebase";
+import { firebaseAuthApi } from "@/lib/auth/firebase-auth";
 import { clearSession, getInvestorToken, getRefreshToken, setSession, type Tokens } from "@/lib/mf/session";
 
 export class ApiError extends Error {
@@ -17,7 +19,11 @@ export class ApiError extends Error {
   }
 }
 
-export type ApiOptions = { method?: "GET" | "POST" | "PUT" | "DELETE"; body?: unknown; headers?: Record<string, string> };
+export type ApiOptions = {
+  method?: "GET" | "POST" | "PUT" | "DELETE";
+  body?: unknown;
+  headers?: Record<string, string>;
+};
 
 function send(path: string, options: ApiOptions, token: string | null) {
   const form = typeof FormData !== "undefined" && options.body instanceof FormData;
@@ -33,7 +39,11 @@ function send(path: string, options: ApiOptions, token: string | null) {
 }
 
 async function read<T>(res: Response): Promise<T> {
-  const json = (await res.json().catch(() => null)) as { success?: boolean; data?: T; error?: { code: string; message: string } } | null;
+  const json = (await res.json().catch(() => null)) as {
+    success?: boolean;
+    data?: T;
+    error?: { code: string; message: string };
+  } | null;
   if (res.ok && json?.success) return json.data as T;
   throw new ApiError(res.status, json?.error?.code ?? "HTTP_ERROR", json?.error?.message ?? "Something went wrong. Please try again.");
 }
@@ -43,6 +53,13 @@ let refreshing: Promise<boolean> | null = null;
 /** A refresh token works only once, so concurrent requests share one refresh. */
 function refresh(): Promise<boolean> {
   refreshing ??= (async () => {
+    if (firebaseAuthEnabled) {
+      try {
+        return await firebaseAuthApi.refreshToken();
+      } finally {
+        refreshing = null;
+      }
+    }
     const refreshToken = getRefreshToken();
     if (!refreshToken) return false;
     try {

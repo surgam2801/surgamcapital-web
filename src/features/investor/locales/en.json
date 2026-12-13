@@ -12,7 +12,8 @@
     "createAccount": "Create account",
     "error": "Unable to start login. Please try again.",
     "otpSubmit": "Send code",
-    "wait": "Please wait {{seconds}} seconds before asking for another code."
+    "wait": "Please wait {{seconds}} seconds before asking for another code.",
+    "emailHint": "Enter your email"
   },
   "otp": {
     "titleSignUp": "Verify your mobile number",
@@ -35,7 +36,10 @@
     "field": "Username or registered mobile/email",
     "sent": "If the account exists, password reset instructions have been sent.",
     "continue": "Continue",
-    "unavailable": "Surgam Capital signs you in with a one-time code sent to your mobile number, so there is no password to reset."
+    "unavailable": "Surgam Capital signs you in with a one-time code sent to your mobile number, so there is no password to reset.",
+    "subtitleEmail": "Enter the email you registered. We'll send you a link to reset your password.",
+    "fieldEmail": "Registered email",
+    "sentEmail": "If an account exists for {{email}}, we've emailed a link to reset the password."
   },
   "reset": {
     "title": "Choose a new password",
@@ -67,7 +71,8 @@
     "back": "Back to sign in",
     "error": "Unable to create your account. Try again.",
     "name": "Full name",
-    "mobileOnlyNote": "Your mobile number is your sign-in. We send a one-time code each time, so there is no password to remember."
+    "mobileOnlyNote": "Your mobile number is your sign-in. We send a one-time code each time, so there is no password to remember.",
+    "subtitleEmail": "Create your account with your email and a password."
   },
   "fund": {
     "corePick": "Core Pick",

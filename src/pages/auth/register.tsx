@@ -1,3 +1,5 @@
+import { GoogleSignIn } from "./GoogleSignIn";
+import { firebaseAuthEnabled } from "@/lib/firebase";
 import { useMutation } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -22,7 +24,18 @@ export default function RegisterPage() {
   const register = useMutation({
     mutationFn: authApi.register,
     onSuccess: (c) => {
-      saveOtpFlow({ challengeId: c.challengeId, destination: c.maskedDestination, kind: "signup", next: params.get("next") ?? undefined, resendAt: Date.now() + RESEND_SECONDS * 1000 });
+      if (c.expiresInSeconds === 0) {
+        // Account created and signed in without a code step (Firebase).
+        navigate("/investor/onboarding", { replace: true });
+        return;
+      }
+      saveOtpFlow({
+        challengeId: c.challengeId,
+        destination: c.maskedDestination,
+        kind: "signup",
+        next: params.get("next") ?? undefined,
+        resendAt: Date.now() + RESEND_SECONDS * 1000,
+      });
       navigate("/register/verify");
     },
   });
@@ -37,12 +50,18 @@ export default function RegisterPage() {
   function onSubmit(e: FormEvent) {
     e.preventDefault();
     setTouched(true);
-    if (Object.values(errors).every((x) => !x)) register.mutate({ username: username.trim(), email: email.trim(), mobileNumber: phone, password });
+    if (Object.values(errors).every((x) => !x))
+      register.mutate({
+        username: username.trim(),
+        email: email.trim(),
+        mobileNumber: phone,
+        password,
+      });
   }
 
   return (
     <Page width={620}>
-      <PageHeader eyebrow={t("register.eyebrow")} title={t("register.title")} subtitle={t("register.subtitle")} />
+      <PageHeader eyebrow={t("register.eyebrow")} title={t("register.title")} subtitle={firebaseAuthEnabled ? t("register.subtitleEmail") : t("register.subtitle")} />
       <form onSubmit={onSubmit} noValidate className="inv-form inv-form--card">
         <Input label={t("register.username")} value={username} maxLength={40} autoComplete="username" onChange={(e) => setUsername(e.target.value)} error={shown("username")} />
         <Input label={t("register.email")} type="email" value={email} maxLength={320} autoComplete="email" onChange={(e) => setEmail(e.target.value)} error={shown("email")} />
@@ -74,6 +93,7 @@ export default function RegisterPage() {
           </Link>
         </p>
       </form>
+      <GoogleSignIn next={params.get("next")} />
     </Page>
   );
 }

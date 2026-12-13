@@ -3,8 +3,10 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Button, Input } from "@/components/ui";
+import { firebaseAuthEnabled } from "@/lib/firebase";
 import { authApi, RESEND_SECONDS, saveOtpFlow, safeNext, useAuth } from "@/lib/auth";
 import { friendlyError } from "@/lib/mf/errors";
+import { GoogleSignIn } from "./GoogleSignIn";
 import { AuthCard } from "@/features/investor/components/Sections";
 import { PasswordField } from "@/features/investor/components/Forms";
 import { signedInHome } from "@/features/investor/home-route";
@@ -21,8 +23,19 @@ export default function LoginPage() {
   const next = params.get("next");
   const login = useMutation({
     mutationFn: authApi.login,
-    onSuccess: (c) => {
-      saveOtpFlow({ challengeId: c.challengeId, destination: c.maskedDestination, kind: "signin", next: next ?? undefined, resendAt: Date.now() + RESEND_SECONDS * 1000 });
+    onSuccess: async (c) => {
+      if (c.expiresInSeconds === 0) {
+        // Signed in without a code step (Firebase email sign-in).
+        navigate(safeNext(next, await signedInHome()), { replace: true });
+        return;
+      }
+      saveOtpFlow({
+        challengeId: c.challengeId,
+        destination: c.maskedDestination,
+        kind: "signin",
+        next: next ?? undefined,
+        resendAt: Date.now() + RESEND_SECONDS * 1000,
+      });
       navigate("/otp");
     },
   });
@@ -42,8 +55,24 @@ export default function LoginPage() {
       <h1 className="t-headline-m">{t("login.title")}</h1>
       <p className="t-body-m t-muted inv-gap-sm">{t("login.subtitle")}</p>
       <form onSubmit={onSubmit} noValidate className="inv-form">
-        <Input label={t("register.username")} placeholder={t("login.usernameHint")} value={username} autoComplete="username" onChange={(e) => setUsername(e.target.value)} error={touched && !username.trim() ? t("validation.usernameEmpty") : undefined} autoFocus />
-        <PasswordField label={t("login.password")} placeholder={t("login.passwordHint")} value={password} onValueChange={setPassword} autoComplete="current-password" error={touched && !password ? t("login.passwordHint") : undefined} />
+        <Input
+          label={firebaseAuthEnabled ? t("register.email") : t("register.username")}
+          placeholder={firebaseAuthEnabled ? t("login.emailHint") : t("login.usernameHint")}
+          type={firebaseAuthEnabled ? "email" : "text"}
+          value={username}
+          autoComplete={firebaseAuthEnabled ? "email" : "username"}
+          onChange={(e) => setUsername(e.target.value)}
+          error={touched && !username.trim() ? (firebaseAuthEnabled ? t("validation.email") : t("validation.usernameEmpty")) : undefined}
+          autoFocus
+        />
+        <PasswordField
+          label={t("login.password")}
+          placeholder={t("login.passwordHint")}
+          value={password}
+          onValueChange={setPassword}
+          autoComplete="current-password"
+          error={touched && !password ? t("login.passwordHint") : undefined}
+        />
         <p className="inv-right">
           <Link to="/forgot-password" className="inv-link">
             {t("login.forgot")}
@@ -58,6 +87,7 @@ export default function LoginPage() {
           {t("login.submit")}
         </Button>
       </form>
+      <GoogleSignIn next={next} />
       <p className="inv-center t-body-m">
         <span className="t-muted">{t("login.newInvestor")}</span>{" "}
         <Link to={next ? `/register?next=${encodeURIComponent(next)}` : "/register"} className="inv-link">
