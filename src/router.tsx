@@ -100,4 +100,5 @@ export const routes: RouteObject[] = [
   },
 ];
 
-export const router = createBrowserRouter(routes);
+// Vite's --base (for example "/surgamcapital-web/" on GitHub Pages) is also the router's prefix.
+export const router = createBrowserRouter(routes, { basename: import.meta.env.BASE_URL });
