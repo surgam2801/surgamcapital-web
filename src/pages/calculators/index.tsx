@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import { Card, Disclaimer, PageColumn, SectionHeading, Skeleton, SpotlightPanel } from "@/components/ui";
 import { GOAL_TOOLS, INVESTMENT_TOOLS, type CalculatorTool } from "@/features/public/catalog";
 import { Glyph } from "@/features/public/icons";
-import { goalProjection } from "@/features/public/projection";
 import { useAuth } from "@/lib/auth";
 import { formatInr, formatInrShort } from "@/lib/format";
 import { useGoalList } from "@/features/investor/repos/goals";
@@ -43,15 +42,14 @@ function YourGoals() {
       <SectionHeading id="your-goals" title={t("yourGoals")} />
       <ul className="pub-carousel pub-carousel--goals" aria-labelledby="your-goals">
         {goals.map((g) => {
-          const p = goalProjection(g.targetToday, g.years, Math.min(g.returnPct, 100), g.inflationPct);
           return (
             <li key={g.id}>
               <Card className="pub-goalcard">
                 <Link to="/investor/portfolio" className="t-title-s pub-clamp1">
                   {g.name}
                 </Link>
-                <p className="t-body-s t-muted">{t("goals.goalMeta", { years: g.years, target: formatInrShort(p.futureCost) })}</p>
-                <p className="t-label-l pub-accent t-num">{t("goals.goalSip", { amount: formatInr(p.monthlySip) })}</p>
+                <p className="t-body-s t-muted">{t("goals.goalMeta", { years: g.years, target: formatInrShort(g.targetAmount) })}</p>
+                <p className="t-label-l pub-accent t-num">{t("goals.goalSip", { amount: formatInr(g.requiredMonthlySip) })}</p>
               </Card>
             </li>
           );

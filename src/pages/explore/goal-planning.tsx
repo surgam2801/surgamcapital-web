@@ -35,7 +35,8 @@ export default function GoalPlanningPage() {
   const [ret, setRet] = useState(12);
   const preview = plan({ targetToday: target, years, inflationPct: inflation, returnPct: ret });
   const list = goals.data ?? [];
-  const totalSip = list.reduce((a, g) => a + (plan(g)?.monthlySip ?? 0), 0);
+  // Saved goals show the server's figures, the same ones the mobile app shows.
+  const totalSip = list.reduce((a, g) => a + g.requiredMonthlySip, 0);
 
   return (
     <ToolPage title={t("explore.tool.goal-planning.title")} subtitle={t("explore.goals.subtitle")}>
@@ -95,15 +96,14 @@ export default function GoalPlanningPage() {
               </dl>
               <ul className="pub-grid pub-grid--2">
                 {list.map((g) => {
-                  const p = plan(g);
                   return (
                     <li key={g.id} className="pub-goal">
                       <div className="pub-goal__head">
                         <h3 className="t-title-s">{g.name}</h3>
                         <IconButton icon={Trash2} label={t("explore.goals.delete", { name: g.name })} onClick={() => remove.mutate(g.id)} />
                       </div>
-                      <p className="t-body-s t-muted">{t("explore.goals.meta", { kind: g.goalType, years: g.years, future: formatInrShort(p?.futureCost) })}</p>
-                      <p className="t-label-l pub-accent t-num">{t("explore.goals.perMonth", { amount: formatInr(p?.monthlySip) })}</p>
+                      <p className="t-body-s t-muted">{t("explore.goals.meta", { kind: g.goalType, years: g.years, future: formatInrShort(g.targetAmount) })}</p>
+                      <p className="t-label-l pub-accent t-num">{t("explore.goals.perMonth", { amount: formatInr(g.requiredMonthlySip) })}</p>
                     </li>
                   );
                 })}

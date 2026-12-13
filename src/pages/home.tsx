@@ -27,7 +27,7 @@ export default function HomePage() {
           </h1>
           <p className="pub-hero__sub">{t("landing.heroSubtitle")}</p>
           <div className="pub-hero__actions">
-            <Button variant="hero" to="/register">
+            <Button variant="filled" to="/register">
               {t("shell.signUp")}
             </Button>
             <Button variant="heroOutline" to="/explore">
