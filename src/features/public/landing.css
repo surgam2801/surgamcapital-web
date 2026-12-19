@@ -1,0 +1,133 @@
+/* Landing page (src/pages/home.tsx). Tokens only. */
+
+/* Accent: this page uses the hero colour in place of the theme's action colour */
+.land { --color-blue: var(--color-hero); --color-on-blue: #fff; --color-blue-8: color-mix(in srgb, var(--color-hero) 8%, transparent); --color-blue-10: color-mix(in srgb, var(--color-hero) 10%, transparent); --color-blue-11: var(--color-blue-10); }
+/* The dark theme's hero colour is too dark for text, icons and outlines: those use the heading colour, fills keep the hero colour */
+[data-theme="dark"] .land { --color-blue: var(--color-navy); --color-blue-10: var(--color-hero); }
+[data-theme="dark"] .land :is(.land-step__num, .ui-btn--filled) { --color-blue: var(--color-hero); }
+.land :focus-visible { outline-color: var(--color-blue); }
+.land :is(.pub-hero__copy, .land-close) :focus-visible { outline-color: #fff; }
+
+.land { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
+.land .pub-section { gap: 0; }
+.land-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-20); }
+.land .ui-sectionheading .t-title-l { font-size: var(--fs-headline-s); line-height: var(--lh-headline-s); letter-spacing: -0.01em; text-wrap: balance; }
+.land .ui-sectionheading__sub { max-width: 60ch; }
+.land-note { margin-top: var(--space-12); }
+
+/* Hero */
+/* Fixed minimum heights keep the hero the same size whatever the copy in it. */
+.land .pub-hero { margin-top: 0; min-height: 936px; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+.land .pub-hero__title { font-size: var(--fs-headline-l); line-height: var(--lh-headline-l); }
+.land .pub-hero__actions { margin-top: var(--space-24); grid-template-columns: 1fr; }
+.land-hero__signin { margin-top: var(--space-14); color: var(--color-hero-muted); font-size: 14px; }
+.land-hero__signin a { display: inline-block; padding-block: var(--space-4); color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.land-about { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-20); padding: var(--space-20); background: var(--color-surface); color: var(--color-primary-text); border-radius: var(--radius-panel); }
+.land-about h2 { margin: 0 0 var(--space-8); font-size: var(--fs-headline-s); line-height: var(--lh-headline-s); font-weight: 700; letter-spacing: -0.01em; color: var(--color-navy); }
+.land-about h3, .land-about p { margin: 0; }
+.land-about__points { list-style: none; margin: 0; padding: 0; flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: var(--space-14); border-top: 1px solid var(--color-border); padding-top: var(--space-14); }
+.land-about__points li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: var(--space-14); }
+.land-about__points svg { margin-top: 1px; }
+
+/* Trust strip */
+.land-trust { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-28) var(--space-16); margin: 0; padding: var(--space-20) var(--space-4); }
+.land-trust > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-6); }
+.land-trust dd { margin: 0; font-size: var(--fs-headline-s); line-height: var(--lh-headline-s); font-weight: 700; color: var(--color-navy); overflow-wrap: anywhere; }
+
+/* Ways to invest: every row is as tall as the tallest card */
+.land-ways { grid-auto-rows: 1fr; }
+
+/* Steps */
+.land-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-24); }
+.land-step { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: var(--space-4) var(--space-14); }
+.land-step__num { grid-row: span 2; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--color-blue); color: var(--color-on-blue); font-weight: 700; }
+.land-step h3 { margin: 0; min-height: 36px; display: flex; align-items: center; }
+.land-step p { margin: 0; grid-column: 2; }
+.land-step:not(:last-child)::after { content: ""; position: absolute; left: 17px; top: 42px; bottom: -18px; width: 2px; background: var(--color-border); }
+.land-steps__cta { margin-top: var(--space-24); }
+
+/* Goals, why, FAQ */
+.land-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.land .land-goals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.land-goals .pub-calctile { align-items: center; padding: var(--space-12); }
+
+/* Closing prompt */
+.land-close { display: grid; gap: var(--space-20); padding: var(--space-24) var(--space-20); border-radius: var(--radius-xl); background: var(--color-hero); }
+.land-close h2 { margin: 0; color: #fff; font-size: var(--fs-headline-m); line-height: var(--lh-headline-m); font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+.land-close p { margin: var(--space-8) 0 0; color: var(--color-hero-muted); }
+
+@media (min-width: 600px) {
+  .land { gap: 64px; }
+  .land .pub-hero { min-height: 865px; }
+  .land-about { padding: var(--space-28); }
+  .land .pub-hero__actions { grid-template-columns: repeat(2, auto); }
+  .land-trust { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .land .land-goals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .land-close { padding: var(--space-36); }
+}
+@media (min-width: 900px) {
+  .land { gap: 80px; }
+  .land .pub-hero:not(.pub-hero--single) { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto; gap: var(--space-36); min-height: 611px; }
+  .land-about { align-self: stretch; }
+  .land .pub-hero:not(.pub-hero--single) .pub-hero__title { font-size: 44px; line-height: 1.1; }
+  .land-trust { padding: var(--space-36); }
+  .land-trust dd { font-size: 28px; }
+  .land-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .land-step { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .land-step__num { grid-row: auto; }
+  .land-step p { grid-column: 1; max-width: 40ch; }
+  .land-step:not(:last-child)::after { left: 48px; right: -12px; top: 17px; bottom: auto; width: auto; height: 2px; }
+  .land-split { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-36); }
+  .land-split .ui-sectionheading { display: block; }
+  .land-split .ui-sectionheading__trailing { margin-top: var(--space-12); }
+  .land-close { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+}
+
+/* Small screens: stack a section's link under its heading */
+@media (max-width: 599.98px) {
+  .land-about { padding: var(--space-16); gap: var(--space-14); }
+  .land-about .t-body-l { font-size: var(--fs-body-m); line-height: var(--lh-body-m); }
+  .land .ui-sectionheading { display: block; }
+  .land .ui-sectionheading__trailing { margin-top: var(--space-4); }
+}
+@media (min-width: 600px) {
+  .land-learn { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .land-close .ui-btn { justify-self: start; }
+}
+@media (max-width: 359.98px) { .land .land-goals { grid-template-columns: minmax(0, 1fr); } }
+
+/* Why Surgam Capital: one large card, two smaller ones beside it */
+.land-why { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-12); }
+.land-why__card { display: flex; flex-direction: column; overflow: hidden; }
+.land-why__art { display: grid; place-items: center; padding: var(--space-20); background: var(--color-blue-8); }
+.land-why__text { padding: var(--space-20); }
+.land-why h3 { margin: 0 0 var(--space-6); font-size: var(--fs-title-l); line-height: var(--lh-title-l); font-weight: 600; color: var(--color-navy); text-wrap: balance; }
+.land-why p { margin: 0; max-width: 48ch; }
+.il { display: block; width: 100%; height: auto; max-width: 400px; --il-ink: var(--color-hero); --il-paper: var(--color-surface); }
+.land-why__card:not(:first-child) .il { max-width: 170px; }
+[data-theme="dark"] .il { --il-ink: #7FA3C2; }
+.il-ink { fill: var(--il-ink); }
+.il-paper { fill: var(--il-paper); stroke: var(--il-ink); stroke-width: 2; }
+.il-tint { fill: color-mix(in srgb, var(--il-ink) 16%, var(--il-paper)); }
+.il-mute { fill: color-mix(in srgb, var(--il-ink) 32%, var(--il-paper)); }
+.il-gold { fill: var(--chart-5); }
+.il-ring { stroke: var(--il-paper); stroke-width: 5; }
+.il-lens { fill: color-mix(in srgb, var(--il-paper) 35%, transparent); stroke: var(--il-ink); stroke-width: 6; }
+.il-line, .il-line-mute, .il-line-gold, .il-handle { fill: none; stroke: var(--il-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.il-line-mute { stroke: color-mix(in srgb, var(--il-ink) 40%, var(--il-paper)); }
+.il-line-gold { stroke: var(--chart-5); }
+.il-handle { stroke-width: 11; }
+.il-check { stroke: #142B45; stroke-width: 5; }
+.il-thin { stroke-width: 2; }
+.il-dash { stroke-dasharray: 2 8; }
+@media (min-width: 600px) {
+  .land-why__card:not(:first-child) { flex-direction: row-reverse; align-items: stretch; }
+  .land-why__card:not(:first-child) .land-why__art { flex: 0 0 38%; }
+  .land-why__card:not(:first-child) .land-why__text { flex: 1; align-self: center; }
+  .land-why__text { padding: var(--space-24); }
+}
+@media (min-width: 900px) {
+  .land-why { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .land-why__card:first-child { grid-row: span 2; }
+  .land-why__card:first-child .land-why__art { flex: 1; }
+}
