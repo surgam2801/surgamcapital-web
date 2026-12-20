@@ -4,6 +4,7 @@ import { Button, Card, EmptyState, ErrorState, FactRow, ProgressBar, RecordCard,
 import { RequireAuth } from "@/lib/auth";
 import { formatInr, formatInrShort } from "@/lib/format";
 import { friendlyError } from "@/lib/mf/errors";
+import { GoalProposalSection } from "@/features/investor/components/GoalProposal";
 import { useKycGate } from "@/features/investor/components/KycGate";
 import { DemoNote, Page, ScreenBar } from "@/features/investor/components/Sections";
 import { useGoals } from "@/features/investor/hooks";
@@ -91,6 +92,7 @@ function Goal() {
         </div>
         <div className="inv-gap-xs"><DemoNote compact>{demo ? t("demo.goals") : t("demo.goalPlan")}</DemoNote></div>
       </section>
+      {demo ? null : <GoalProposalSection goalId={g.id} />}
       {!on ? (
         <div className="inv-actionbar">
           <div className="inv-actionbar__inner">

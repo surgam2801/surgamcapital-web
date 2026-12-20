@@ -1,4 +1,4 @@
-import { Bookmark, BookOpen, BadgeCheck, Calculator, IdCard, LogOut, Palette, Search, Languages, ArrowRight } from "lucide-react";
+import { Bookmark, BookOpen, BadgeCheck, Calculator, IdCard, LogOut, Palette, Search, Languages, ArrowRight, Gauge } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
@@ -90,6 +90,7 @@ function InvestorHome() {
         <div className="inv-links inv-gap-sm">
           <LinkCard icon={Languages} title={t("languageLink")} subtitle={t("languageLinkSubtitle")} to="/language" />
           <LinkCard icon={Palette} title={t("appearanceLink")} subtitle={t("appearanceLinkSubtitle")} to="/appearance" />
+          <LinkCard icon={Gauge} title={t("rpTitle")} subtitle={t("rpSubtitle")} to="/investor/risk-profile" />
           <LinkCard icon={Bookmark} title={t("home.watchlistTitle")} subtitle={t("home.watchlistSubtitle")} to="/investor/watchlist" />
           <LinkCard icon={Calculator} title={t("home.planTitle")} subtitle={t("home.planSubtitle")} to="/calculators" />
           <LinkCard icon={BookOpen} title={t("home.learnTitle")} subtitle={t("home.learnSubtitle")} to="/education" />
