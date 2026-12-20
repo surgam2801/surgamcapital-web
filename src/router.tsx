@@ -60,6 +60,7 @@ export const routes: RouteObject[] = [
       { path: "investor/portfolio/goal/:id", ...page(() => import("@/pages/portfolio/goal")) },
       { path: "investor/portfolio/:section", ...page(() => import("@/pages/portfolio/section")) },
       { path: "investor/onboarding", ...page(() => import("@/pages/investor/onboarding")) },
+      { path: "investor/risk-profile", ...page(() => import("@/pages/investor/risk-profile")) },
       { path: "assistant", ...page(() => import("@/pages/assistant")) },
       { path: "investor/watchlist", ...page(() => import("@/pages/watchlist")) },
       { path: "investor/invest", ...page(() => import("@/pages/invest")) },
