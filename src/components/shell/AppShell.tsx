@@ -10,7 +10,8 @@ import "./shell.css";
 
 function Header({ activeTab, signedIn }: { activeTab: string | null; signedIn: boolean }) {
   const { t } = useTranslation();
-  const tabs = navTabs(signedIn);
+  // The logo already links home, so the header leaves the Home tab to the mobile tab bar.
+  const tabs = navTabs(signedIn).filter((tab) => tab.id !== "home");
   return (
     <header className="shell-header">
       <div className="shell-header__inner">
@@ -90,7 +91,7 @@ function useRouteEffects(mainRef: React.RefObject<HTMLElement | null>) {
     const id = requestAnimationFrame(() => {
       const h1 = document.querySelector("main h1");
       const name = t("app.name");
-      document.title = h1?.textContent ? `${h1.textContent} | ${name}` : name;
+      document.title = h1?.textContent ? `${name} | ${h1.textContent}` : name;
       if (first.current) {
         first.current = false;
         return;

@@ -1,6 +1,5 @@
-import { LogOut, Palette, User, UserPlus, LogIn, BriefcaseBusiness, Bookmark } from "lucide-react";
+import { LogOut, Palette, User, BriefcaseBusiness, Bookmark } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@/components/ui";
 import { LANGUAGES, readPreferredLanguage, type LanguageCode } from "@/i18n/languages";
 import { useAuth } from "@/lib/auth";
 import { cn } from "@/lib/cn";
@@ -51,32 +50,16 @@ export function ThemeMenu() {
   return <Menu label={`${t("shell.theme")}: ${names[theme]}`} trigger={<Palette size={22} aria-hidden="true" />} items={items} triggerClassName="ui-iconbtn" />;
 }
 
-/** Signed out: Sign in / Sign up buttons (>= 600px) or one icon menu (small). Signed in: investor menu. */
+/** Signed in: investor menu. Signed out: nothing; sign-in and sign-up live on the pages themselves. */
 export function AccountControls() {
   const { t } = useTranslation();
   const { isAuthenticated, logout } = useAuth();
-  if (isAuthenticated) {
-    const items: MenuItem[] = [
-      { id: "profile", label: t("navProfile"), icon: User, to: "/investor" },
-      { id: "portfolio", label: t("navPortfolio"), icon: BriefcaseBusiness, to: "/investor/portfolio" },
-      { id: "watchlist", label: "Watchlist", icon: Bookmark, to: "/investor/watchlist" },
-      { id: "out", label: t("shell.signOut"), icon: LogOut, onSelect: () => void logout() },
-    ];
-    return <Menu label={t("shell.investorMenu")} trigger={<User size={22} aria-hidden="true" />} items={items} triggerClassName="ui-iconbtn" />;
-  }
+  if (!isAuthenticated) return null;
   const items: MenuItem[] = [
-    { id: "in", label: t("shell.signIn"), icon: LogIn, to: "/login" },
-    { id: "up", label: t("shell.signUp"), icon: UserPlus, to: "/register" },
+    { id: "profile", label: t("navProfile"), icon: User, to: "/investor" },
+    { id: "portfolio", label: t("navPortfolio"), icon: BriefcaseBusiness, to: "/investor/portfolio" },
+    { id: "watchlist", label: "Watchlist", icon: Bookmark, to: "/investor/watchlist" },
+    { id: "out", label: t("shell.signOut"), icon: LogOut, onSelect: () => void logout() },
   ];
-  return (
-    <>
-      <span className="shell-auth-buttons">
-        <Button to="/login" variant="text">{t("shell.signIn")}</Button>
-        <Button to="/register" variant="text">{t("shell.signUp")}</Button>
-      </span>
-      <span className="shell-auth-icon">
-        <Menu label={t("shell.authMenuTooltip")} trigger={<User size={22} aria-hidden="true" />} items={items} triggerClassName="ui-iconbtn" />
-      </span>
-    </>
-  );
+  return <Menu label={t("shell.investorMenu")} trigger={<User size={22} aria-hidden="true" />} items={items} triggerClassName="ui-iconbtn" />;
 }

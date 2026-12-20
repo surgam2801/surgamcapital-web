@@ -306,21 +306,144 @@
     }
   },
   "landing": {
-    "heroTitle": "Mutual funds, researched in one app",
-    "heroSubtitle": "Compare schemes on NAV, expense ratio and risk. Learn the basics, then start KYC when you're ready.",
+    "heroTitle": "Start investing in mutual funds from ₹500 a month",
+    "heroSubtitle": "Open an account, complete KYC and choose a fund with its costs, risk and past returns in front of you.",
     "exploreFunds": "Browse funds",
-    "goals": "Goals",
-    "panelTitle": "Research. Learn. Decide.",
-    "panelSubtitle": "NAV, costs and risk for each scheme.",
     "learnTitle": "Learn before you invest",
     "readMore": "Read more",
     "whyTitle": "Why Surgam Capital",
-    "why1Title": "Scheme data from AMFI",
-    "why1Body": "Scheme names, categories and NAV dates come from AMFI records.",
-    "why2Title": "Plain-language articles for first-time investors",
     "why2Body": "Short reads on SIPs, risk and costs.",
-    "why3Title": "Calculators for SIP and goals",
-    "why3Body": "Estimate a monthly SIP or a goal amount before you invest."
+    "cta": "Create your account",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "allArticles": "All articles",
+    "trust": {
+      "arn": "AMFI registration number",
+      "years": "Years in business",
+      "investors": "Investors served",
+      "assets": "Assets under distribution"
+    },
+    "ways": {
+      "title": "Choose how you want to invest",
+      "subtitle": "Monthly or one-time, for growth, tax saving or money you may need soon.",
+      "sip": {
+        "title": "SIP",
+        "body": "Invest a fixed amount every month"
+      },
+      "elss": {
+        "title": "ELSS",
+        "body": "Save tax under the old regime"
+      },
+      "smart-combos": {
+        "title": "Smart Combos",
+        "body": "Ready-made fund baskets for one goal"
+      },
+      "asset-allocation": {
+        "title": "Asset Allocation Combos",
+        "body": "Pick a fixed equity–debt mix"
+      },
+      "instant": {
+        "title": "Quick-withdrawal funds",
+        "body": "Park money you may need soon"
+      },
+      "gold": {
+        "title": "Gold Accumulation Plan",
+        "body": "Build gold through funds, little by little"
+      }
+    },
+    "funds": {
+      "title": "Top equity funds by three-year return",
+      "subtitle": "Ranked by annualised three-year return.",
+      "all": "See the full list",
+      "note": "Returns are calculated from published NAVs; 3- and 5-year figures are annualised. Past performance does not guarantee future returns. This list is not a recommendation.",
+      "sample": "SAMPLE",
+      "sampleNote": "These funds and figures are made up for illustration. Past performance does not guarantee future returns."
+    },
+    "how": {
+      "title": "From sign-up to first investment",
+      "step1Title": "Create your account",
+      "step1Body": "Sign up with your basic details. You can look around before you invest.",
+      "step2Title": "Complete KYC",
+      "step2Body": "A one-time identity check required by regulation. Keep your PAN and Aadhaar handy.",
+      "step3Title": "Choose a fund and invest",
+      "step3Body": "Compare funds, then start a monthly SIP or invest a one-time amount."
+    },
+    "goalsSection": {
+      "title": "What are you saving for?",
+      "subtitle": "Pick a goal to estimate the monthly SIP it needs. No account required.",
+      "all": "All calculators",
+      "retirement": "Retirement",
+      "education": "Child education",
+      "home": "Home purchase",
+      "wedding": "Wedding",
+      "travel": "Travel",
+      "emergency": "Emergency fund"
+    },
+    "faq": {
+      "title": "Questions before you start",
+      "all": "All FAQs",
+      "items": [
+        {
+          "q": "How much do I need to start?",
+          "a": "Most funds accept a SIP from ₹500 a month, or a one-time amount from ₹1,000 to ₹5,000, depending on the scheme."
+        },
+        {
+          "q": "What do I need to open an account?",
+          "a": "Your PAN, an Aadhaar-linked mobile number and a bank account in your name."
+        },
+        {
+          "q": "Where does my money go?",
+          "a": "Your investment goes directly to the fund house in your name. Surgam never holds your money."
+        },
+        {
+          "q": "Are returns guaranteed?",
+          "a": "No. Mutual funds are linked to the market, so the value can go down as well as up, and you may get back less than you invested."
+        },
+        {
+          "q": "Can I stop a SIP?",
+          "a": "Yes. You can pause or stop a SIP at any time, subject to the scheme’s rules and your bank mandate’s notice period. Exit loads may apply if you redeem units early."
+        }
+      ]
+    },
+    "close": {
+      "title": "Ready to start your first SIP?",
+      "body": "Create your account now and complete KYC when your documents are handy."
+    },
+    "about": {
+      "title": "What is Surgam Capital?",
+      "body": "Surgam Capital is a mutual fund distributor. We help you choose funds that fit your goals, invest in them and keep track of them in one place.",
+      "research": {
+        "title": "Find the right fund",
+        "body": "Compare returns, cost and risk in plain language."
+      },
+      "plan": {
+        "title": "Plan around your goals",
+        "body": "See the monthly amount for a home, retirement or education."
+      },
+      "manage": {
+        "title": "Manage it all in one place",
+        "body": "Start SIPs, invest one-time and track your portfolio."
+      },
+      "safe": {
+        "title": "Your money stays in your name",
+        "body": "It goes directly to the fund house. Surgam never holds it."
+      }
+    },
+    "why": {
+      "subtitle": "Clear information first, so you know what you’re getting into.",
+      "data": {
+        "title": "Fund data you can check",
+        "body": "Scheme names, categories and NAV dates come from AMFI records, so you can look them up yourself."
+      },
+      "plain": {
+        "title": "Explained without the jargon",
+        "body": "Short articles on SIPs, risk and costs, written for first-time investors."
+      },
+      "numbers": {
+        "title": "See the numbers first",
+        "body": "Estimate a monthly SIP or a goal amount before you put any money in."
+      }
+    }
   },
   "explore": {
     "appBar": "Explore",
