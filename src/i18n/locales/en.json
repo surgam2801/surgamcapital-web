@@ -411,22 +411,18 @@
     },
     "about": {
       "title": "What is Surgam Capital?",
-      "body": "Surgam Capital is a mutual fund distributor. We help you choose funds that fit your goals, invest in them and keep track of them in one place.",
-      "research": {
-        "title": "Find the right fund",
-        "body": "Compare returns, cost and risk in plain language."
-      },
-      "plan": {
-        "title": "Plan around your goals",
-        "body": "See the monthly amount for a home, retirement or education."
-      },
-      "manage": {
-        "title": "Manage it all in one place",
-        "body": "Start SIPs, invest one-time and track your portfolio."
-      },
+      "body": "Surgam Capital is a mutual fund distributor. Through one account, you can invest in funds from different fund houses.",
       "safe": {
         "title": "Your money stays in your name",
         "body": "It goes directly to the fund house. Surgam never holds it."
+      },
+      "flexible": {
+        "title": "Invest your way",
+        "body": "Start a monthly SIP, or invest a one-time amount."
+      },
+      "language": {
+        "title": "Use it in your language",
+        "body": "Switch between English, Hindi and Marathi at any time."
       }
     },
     "why": {
@@ -443,6 +439,10 @@
         "title": "See the numbers first",
         "body": "Estimate a monthly SIP or a goal amount before you put any money in."
       }
+    },
+    "preview": {
+      "currentValue": "Current value",
+      "alt": "Sample portfolio screen on a phone, showing current value, invested amount, gain, monthly SIP and progress on four goals."
     }
   },
   "explore": {
