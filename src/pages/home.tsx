@@ -2,9 +2,10 @@ import { ArrowRight, ChevronDown, Layers, PieChart, Receipt, Repeat, Sparkles, Z
 import { useTranslation } from "react-i18next";
 import { Link, Navigate } from "react-router-dom";
 import { Button, Card, LinkCard, SectionHeading, StatusBadge } from "@/components/ui";
+import { AboutSurgam } from "@/features/public/AboutSurgam";
+import { AppPhone } from "@/features/public/AppPreview";
 import { ARTICLES, GOAL_TOOLS } from "@/features/public/catalog";
 import { FundRow } from "@/features/public/FundList";
-import { HeroAbout } from "@/features/public/HeroAbout";
 import { Glyph } from "@/features/public/icons";
 import { SAMPLE_TOP_FUNDS } from "@/features/public/sample-funds";
 import { TRUST_FACTS } from "@/features/public/trust";
@@ -46,6 +47,19 @@ function MoreLink({ to, children }: { to: string; children: string }) {
   );
 }
 
+/** Picks out the rupee amount in the headline, wherever it falls in each language. */
+function GoldAmount({ text }: { text: string }) {
+  return text.split(/(₹[\d,]+)/).map((part, i) =>
+    part.startsWith("₹") ? (
+      <span key={i} className="land-gold">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
 function Hero() {
   const { t } = useTranslation();
   return (
@@ -53,7 +67,7 @@ function Hero() {
       <section className="pub-hero" aria-labelledby="landing-title">
         <div className="pub-hero__copy">
           <h1 id="landing-title" className="pub-hero__title">
-            {t("landing.heroTitle")}
+            <GoldAmount text={t("landing.heroTitle")} />
           </h1>
           <p className="pub-hero__sub">{t("landing.heroSubtitle")}</p>
           <div className="pub-hero__actions">
@@ -68,7 +82,7 @@ function Hero() {
             {t("landing.haveAccount")} <Link to="/login">{t("landing.signIn")}</Link>
           </p>
         </div>
-        <HeroAbout />
+        <AppPhone />
       </section>
       <dl className="land-trust">
         {TRUST_FACTS.map((f) => (
@@ -114,6 +128,25 @@ export default function HomePage() {
     <div className="land">
       <Hero />
 
+      <section aria-labelledby="landing-why" className="pub-section land-feature">
+        <SectionHeading id="landing-why" title={t("landing.whyTitle")} subtitle={t("landing.why.subtitle")} />
+        <ul className="land-why">
+          {WHY.map(({ id, Art }) => (
+            <li key={id} className="ui-card land-why__card">
+              <div className="land-why__art">
+                <Art />
+              </div>
+              <div className="land-why__text">
+                <h3>{t(`landing.why.${id}.title`)}</h3>
+                <p className="t-body-m t-muted">{t(`landing.why.${id}.body`)}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <AboutSurgam />
+
       <section aria-labelledby="landing-ways" className="pub-section">
         <SectionHeading id="landing-ways" title={t("landing.ways.title")} subtitle={t("landing.ways.subtitle")} />
         <ul className="pub-grid pub-grid--3 land-ways">
@@ -127,7 +160,7 @@ export default function HomePage() {
 
       <TopFunds />
 
-      <section aria-labelledby="landing-how" className="pub-section">
+      <section aria-labelledby="landing-how" className="pub-section land-band land-band--warm">
         <SectionHeading id="landing-how" title={t("landing.how.title")} />
         <ol className="land-steps">
           {STEPS.map((n) => (
@@ -158,23 +191,6 @@ export default function HomePage() {
                 </span>
                 <span className="t-label-l">{t(`landing.goalsSection.${g.id}`)}</span>
               </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="landing-why" className="pub-section">
-        <SectionHeading id="landing-why" title={t("landing.whyTitle")} subtitle={t("landing.why.subtitle")} />
-        <ul className="land-why">
-          {WHY.map(({ id, Art }) => (
-            <li key={id} className="ui-card land-why__card">
-              <div className="land-why__art">
-                <Art />
-              </div>
-              <div className="land-why__text">
-                <h3>{t(`landing.why.${id}.title`)}</h3>
-                <p className="t-body-m t-muted">{t(`landing.why.${id}.body`)}</p>
-              </div>
             </li>
           ))}
         </ul>

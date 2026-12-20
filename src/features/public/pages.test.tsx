@@ -54,7 +54,7 @@ describe("public pages render", () => {
       );
       expect(html.length).toBeGreaterThan(200);
       if (url === "/calculators/retirement") expect(html).toContain("Inflation-adjusted goal");
-      if (url === "/") expect(html).toContain("Start investing in mutual funds from ₹500 a month");
+      if (url === "/") expect(html).toContain("Start investing in mutual funds from ");
       // A missing i18n key renders as its dotted path.
       expect(html).not.toMatch(/(landing|explore|goals|calc|edu|mf|featured)\.[a-zA-Z-]+(\.[a-zA-Z -]+)*</);
     });

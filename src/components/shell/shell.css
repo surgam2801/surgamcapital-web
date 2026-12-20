@@ -53,7 +53,8 @@
 .shell-tabbar__item:focus-visible { outline-offset: -2px; }
 
 /* Footer */
-.shell-footer { margin-top: var(--space-24); background: var(--color-hero); color: var(--color-hero-muted); }
+.shell-footer { margin-top: var(--space-24); background: var(--color-hero-gradient-end); color: var(--color-hero-muted); }
+[data-theme="dark"] .shell-footer { background: var(--color-hero-gradient-start); }
 @media (min-width: 600px) { .shell-footer { margin-top: var(--space-36); } }
 .shell-footer__inner { max-width: calc(var(--content-max) + 48px); margin-inline: auto; padding: var(--space-18) var(--space-16) var(--space-16); display: grid; gap: var(--space-12); }
 @media (min-width: 600px) { .shell-footer__inner { padding: var(--space-24) var(--space-24) var(--space-20); gap: var(--space-16); } }
